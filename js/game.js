@@ -1084,7 +1084,9 @@
     const pick = (list) => list[Math.floor(Math.random() * list.length)] || "";
     if (Array.isArray(topic.challenges) && topic.challenges.length) return pick(topic.challenges);
     if (state.subjectKey === "math") {
-      const challenges = /** @type {any} */ (window).MATH_CHALLENGES || { general: [], byType: {} };
+      const challenges = /** @type {any} */ (window).MATH_CHALLENGES || { general: [], byType: {}, byTopic: {} };
+      const ownChallenges = (challenges.byTopic || {})[state.levelKey + "/" + state.topicKey];
+      if (ownChallenges && ownChallenges.length) return pick(ownChallenges);
       const firstType = (topic.questionTypes || [])[0];
       return pick((challenges.byType[firstType] || []).concat(challenges.general));
     }
