@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bé Học Vui</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ Màn 0: Chọn bé ============ -->
+    <section id="screen-profiles" class="screen is-active">
+      <header class="app-header">
+        <h1 class="app-title">🧩 Bé Học Vui</h1>
+        <p class="app-subtitle">Ai đang học nào?</p>
+      </header>
+      <div id="profile-grid" class="profile-grid"><!-- JS đổ vào --></div>
+    </section>
+
+    <!-- ============ Màn 0b: Thêm / sửa bé ============ -->
+    <section id="screen-profile-form" class="screen">
+      <header class="app-header">
+        <button class="btn-back" id="btn-form-back" data-go="profiles">◀ Quay lại</button>
+        <h2 id="form-title" class="screen-title">Thêm bé</h2>
+      </header>
+      <form id="profile-form" class="profile-form" autocomplete="off">
+        <label class="form-label" for="pf-name">Tên bé</label>
+        <input id="pf-name" class="form-input" type="text" maxlength="20" placeholder="Ví dụ: Bông" required />
+
+        <div class="form-label">Hình của bé</div>
+        <div id="pf-avatars" class="chip-grid chip-grid--avatar"></div>
+
+        <div class="form-label">Bé học lớp mấy?</div>
+        <div id="pf-levels" class="chip-grid"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Lưu</button>
+          <button type="button" class="btn-danger" id="btn-delete-profile">Xoá bé này</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ Màn 1: Chọn môn ============ -->
+    <section id="screen-subjects" class="screen">
+      <header class="app-header">
+        <div class="who-bar">
+          <span id="subject-who-name" class="who-name"></span>
+          <button class="btn-back" data-go="profiles">Đổi bé</button>
+        </div>
+        <p class="app-subtitle">Hôm nay học môn gì?</p>
+      </header>
+      <div id="subject-grid" class="subject-grid"><!-- JS đổ vào --></div>
+      <button type="button" class="album-link" id="btn-album">📒 Bộ sưu tập nhãn dán <span id="album-link-count"></span></button>
+    </section>
+
+    <!-- ============ Album nhãn dán của bé ============ -->
+    <section id="screen-album" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-go="subjects">◀ Quay lại</button>
+        <h2 class="screen-title">📒 Bộ sưu tập của bé</h2>
+        <p class="app-subtitle" id="album-count"></p>
+      </header>
+      <div id="album-grid" class="album-grid"><!-- JS đổ vào --></div>
+    </section>
+
+    <!-- ============ Màn 2: Chọn cấp ============ -->
+    <section id="screen-levels" class="screen">
+      <header class="app-header">
+        <div class="who-bar">
+          <button class="btn-back" data-go="subjects">◀ Chọn môn</button>
+          <span id="who-name" class="who-name"></span>
+        </div>
+        <p class="app-subtitle" id="levels-subtitle">Chọn cấp để chơi</p>
+      </header>
+      <div id="level-grid" class="level-grid"><!-- JS đổ vào --></div>
+    </section>
+
+    <!-- ============ Màn 3: Chọn chủ đề ============ -->
+    <section id="screen-topics" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-go="levels">◀ Quay lại</button>
+        <h2 id="topics-title" class="screen-title">Chọn chủ đề</h2>
+      </header>
+      <div id="topic-grid" class="topic-grid"><!-- JS đổ vào --></div>
+    </section>
+
+    <!-- ============ Màn 3b: Chọn bộ đề ============ -->
+    <section id="screen-sets" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-go="topics">◀ Chủ đề</button>
+        <h2 id="sets-title" class="screen-title">Chọn bộ đề</h2>
+        <div class="mode-switch" id="mode-switch">
+          <button type="button" class="mode-btn" data-mode="practice">🎯 Luyện tập</button>
+          <button type="button" class="mode-btn" data-mode="test">📝 Kiểm tra</button>
+        </div>
+        <p class="app-subtitle" id="mode-hint"></p>
+      </header>
+      <div id="set-grid" class="set-grid"><!-- JS đổ vào --></div>
+    </section>
+
+    <!-- ============ Màn 4: Làm bài ============ -->
+    <section id="screen-play" class="screen">
+      <header class="play-bar">
+        <button class="btn-back" data-go="sets">◀</button>
+        <div class="progress-pips" id="progress-pips"></div>
+        <button class="btn-listen" id="btn-listen" title="Nghe lại">🔊</button>
+      </header>
+      <div id="play-area" class="play-area"><!-- JS đổ vào --></div>
+      <!-- Bạn đồng hành: hình đại diện của bé, vui khi đúng, động viên khi sai -->
+      <div id="buddy" class="buddy" aria-hidden="true">
+        <span class="buddy__bubble" id="buddy-bubble"></span>
+        <span class="buddy__face" id="buddy-face"></span>
+      </div>
+      <!-- Chế độ Luyện tập: sai 2 lần → đáp án + lời giải thích + nút "Câu tiếp" -->
+      <div id="practice-feedback" class="practice-feedback" hidden></div>
+    </section>
+
+    <!-- ============ Màn 5: Kết quả (sau khi Nộp bài) ============ -->
+    <section id="screen-reward" class="screen">
+      <header class="app-header">
+        <button class="btn-back" data-go="sets">◀ Bộ đề</button>
+        <h2 id="result-title" class="screen-title">Kết quả</h2>
+      </header>
+      <div class="reward-box result-box">
+        <div class="result-score"><span id="result-score">0/10</span><small>câu đúng</small></div>
+        <div class="reward-stars" id="reward-stars">⭐⭐⭐</div>
+        <p class="result-message" id="result-message"></p>
+        <!-- bạn đồng hành nói, nhãn dán mới, nhắc nghỉ mắt, thử thách cùng bố mẹ -->
+        <div id="result-extras" class="result-extras"></div>
+        <div id="result-review" class="result-review"><!-- câu sai + giải thích --></div>
+        <div class="reward-actions">
+          <button class="btn-primary" id="btn-replay">Làm lại bộ đề</button>
+          <button class="btn-primary" id="btn-next-set">Bộ đề tiếp theo ▶</button>
+          <button class="btn-secondary" data-go="sets">Chọn bộ đề khác</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Hiệu ứng đúng/sai -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/math-data.js"></script>
+  <script src="js/math.js"></script>
+  <script src="js/math-upper.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

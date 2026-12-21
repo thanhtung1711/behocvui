@@ -1,0 +1,52 @@
+# Credits — nguồn tài nguyên (assets)
+
+## Hình minh hoạ — `images/emoji/`
+- **Microsoft Fluent Emoji** (kiểu *Color*, SVG)
+- Nguồn: https://github.com/microsoft/fluentui-emoji
+- Giấy phép: **MIT License** — Copyright (c) Microsoft Corporation.
+- Tên file = mã Unicode của emoji, bỏ ký tự biến thể FE0F, nối bằng `-`.
+  Ví dụ: 🐱 → `1f431.svg`, 🧑‍🚒 → `1f9d1-200d-1f692.svg`.
+- Emoji không có file ảnh → game tự hiện emoji chữ của hệ điều hành.
+- Bổ sung cho môn Toán (2026-12-13): ⚖️ ➕ ➖ 🏆 💯 📅 🔁 🔷 🖐️ 🤲 🧮 🪜
+  (`2696, 2795, 2796, 1f3c6, 1f4af, 1f4c5, 1f501, 1f537, 1f590, 1f932, 1f9ee,
+  1fa9c`; người dùng tay: thư mục `Default/Color/`). Cùng nguồn, cùng giấy phép MIT.
+- Bổ sung cho Toán Lớp 2: 📊 💰 ⏰ 📆 〰️ ✖️ 🎱 🏷️ (`1f4ca, 1f4b0, 23f0, 1f4c6,
+  3030, 2716, 1f3b1, 1f3f7`). Cùng nguồn, giấy phép MIT.
+- Bổ sung cho Toán Lớp 3–5: 🔍 ⭕ 🍪 📒 🥄 ⏱️ 🛢️ 🪙 🎯 📍 🥧 (`1f50d, 2b55, 1f36a,
+  1f4d2, 1f944, 23f1, 1f6e2, 1fa99, 1f3af, 1f4cd, 1f967`). Cùng nguồn, giấy phép MIT.
+- Bổ sung cho Toán (2026-12-21, thêm câu chủ đề ít câu): 🐓 🍱 🌇 🌃 🧻 (`1f413,
+  1f371, 1f307, 1f303, 1f9fb`). Cùng nguồn, giấy phép MIT.
+
+## Hình vẽ riêng — `images/clipart/`
+Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js`).
+- Nguồn: **Openclipart** — https://openclipart.org
+- Giấy phép: **CC0 1.0 / Public Domain** (dùng tự do, không bắt buộc ghi nguồn).
+
+| File | Openclipart ID | Ghi chú |
+|------|----------------|---------|
+| `nurse.svg` | 244864 | Nurse Avatar 2 |
+| `kitchen.svg` | 253185 | Kitchen counter and sink |
+| `lake.png` | 268815 | Low Poly Lake McDonald — SVG gốc 4 MB, đã chuyển sang PNG 512px |
+| `driver.svg` | 315842 | Man in car |
+| `zebu.svg` | 25448 | Brahman |
+| `wash-the-clothes.svg` | 312076 | Laundry |
+| `wash-the-dishes.svg` | 302178 | Washing Dishes |
+| `dentist.svg` | 296536 | Open Wide |
+| `river.svg` | 297850 | River |
+| `jelly.svg` | 71707 | Jelly Line Art |
+| `crow.svg` | 319553 | Black crow bird |
+
+## Font — `fonts/`
+- **Baloo 2** (variable font, độ đậm 400–800, có hỗ trợ tiếng Việt)
+- Nguồn: https://github.com/google/fonts/tree/main/ofl/baloo2
+  (dự án gốc: https://github.com/EkType/Baloo2)
+- Giấy phép: **SIL Open Font License 1.1** — xem `fonts/OFL.txt`.
+
+## Âm thanh — `audio/`
+- `audio/en/words/<từ>.mp3`: giọng đọc từ vựng Tiếng Anh, tạo bằng **Vbee AIVoice**
+  (vbee.vn), giọng **Olivia-Premium** (`en-US-Wavenet-F-Premium`), tốc độ 1x.
+  Tên file = từ viết thường, khoảng trắng → `-` (vd `ice-cream.mp3`).
+- `audio/en/sentences/<câu>.mp3`: câu điền từ Lớp 3–5 (chỗ trống đọc thành
+  ngắt nghỉ), cùng giọng. Tên file = câu viết thường, `___` → `blank`
+  (vd `touch-your-blank.mp3`), dài quá 60 ký tự thì cắt bớt.
+- Dùng theo điều khoản tài khoản Vbee của người dùng.
