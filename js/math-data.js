@@ -187,7 +187,15 @@
     { thing: "🍎", thingName: "quả táo", ref: "🧺", refName: "cái giỏ",   relation: "trong" },
     { thing: "🍎", thingName: "quả táo", ref: "🧺", refName: "cái giỏ",   relation: "ngoài" },
     { thing: "🦆", thingName: "con vịt", ref: "🌳", refName: "cái cây",   relation: "bên trái" },
-    { thing: "🦆", thingName: "con vịt", ref: "🌳", refName: "cái cây",   relation: "bên phải" }
+    { thing: "🦆", thingName: "con vịt", ref: "🌳", refName: "cái cây",   relation: "bên phải" },
+    { thing: "🐵", thingName: "con khỉ", ref: "🛏️", refName: "cái giường", relation: "trên" },
+    { thing: "🐵", thingName: "con khỉ", ref: "🛏️", refName: "cái giường", relation: "dưới" },
+    { thing: "🚗", thingName: "ô tô", ref: "🏫", refName: "trường học", relation: "bên trái" },
+    { thing: "🚗", thingName: "ô tô", ref: "🏫", refName: "trường học", relation: "bên phải" },
+    { thing: "🥕", thingName: "củ cà rốt", ref: "🥣", refName: "cái bát", relation: "trong" },
+    { thing: "🥕", thingName: "củ cà rốt", ref: "🥣", refName: "cái bát", relation: "ngoài" },
+    { thing: "🐔", thingName: "con gà", ref: "🏠", refName: "ngôi nhà", relation: "bên trái" },
+    { thing: "🐔", thingName: "con gà", ref: "🏠", refName: "ngôi nhà", relation: "bên phải" }
   ];
 
   // Đơn vị đo cho kiểu "unit-convert": [tên viết, số đơn vị nhỏ nhất, cách đọc]
@@ -199,7 +207,7 @@
   const AREA_UNITS = [["mm²", 1, "mi-li-mét vuông"], ["cm²", 100, "xăng-ti-mét vuông"],
                       ["dm²", 10000, "đề-xi-mét vuông"], ["m²", 1000000, "mét vuông"]];
   const TIME_UNITS = [["giây", 1, "giây"], ["phút", 60, "phút"], ["giờ", 3600, "giờ"]];
-  // Hộp bóng cho kiểu "chance" (Lớp 2 + Lớp 3)
+  // Hộp bóng cho kiểu "chance" (Lớp 3)
   const CHANCE_COLORS = [
     { name: "đỏ",   css: "#e03131" },
     { name: "xanh", css: "#1c7ed6" },
@@ -211,7 +219,9 @@
     ["đỏ", "xanh", "đỏ", "xanh"],
     ["vàng", "vàng", "đỏ"],
     ["đỏ", "xanh", "vàng"],
-    ["xanh", "xanh", "vàng", "vàng"]
+    ["xanh", "xanh", "vàng", "vàng"],
+    ["đỏ", "đỏ", "đỏ", "xanh"],
+    ["vàng", "vàng", "vàng"]
   ];
 
   /** @type {any} */ (window).MATH_DATA = {
@@ -356,7 +366,22 @@
         /* ----- Chủ đề 4: Làm quen với một số hình khối ----- */
         "cube-box": {
           label: "Khối lập phương, khối hộp", icon: "🧊", source: "kntt", unit: "Bài 14",
-          questionTypes: ["solid"],
+          questionTypes: ["solid", "count", "quiz"],
+          min: 3, max: 9, objects: ["🎲", "📦"],
+          quiz: [
+            { q: "Khối ru-bích có dạng khối gì?", answer: "Khối lập phương", wrong: ["Khối hộp chữ nhật", "Khối cầu"],
+              why: "Khối ru-bích có các mặt đều là hình vuông bằng nhau nên là khối lập phương." },
+            { q: "Tủ lạnh có dạng khối gì?", answer: "Khối hộp chữ nhật", wrong: ["Khối lập phương", "Khối cầu"],
+              why: "Tủ lạnh cao hơn chiều rộng, có mặt là hình chữ nhật nên là khối hộp chữ nhật." },
+            { q: "Viên gạch xây nhà có dạng khối gì?", answer: "Khối hộp chữ nhật", wrong: ["Khối lập phương", "Khối cầu"],
+              why: "Viên gạch xây nhà dài hơn chiều rộng, có mặt là hình chữ nhật nên là khối hộp chữ nhật." },
+            { q: "Bể cá có mặt trước là hình chữ nhật. Bể cá có dạng khối gì?", answer: "Khối hộp chữ nhật", wrong: ["Khối lập phương", "Khối cầu"],
+              why: "Bể cá có mặt là hình chữ nhật nên là khối hộp chữ nhật. Khối lập phương thì mọi mặt đều là hình vuông." },
+            { q: "Các mặt của khối lập phương là hình gì?", answer: "Hình vuông", wrong: ["Hình tròn", "Hình tam giác"],
+              why: "Bé nhìn con xúc xắc: mặt nào cũng là hình vuông." },
+            { q: "Mặt của khối hộp chữ nhật thường là hình gì?", answer: "Hình chữ nhật", wrong: ["Hình tròn", "Hình tam giác"],
+              why: "Bé nhìn hộp sữa: các mặt của hộp là hình chữ nhật." }
+          ],
           items: [
             { name: "khối lập phương",   examples: ["🎲", "🧊"] },
             { name: "khối hộp chữ nhật", examples: ["📦", "🧃", "📚"] }
@@ -366,7 +391,8 @@
           label: "Vị trí, định hướng", icon: "🧭", source: "kntt", unit: "Bài 15",
           questionTypes: ["position"],
           items: POSITIONS_BASIC.concat([
-            { thing: "🚗", thingName: "ô tô", ref: "🚌", refName: "hai xe buýt", relation: "giữa" }
+            { thing: "🚗", thingName: "ô tô", ref: "🚌", refName: "hai xe buýt", relation: "giữa" },
+            { thing: "🐰", thingName: "con thỏ", ref: "🌳", refName: "hai cái cây", relation: "giữa" }
           ])
         },
 
@@ -395,8 +421,38 @@
         },
         "centimetre": {
           label: "Xăng-ti-mét", icon: "📐", source: "kntt", unit: "Bài 26–27",
-          questionTypes: ["measure-cm"],
-          min: 2, max: 15
+          questionTypes: ["measure-cm", "quiz"],
+          min: 2, max: 15,
+          quiz: [
+            { q: "3 cm + 4 cm = ?", say: "3 xăng-ti-mét cộng 4 xăng-ti-mét bằng bao nhiêu?", answer: "7 cm", wrong: ["6 cm", "8 cm"], sayAnswer: "7 xăng-ti-mét",
+              why: "Cộng hai số đo cùng đơn vị xăng-ti-mét: 3 + 4 = 7, rồi viết cm ở sau." },
+            { q: "5 cm + 5 cm = ?", say: "5 xăng-ti-mét cộng 5 xăng-ti-mét bằng bao nhiêu?", answer: "10 cm", wrong: ["9 cm", "0 cm"], sayAnswer: "10 xăng-ti-mét",
+              why: "Cộng hai số đo: 5 + 5 = 10, rồi viết cm ở sau. 0 cm là trừ nhầm." },
+            { q: "2 cm + 6 cm = ?", say: "2 xăng-ti-mét cộng 6 xăng-ti-mét bằng bao nhiêu?", answer: "8 cm", wrong: ["7 cm", "4 cm"], sayAnswer: "8 xăng-ti-mét",
+              why: "Cộng hai số đo: 2 + 6 = 8, rồi viết cm ở sau. 4 cm là trừ nhầm." },
+            { q: "9 cm − 4 cm = ?", say: "9 xăng-ti-mét trừ 4 xăng-ti-mét bằng bao nhiêu?", answer: "5 cm", wrong: ["6 cm", "4 cm"], sayAnswer: "5 xăng-ti-mét",
+              why: "Trừ hai số đo: 9 − 4 = 5, rồi viết cm ở sau." },
+            { q: "8 cm − 3 cm = ?", say: "8 xăng-ti-mét trừ 3 xăng-ti-mét bằng bao nhiêu?", answer: "5 cm", wrong: ["11 cm", "4 cm"], sayAnswer: "5 xăng-ti-mét",
+              why: "Trừ hai số đo: 8 − 3 = 5, rồi viết cm ở sau. 11 cm là cộng nhầm." },
+            { q: "10 cm − 7 cm = ?", say: "10 xăng-ti-mét trừ 7 xăng-ti-mét bằng bao nhiêu?", answer: "3 cm", wrong: ["4 cm", "2 cm"], sayAnswer: "3 xăng-ti-mét",
+              why: "Trừ hai số đo: 10 − 7 = 3, rồi viết cm ở sau." },
+            { q: "Bút chì dài 8 cm, cục tẩy dài 3 cm. Bút chì dài hơn cục tẩy bao nhiêu cm?", emoji: "✏️", say: "Bút chì dài 8 xăng-ti-mét, cục tẩy dài 3 xăng-ti-mét. Bút chì dài hơn cục tẩy bao nhiêu xăng-ti-mét?", answer: "5 cm", wrong: ["11 cm", "6 cm"], sayAnswer: "5 xăng-ti-mét",
+              why: "Muốn biết dài hơn bao nhiêu thì làm phép trừ: 8 − 3 = 5 (cm). 11 cm là cộng nhầm." },
+            { q: "Sợi dây dài 10 cm, cắt đi 4 cm. Sợi dây còn lại bao nhiêu cm?", say: "Sợi dây dài 10 xăng-ti-mét, cắt đi 4 xăng-ti-mét. Sợi dây còn lại bao nhiêu xăng-ti-mét?", answer: "6 cm", wrong: ["14 cm", "5 cm"], sayAnswer: "6 xăng-ti-mét",
+              why: "Cắt đi là bớt đi nên làm phép trừ: 10 − 4 = 6 (cm). 14 cm là cộng nhầm." },
+            { q: "Nối băng giấy dài 5 cm với băng giấy dài 4 cm. Cả hai băng dài bao nhiêu cm?", say: "Nối băng giấy dài 5 xăng-ti-mét với băng giấy dài 4 xăng-ti-mét. Cả hai băng dài bao nhiêu xăng-ti-mét?", answer: "9 cm", wrong: ["1 cm", "8 cm"], sayAnswer: "9 xăng-ti-mét",
+              why: "Nối lại là gộp vào nên làm phép cộng: 5 + 4 = 9 (cm). 1 cm là trừ nhầm." },
+            { q: "Băng đỏ dài 7 cm, băng xanh dài 9 cm. Băng nào dài hơn?", say: "Băng đỏ dài 7 xăng-ti-mét, băng xanh dài 9 xăng-ti-mét. Băng nào dài hơn?", answer: "Băng xanh", wrong: ["Băng đỏ", "Dài bằng nhau"],
+              why: "So sánh hai số đo: 9 lớn hơn 7, nên băng xanh dài hơn." },
+            { q: "Bút chì mới dài khoảng bao nhiêu?", emoji: "✏️", answer: "18 cm", wrong: ["1 cm", "100 cm"], sayAnswer: "18 xăng-ti-mét",
+              why: "1 cm chỉ bằng khoảng bề rộng ngón tay bé, còn 100 cm gần bằng chiều cao em nhỏ. Bút chì mới dài khoảng 18 cm." },
+            { q: "Xăng-ti-mét viết tắt là gì?", answer: "cm", wrong: ["kg", "l"],
+              why: "Xăng-ti-mét viết tắt là cm. Còn kg là ki-lô-gam (đo cân nặng), l là lít (đo nước, sữa)." },
+            { q: "Muốn đo độ dài bút chì, bé dùng gì?", answer: "Thước kẻ", wrong: ["Cái cân", "Đồng hồ"],
+              why: "Thước kẻ có vạch xăng-ti-mét để đo độ dài. Cái cân đo nặng nhẹ, đồng hồ xem giờ." },
+            { q: "Khi đo, bé đặt một đầu bút chì vào vạch số mấy?", emoji: "📏", answer: "Số 0", wrong: ["Số 1", "Số 10"],
+              why: "Đặt một đầu bút chì vào vạch 0 thì đầu kia chỉ đúng số xăng-ti-mét." }
+          ]
         },
 
         /* ----- Chủ đề 8: Phép cộng, phép trừ (không nhớ) trong phạm vi 100 ----- */
@@ -419,7 +475,37 @@
         },
         "weekdays": {
           label: "Các ngày trong tuần", icon: "📅", source: "kntt", unit: "Bài 35–36",
-          questionTypes: ["weekday"],
+          questionTypes: ["weekday", "quiz"],
+          quiz: [
+            { q: "Một tuần có mấy ngày?", answer: "7 ngày", wrong: ["5 ngày", "6 ngày"],
+              why: "Đếm: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật. Tất cả có 7 ngày." },
+            { q: "Ngày nào ngay sau thứ Bảy và là ngày nghỉ cuối tuần?", answer: "Chủ nhật", wrong: ["thứ Sáu", "thứ Hai"],
+              why: "Sau thứ Bảy là Chủ nhật. Đó là ngày nghỉ cuối tuần." },
+            { q: "Sau Chủ nhật, ngày đầu tiên đi học là thứ mấy?", answer: "thứ Hai", wrong: ["thứ Ba", "thứ Bảy"],
+              why: "Sau Chủ nhật là thứ Hai, ngày đầu tuần đi học." },
+            { q: "Ngày nào ở giữa thứ Ba và thứ Năm?", answer: "thứ Tư", wrong: ["thứ Hai", "thứ Sáu"],
+              why: "Đọc theo thứ tự: thứ Ba, thứ Tư, thứ Năm. Ở giữa là thứ Tư." },
+            { q: "Ngày nào ở giữa thứ Sáu và Chủ nhật?", answer: "thứ Bảy", wrong: ["thứ Năm", "thứ Hai"],
+              why: "Đọc theo thứ tự: thứ Sáu, thứ Bảy, Chủ nhật. Ở giữa là thứ Bảy." },
+            { q: "Hôm nay là thứ Hai. Ngày kia là thứ mấy?", answer: "thứ Tư", wrong: ["thứ Ba", "thứ Năm"],
+              why: "Ngày kia là 2 ngày nữa: ngày mai là thứ Ba, ngày kia là thứ Tư." },
+            { q: "Hôm nay là thứ Năm. Ngày kia là thứ mấy?", answer: "thứ Bảy", wrong: ["thứ Sáu", "Chủ nhật"],
+              why: "Ngày kia là 2 ngày nữa: ngày mai là thứ Sáu, ngày kia là thứ Bảy." },
+            { q: "Hôm nay là thứ Sáu. Hôm kia là thứ mấy?", answer: "thứ Tư", wrong: ["thứ Năm", "thứ Ba"],
+              why: "Hôm kia là 2 ngày trước: hôm qua là thứ Năm, hôm kia là thứ Tư." },
+            { q: "Hôm nay là thứ Ba. Hôm kia là thứ mấy?", answer: "Chủ nhật", wrong: ["thứ Hai", "thứ Bảy"],
+              why: "Hôm kia là 2 ngày trước: hôm qua là thứ Hai, hôm kia là Chủ nhật." },
+            { q: "Hôm qua là thứ Ba. Hôm nay là thứ mấy?", answer: "thứ Tư", wrong: ["thứ Hai", "thứ Năm"],
+              why: "Hôm nay là ngày ngay sau hôm qua. Sau thứ Ba là thứ Tư." },
+            { q: "Ngày mai là thứ Sáu. Hôm nay là thứ mấy?", answer: "thứ Năm", wrong: ["thứ Bảy", "thứ Tư"],
+              why: "Hôm nay là ngày ngay trước ngày mai. Trước thứ Sáu là thứ Năm." },
+            { q: "Bé đi học từ thứ Hai đến hết thứ Sáu. Bé đi học mấy ngày?", emoji: "🎒", answer: "5 ngày", wrong: ["4 ngày", "6 ngày"],
+              why: "Đếm cả ngày đầu và ngày cuối: thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu. Có 5 ngày." },
+            { q: "Bé nghỉ học thứ Bảy và Chủ nhật. Bé nghỉ mấy ngày?", answer: "2 ngày", wrong: ["1 ngày", "3 ngày"],
+              why: "Đếm: thứ Bảy, Chủ nhật. Có 2 ngày." },
+            { q: "Hôm nay là thứ Tư. Đúng 1 tuần sau là thứ mấy?", answer: "thứ Tư", wrong: ["thứ Năm", "thứ Ba"],
+              why: "Một tuần có 7 ngày. Sau đúng 7 ngày, tên ngày lặp lại, nên vẫn là thứ Tư." }
+          ],
           days: ["thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy", "Chủ nhật"]
         },
 
@@ -542,7 +628,31 @@
             { q: "Can có 10 l nước, rót ra 4 l. Trong can còn lại bao nhiêu?", emoji: "🥛",
               say: "Can có 10 lít nước, rót ra 4 lít. Trong can còn lại bao nhiêu?",
               answer: "6 l", wrong: ["14 l", "5 l"], sayAnswer: "6 lít",
-              why: "Rót ra là bớt đi nên làm phép trừ: 10 − 4 = 6 (l). 14 l là cộng nhầm." }
+              why: "Rót ra là bớt đi nên làm phép trừ: 10 − 4 = 6 (l). 14 l là cộng nhầm." },
+            { q: "6 l + 9 l = ?", say: "6 lít cộng 9 lít bằng bao nhiêu?", answer: "15 l", wrong: ["14 l", "16 l"], sayAnswer: "15 lít",
+              why: "Cộng hai số đo cùng đơn vị lít: 6 + 9 = 15, rồi viết l ở sau." },
+            { q: "17 l − 8 l = ?", say: "17 lít trừ 8 lít bằng bao nhiêu?", answer: "9 l", wrong: ["10 l", "11 l"], sayAnswer: "9 lít",
+              why: "Trừ hai số đo cùng đơn vị lít: 17 − 8 = 9, rồi viết l ở sau." },
+            { q: "15 l + 5 l = ?", say: "15 lít cộng 5 lít bằng bao nhiêu?", answer: "20 l", wrong: ["10 l", "19 l"], sayAnswer: "20 lít",
+              why: "Cộng hai số đo: 15 + 5 = 20, rồi viết l ở sau. 10 l là trừ nhầm." },
+            { q: "5 l + 3 l − 2 l = ?", say: "5 lít cộng 3 lít trừ 2 lít bằng bao nhiêu?", answer: "6 l", wrong: ["10 l", "8 l"], sayAnswer: "6 lít",
+              why: "Tính từ trái sang phải: 5 + 3 = 8, rồi 8 − 2 = 6 (l). 8 l là quên trừ 2, 10 l là cộng nhầm." },
+            { q: "Xô đựng 8 l nước, can đựng 5 l nước. Cả hai đựng bao nhiêu lít nước?", emoji: "💧", say: "Xô đựng 8 lít nước, can đựng 5 lít nước. Cả hai đựng bao nhiêu lít nước?", answer: "13 l", wrong: ["3 l", "12 l"], sayAnswer: "13 lít",
+              why: "Hỏi cả hai thì làm phép cộng: 8 + 5 = 13 (l). 3 l là trừ nhầm." },
+            { q: "Can đựng 10 l nước, ấm đựng 2 l nước. Can đựng nhiều hơn ấm bao nhiêu lít?", emoji: "💧", say: "Can đựng 10 lít nước, ấm đựng 2 lít nước. Can đựng nhiều hơn ấm bao nhiêu lít?", answer: "8 l", wrong: ["12 l", "7 l"], sayAnswer: "8 lít",
+              why: "Hỏi nhiều hơn bao nhiêu thì làm phép trừ: 10 − 2 = 8 (l). 12 l là cộng nhầm." },
+            { q: "Thùng có 20 l nước, đã dùng 5 l. Trong thùng còn lại bao nhiêu lít nước?", emoji: "💧", say: "Thùng có 20 lít nước, đã dùng 5 lít. Trong thùng còn lại bao nhiêu lít nước?", answer: "15 l", wrong: ["25 l", "10 l"], sayAnswer: "15 lít",
+              why: "Đã dùng là bớt đi nên làm phép trừ: 20 − 5 = 15 (l). 25 l là cộng nhầm." },
+            { q: "Buổi sáng bán 9 l sữa, buổi chiều bán 6 l sữa. Cả ngày bán bao nhiêu lít sữa?", emoji: "🥛", say: "Buổi sáng bán 9 lít sữa, buổi chiều bán 6 lít sữa. Cả ngày bán bao nhiêu lít sữa?", answer: "15 l", wrong: ["3 l", "14 l"], sayAnswer: "15 lít",
+              why: "Cả ngày là gộp sáng và chiều: 9 + 6 = 15 (l). 3 l là trừ nhầm." },
+            { q: "Can có 7 l nước. Đổ thêm bao nhiêu lít để có 10 l?", emoji: "💧", say: "Can có 7 lít nước. Đổ thêm bao nhiêu lít để có 10 lít?", answer: "3 l", wrong: ["17 l", "4 l"], sayAnswer: "3 lít",
+              why: "Lấy số lít cần có trừ số lít đang có: 10 − 7 = 3 (l)." },
+            { q: "Can đỏ đựng được 5 l, can xanh đựng được 3 l. Can nào đựng được nhiều hơn?", say: "Can đỏ đựng được 5 lít, can xanh đựng được 3 lít. Can nào đựng được nhiều hơn?", answer: "Can đỏ", wrong: ["Can xanh", "Bằng nhau"],
+              why: "So sánh hai số đo: 5 lớn hơn 3, nên can đỏ đựng được nhiều hơn." },
+            { q: "Đo lượng nước trong can, ta dùng đơn vị nào?", answer: "Lít", wrong: ["Xăng-ti-mét", "Ki-lô-gam"],
+              why: "Lít dùng để đo lượng nước, sữa, dầu… Xăng-ti-mét đo độ dài, ki-lô-gam đo cân nặng." },
+            { q: "Một xô nước xách tay đựng khoảng bao nhiêu lít?", emoji: "💧", answer: "10 l", wrong: ["100 l", "1000 l"], sayAnswer: "10 lít",
+              why: "Xô nước xách tay đựng khoảng 10 l. 100 l là cả một thùng lớn, không ai xách tay nổi." }
           ]
         },
 
@@ -727,13 +837,41 @@
         },
         "money": {
           label: "Tiền Việt Nam", icon: "💰", source: "kntt", unit: "Bài 56",
-          questionTypes: ["money"],
+          questionTypes: ["money", "quiz"],
           // tờ tiền vẽ đơn giản (màu + mệnh giá), không mô phỏng tiền thật
           notes: [
             { value: 100,  color: "#b2f2bb" },
             { value: 200,  color: "#ffd8a8" },
             { value: 500,  color: "#a5d8ff" },
             { value: 1000, color: "#d0bfff" }
+          ],
+          quiz: [
+            { q: "1 tờ 1000 đồng đổi được mấy tờ 500 đồng?", answer: "2 tờ", wrong: ["5 tờ", "10 tờ"],
+              why: "Đếm thêm 500: 500, 1000. Đếm 2 lần thì đủ 1000 đồng." },
+            { q: "1 tờ 1000 đồng đổi được mấy tờ 200 đồng?", answer: "5 tờ", wrong: ["2 tờ", "4 tờ"],
+              why: "Đếm thêm 200: 200, 400, 600, 800, 1000. Đếm 5 lần thì đủ 1000 đồng." },
+            { q: "1 tờ 1000 đồng đổi được mấy tờ 100 đồng?", answer: "10 tờ", wrong: ["5 tờ", "2 tờ"],
+              why: "Đếm thêm 100: 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000. Đếm 10 lần thì đủ 1000 đồng." },
+            { q: "1 tờ 500 đồng đổi được mấy tờ 100 đồng?", answer: "5 tờ", wrong: ["4 tờ", "2 tờ"],
+              why: "Đếm thêm 100: 100, 200, 300, 400, 500. Đếm 5 lần thì đủ 500 đồng." },
+            { q: "1 tờ 200 đồng đổi được mấy tờ 100 đồng?", answer: "2 tờ", wrong: ["1 tờ", "3 tờ"],
+              why: "Đếm thêm 100: 100, 200. Đếm 2 lần thì đủ 200 đồng." },
+            { q: "2 tờ 500 đồng đổi được 1 tờ nào?", answer: "1000 đồng", wrong: ["500 đồng", "200 đồng"],
+              why: "500 + 500 = 1000, nên đổi được 1 tờ 1000 đồng." },
+            { q: "2 tờ 200 đồng và 1 tờ 100 đồng đổi được 1 tờ nào?", answer: "500 đồng", wrong: ["200 đồng", "1000 đồng"],
+              why: "200 + 200 + 100 = 500, nên đổi được 1 tờ 500 đồng." },
+            { q: "Trong các tờ 200 đồng, 500 đồng, 1000 đồng, tờ nào có giá trị lớn nhất?", answer: "1000 đồng", wrong: ["500 đồng", "200 đồng"],
+              why: "So sánh các số: 1000 lớn hơn 500, 500 lớn hơn 200. Lớn nhất là 1000 đồng." },
+            { q: "Trong các tờ 100 đồng, 200 đồng, 500 đồng, tờ nào có giá trị bé nhất?", answer: "100 đồng", wrong: ["200 đồng", "500 đồng"],
+              why: "So sánh các số: 100 bé hơn 200, 200 bé hơn 500. Bé nhất là 100 đồng." },
+            { q: "Bé có 500 đồng, mua kẹo hết 200 đồng. Bé còn lại bao nhiêu tiền?", emoji: "🍬", answer: "300 đồng", wrong: ["700 đồng", "200 đồng"],
+              why: "Mua hết là bớt đi nên làm phép trừ: 500 − 200 = 300 (đồng). 700 đồng là cộng nhầm." },
+            { q: "Bé có 1000 đồng, mua tẩy hết 600 đồng. Bé còn lại bao nhiêu tiền?", answer: "400 đồng", wrong: ["600 đồng", "500 đồng"],
+              why: "Làm phép trừ: 1000 − 600 = 400 (đồng). 600 đồng là số tiền đã tiêu." },
+            { q: "Bút giá 500 đồng, tẩy giá 400 đồng. Mua cả hai hết bao nhiêu tiền?", emoji: "✏️", answer: "900 đồng", wrong: ["100 đồng", "800 đồng"],
+              why: "Mua cả hai thì làm phép cộng: 500 + 400 = 900 (đồng). 100 đồng là trừ nhầm." },
+            { q: "Bé có 500 đồng, muốn mua nhãn vở giá 700 đồng. Bé còn thiếu bao nhiêu tiền?", answer: "200 đồng", wrong: ["1200 đồng", "300 đồng"],
+              why: "Lấy giá tiền trừ số tiền đang có: 700 − 500 = 200 (đồng). 1200 đồng là cộng nhầm." }
           ]
         },
 
@@ -774,7 +912,11 @@
             ["đỏ", "xanh", "đỏ", "xanh"],
             ["vàng", "vàng", "đỏ"],
             ["đỏ", "xanh", "vàng"],
-            ["vàng", "vàng", "vàng", "vàng", "vàng"]
+            ["vàng", "vàng", "vàng", "vàng", "vàng"],
+            ["xanh", "xanh", "xanh", "đỏ"],
+            ["vàng", "vàng", "xanh"],
+            ["đỏ", "đỏ", "vàng", "vàng"],
+            ["vàng", "xanh", "đỏ", "đỏ"]
           ]
         },
 
@@ -821,7 +963,29 @@
             { q: "1 dm bằng bao nhiêu cm?", answer: "10 cm", wrong: ["100 cm", "1 cm"], say: "1 đề-xi-mét bằng bao nhiêu xăng-ti-mét?", why: "1 dm = 10 cm: một gang tay người lớn dài khoảng 2 dm. Đơn vị liền nhau (dm và cm) gấp nhau 10 lần." },
             { q: "1 km bằng bao nhiêu m?", answer: "1000 m", wrong: ["100 m", "10 m"], say: "1 ki-lô-mét bằng bao nhiêu mét?", why: "Ki-lô nghĩa là \"nghìn\": 1 km = 1000 m, giống 1 kg = 1000 g. Đi bộ 1 km mất khoảng 15 phút." },
             { q: "Hình tứ giác có mấy cạnh?", answer: "4 cạnh", wrong: ["3 cạnh", "5 cạnh"], why: "\"Tứ\" nghĩa là bốn: hình tứ giác có 4 cạnh và 4 góc (4 đỉnh)." },
-            { q: "Hình tam giác có mấy đỉnh?", answer: "3 đỉnh", wrong: ["4 đỉnh", "2 đỉnh"], why: "\"Tam\" nghĩa là ba: hình tam giác có 3 cạnh, 3 góc và 3 đỉnh." }
+            { q: "Hình tam giác có mấy đỉnh?", answer: "3 đỉnh", wrong: ["4 đỉnh", "2 đỉnh"], why: "\"Tam\" nghĩa là ba: hình tam giác có 3 cạnh, 3 góc và 3 đỉnh." },
+            { q: "Hình tứ giác có mấy đỉnh?", answer: "4 đỉnh", wrong: ["3 đỉnh", "5 đỉnh"],
+              why: "\"Tứ\" nghĩa là bốn: hình tứ giác có 4 cạnh và 4 đỉnh." },
+            { q: "3 m bằng bao nhiêu cm?", say: "3 mét bằng bao nhiêu xăng-ti-mét?", answer: "300 cm", wrong: ["30 cm", "3000 cm"], sayAnswer: "300 xăng-ti-mét",
+              why: "1 m = 100 cm, nên 3 m = 3 × 100 = 300 cm." },
+            { q: "5 dm bằng bao nhiêu cm?", say: "5 đề-xi-mét bằng bao nhiêu xăng-ti-mét?", answer: "50 cm", wrong: ["500 cm", "5 cm"], sayAnswer: "50 xăng-ti-mét",
+              why: "1 dm = 10 cm, nên 5 dm = 5 × 10 = 50 cm." },
+            { q: "2 km bằng bao nhiêu m?", say: "2 ki-lô-mét bằng bao nhiêu mét?", answer: "2000 m", wrong: ["200 m", "20 m"], sayAnswer: "2000 mét",
+              why: "1 km = 1000 m, nên 2 km = 2 × 1000 = 2000 m." },
+            { q: "1 m bằng bao nhiêu dm?", say: "1 mét bằng bao nhiêu đề-xi-mét?", answer: "10 dm", wrong: ["100 dm", "1 dm"], sayAnswer: "10 đề-xi-mét",
+              why: "1 m = 10 dm. Nhầm với 100 là số xăng-ti-mét: 1 m = 100 cm." },
+            { q: "1 m 20 cm bằng bao nhiêu cm?", say: "1 mét 20 xăng-ti-mét bằng bao nhiêu xăng-ti-mét?", answer: "120 cm", wrong: ["21 cm", "30 cm"], sayAnswer: "120 xăng-ti-mét",
+              why: "1 m = 100 cm, nên 1 m 20 cm = 100 + 20 = 120 cm." },
+            { q: "So sánh 1 m và 90 cm.", say: "So sánh 1 mét và 90 xăng-ti-mét.", answer: "1 m dài hơn", wrong: ["90 cm dài hơn", "Dài bằng nhau"], sayAnswer: "1 mét dài hơn",
+              why: "Đổi về cùng đơn vị: 1 m = 100 cm. 100 cm dài hơn 90 cm, nên 1 m dài hơn." },
+            { q: "Cửa ra vào lớp học cao khoảng bao nhiêu?", emoji: "🚪", answer: "2 m", wrong: ["2 dm", "2 km"], sayAnswer: "2 mét",
+              why: "2 dm chỉ bằng khoảng một gang tay người lớn, 2 km là cả một quãng đường dài. Cửa cao khoảng 2 m." },
+            { q: "Đường gấp khúc có ba đoạn dài 12 cm, 8 cm và 10 cm. Đường gấp khúc dài bao nhiêu cm?", say: "Đường gấp khúc có ba đoạn dài 12 xăng-ti-mét, 8 xăng-ti-mét và 10 xăng-ti-mét. Đường gấp khúc dài bao nhiêu xăng-ti-mét?", answer: "30 cm", wrong: ["20 cm", "22 cm"], sayAnswer: "30 xăng-ti-mét",
+              why: "Cộng độ dài cả ba đoạn: 12 + 8 + 10 = 30 (cm). 20 cm là quên đoạn 10 cm, 22 cm là quên đoạn 8 cm." },
+            { q: "Hình tam giác có ba cạnh đều dài 6 cm. Chu vi hình tam giác là bao nhiêu cm?", say: "Hình tam giác có ba cạnh đều dài 6 xăng-ti-mét. Chu vi hình tam giác là bao nhiêu xăng-ti-mét?", answer: "18 cm", wrong: ["12 cm", "24 cm"], sayAnswer: "18 xăng-ti-mét",
+              why: "Chu vi là tổng độ dài các cạnh: 6 + 6 + 6 = 18 (cm). 12 cm là mới cộng 2 cạnh." },
+            { q: "Hình tứ giác có bốn cạnh đều dài 5 cm. Chu vi hình tứ giác là bao nhiêu cm?", say: "Hình tứ giác có bốn cạnh đều dài 5 xăng-ti-mét. Chu vi hình tứ giác là bao nhiêu xăng-ti-mét?", answer: "20 cm", wrong: ["15 cm", "25 cm"], sayAnswer: "20 xăng-ti-mét",
+              why: "Chu vi là tổng độ dài các cạnh: 5 + 5 + 5 + 5 = 20 (cm). 15 cm là mới cộng 3 cạnh." }
           ]
         },
 
@@ -1064,9 +1228,23 @@
         },
         "chance": {
           label: "Khả năng xảy ra của một sự kiện", icon: "🎱", source: "kntt", unit: "Bài 74",
-          questionTypes: ["chance"],
+          questionTypes: ["chance", "quiz"],
           colors: CHANCE_COLORS,
-          bags: CHANCE_BAGS
+          bags: CHANCE_BAGS,
+          quiz: [
+            { q: "Gieo một con xúc xắc. Khả năng ra mặt 7 chấm là gì?", emoji: "🎲", answer: "Không thể", wrong: ["Chắc chắn", "Có thể"],
+              why: "Xúc xắc chỉ có các mặt 1, 2, 3, 4, 5, 6 chấm, không có mặt 7 chấm, nên không thể xảy ra." },
+            { q: "Gieo một con xúc xắc. Khả năng ra mặt 6 chấm là gì?", emoji: "🎲", answer: "Có thể", wrong: ["Chắc chắn", "Không thể"],
+              why: "Xúc xắc có mặt 6 chấm nhưng còn 5 mặt khác, nên có thể ra 6 chấm, không chắc chắn." },
+            { q: "Gieo một con xúc xắc. Khả năng ra mặt ít hơn 7 chấm là gì?", emoji: "🎲", answer: "Chắc chắn", wrong: ["Có thể", "Không thể"],
+              why: "Các mặt có 1, 2, 3, 4, 5, 6 chấm, mặt nào cũng ít hơn 7 chấm, nên chắc chắn xảy ra." },
+            { q: "Tung một đồng xu. Khả năng ra mặt sấp là gì?", emoji: "🪙", answer: "Có thể", wrong: ["Chắc chắn", "Không thể"],
+              why: "Đồng xu có mặt sấp và mặt ngửa, nên có thể ra mặt sấp, cũng có thể ra mặt ngửa." },
+            { q: "Hôm nay là thứ Hai. Khả năng ngày mai là thứ Ba là gì?", answer: "Chắc chắn", wrong: ["Có thể", "Không thể"],
+              why: "Sau thứ Hai luôn là thứ Ba, nên chắc chắn xảy ra." },
+            { q: "Khả năng tháng 2 có 31 ngày là gì?", answer: "Không thể", wrong: ["Chắc chắn", "Có thể"],
+              why: "Tháng 2 chỉ có 28 hoặc 29 ngày, nên không thể có 31 ngày." }
+          ]
         },
 
         /* ----- Chủ đề 7 + 16: Ôn tập ----- */
@@ -1117,7 +1295,13 @@
               numbers: [[12, 5, 20, 8], [15, 4, 12, 6], [9, 8, 18, 5], [14, 6, 16, 4], [11, 7, 23, 5], [16, 3, 12, 6]] },
             { text: "Một xe chở {a} thùng hàng, mỗi thùng nặng {b} kg. Xe dỡ {c} kg ở kho thứ nhất và {d} kg ở kho thứ hai. Hỏi trên xe còn lại bao nhiêu ki-lô-gam hàng?",
               ops: ["x", "-", "-"], unit: "kg", emoji: "🚚",
-              numbers: [[20, 15, 120, 90], [12, 25, 100, 80], [30, 12, 150, 110], [16, 20, 75, 125], [25, 18, 200, 140], [14, 30, 160, 95]] }
+              numbers: [[20, 15, 120, 90], [12, 25, 100, 80], [30, 12, 150, 110], [16, 20, 75, 125], [25, 18, 200, 140], [14, 30, 160, 95]] },
+            { text: "Thư viện có {a} cuốn truyện, mua thêm {b} cuốn rồi xếp đều vào {c} kệ. Sau đó mỗi kệ cho mượn {d} cuốn. Hỏi mỗi kệ còn lại bao nhiêu cuốn truyện?",
+              ops: ["+", ":", "-"], unit: "cuốn", emoji: "📚",
+              numbers: [[120, 40, 8, 5], [150, 30, 6, 12], [96, 24, 5, 9], [200, 50, 10, 8], [135, 45, 9, 6], [170, 70, 8, 10]] },
+            { text: "Cửa hàng có {a} quả trứng, đã bán {b} quả. Số trứng còn lại xếp vào các hộp, mỗi hộp {c} quả. Mỗi hộp bán {d} nghìn đồng. Hỏi bán hết các hộp đó thu được bao nhiêu nghìn đồng?",
+              ops: ["-", ":", "x"], unit: "nghìn đồng", emoji: "🥚",
+              numbers: [[200, 80, 10, 35], [150, 30, 10, 30], [180, 60, 6, 20], [96, 36, 10, 32], [240, 90, 10, 34], [130, 50, 10, 36]] }
           ]
         },
 
