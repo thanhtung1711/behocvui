@@ -52,6 +52,6 @@ Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js
   ngắt nghỉ), cùng giọng. Tên file = câu viết thường, `___` → `blank`
   (vd `touch-your-blank.mp3`), dài quá 60 ký tự thì cắt bớt.
 - `audio/vi/tieng-viet/<từ bỏ dấu>-<4 số hex>.mp3`: môn Tiếng Việt (tên chữ
-  cái, câu "Hình nào có chữ …?", từ Mẫu giáo + Lớp 1; cụm từ, câu Lớp 2), cùng Vbee, giọng
+  cái, câu "Hình nào có chữ …?", từ Mẫu giáo + Lớp 1; cụm từ, câu Lớp 2 và Lớp 3), cùng Vbee, giọng
   **HN - Ngọc Huyền** (`hn_female_ngochuyen_full_48k-fhg`), tốc độ 1x (2026-12-22).
 - Dùng theo điều khoản tài khoản Vbee của người dùng.

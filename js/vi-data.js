@@ -18,6 +18,10 @@
        đọc qua bản tóm tắt tự động → nên đối chiếu sách thật). Cách ghi
        spelling / words / sentences / punctuation / marks / alphabet: xem
        khối "LỚP 2" trong js/vi.js.
+     - Lớp 3 (📗 Tiếng Việt 3 – KNTT, Tập 1: 32 bài, Tập 2: 30 bài): cùng cách
+       làm Lớp 2, thêm purposes (câu kể/hỏi/cảm/khiến), comparisons (so sánh),
+       synonyms/antonyms, questionParts (Ở đâu? Khi nào? Bằng gì? Để làm gì?
+       Vì sao?) — xem khối "LỚP 3" trong js/vi.js.
    -------------------------------------------------------------------------
    Mỗi chủ đề:
      label, icon (emoji), source ("mn" | "kntt"), unit (nhãn trên thẻ),
@@ -679,6 +683,265 @@
             "Bà trồng rau{,} trồng hoa trong vườn.", "Bạn có muốn về quê không{?}", "Trên cánh đồng có trâu{,} có bò và cò trắng."]
         }
       }
+    },
+    "lop-3": {
+      label: "Lớp 3",
+      color: "#2a9d8f",
+      topics: {
+        "t1-bai-1-4": {
+          label: "c/k, g/gh · Từ chỉ đặc điểm", icon: "🐿️", source: "kntt", unit: "Tập 1 · Bài 1–4",
+          questionTypes: ["spell-fill", "find-word-class", "classify-word"],
+          spelling: ["cái {k|c|kh}ìm", "{k|c|kh}ẹo dừa", "{c|k|kh}ửa sổ", "{c|k|kh}ân nặng", "{k|c|kh}ính lúp",
+            "{gh|g|ng}i chép", "{g|gh|ng}à gô", "báo {g|gh|ng}ấm", "{gh|g|ng}ế gỗ", "con {g|gh|ng}ấu", "cây {g|gh|ng}ậy"],
+          words: {
+            sv: ["bác nông dân", "con trâu", "cánh rừng", "bãi biển", "con sóc"],
+            hd: ["gặt lúa", "gặm cỏ", "nhặt vỏ sò", "ngắm hoàng hôn", "leo núi"],
+            dd: ["vàng ươm", "trắng muốt", "nhỏ xíu", "cao nghều", "thơm ngát", "mặn chát"]
+          }
+        },
+        "t1-bai-5-8": {
+          label: "ng/ngh, ch/tr · Từ chỉ hoạt động · Dấu hai chấm", icon: "🍳", source: "kntt", unit: "Tập 1 · Bài 5–8",
+          questionTypes: ["spell-fill", "find-word-class", "classify-word", "punctuation"],
+          marks: [":", ",", "."],
+          spelling: ["{ngh|ng|nh}e ngóng", "{ng|ngh|nh}ơ ngác", "{ngh|ng|nh}ĩ ngợi", "{ng|ngh|nh}ười lớn", "{ngh|ng|nh}ề nghiệp",
+            "{tr|ch|th}ung thành", "{ch|tr|th}ung cư", "{tr|ch|th}ung tâm", "tập {tr|ch|th}ung", "{tr|ch|th}ung bình"],
+          words: {
+            sv: ["rau cải", "cái chảo", "con dao", "nồi canh", "đĩa cá"],
+            hd: ["hái rau", "xào rau", "thái thịt", "rửa bát", "câu cá"],
+            dd: ["oi bức", "mát lạnh", "giòn tan", "thơm phức"]
+          },
+          punctuation: ["Mẹ mua nhiều thứ{:} rau, thịt, cá và trứng.", "Mùa hè, em được đi nhiều nơi{:} biển, núi, quê nội.",
+            "Trong vườn có đủ loại hoa{:} hồng, cúc, lan, huệ.", "Em chuẩn bị đồ đi biển{:} mũ, kính, áo phao.",
+            "Em biết xào rau{,} luộc trứng và nấu cơm.", "Nhà bà có gà{,} vịt, ngan và ngỗng."]
+        },
+        "t1-bai-9-12": {
+          label: "s/x, hỏi/ngã, r/d/gi, an/ang · Câu hỏi", icon: "🏫", source: "kntt", unit: "Tập 1 · Bài 9–12",
+          questionTypes: ["spell-fill", "find-word-class", "classify-word", "sentence-purpose"],
+          spelling: ["{x|s|ch}e máy", "con {s|x|ch}óc", "cửa {s|x|ch}ổ", "đội {mũ|mủ|mú}", "{vẫy|vẩy|vấy} tay", "cối {giã|giả|giá} gạo",
+            "{gi|d|r}ao hàng", "{gi|d|r}à nua", "{r|d|gi}ao bán", "con {d|r|gi}ao", "ca {d|r|gi}ao",
+            "s{áng|án|ắng} sớm", "cầu th{ang|an|ăng}", "l{an|ang|anh} can"],
+          words: {
+            sv: ["thầy giáo", "bác lao công", "hành lang", "sân trường", "phấn trắng"],
+            hd: ["giảng bài", "lau bảng", "tưới hoa", "xếp sách"],
+            dd: ["khúc khuỷu", "bằng phẳng", "trơn trượt", "ngoằn ngoèo", "rộng rãi"]
+          },
+          purposes: {
+            ke: ["Con đường đến trường của em rất dài.", "Sáng nay, cô giáo giảng bài mới.", "Bạn Hoa ngồi cạnh em.", "Em đã làm xong bài tập."],
+            hoi: ["Bạn đã làm xong bài tập chưa?", "Ai đã giúp bạn lau bảng?", "Vì sao hôm nay bạn đi học muộn?",
+              "Trường bạn có mấy dãy nhà?", "Bạn thích học môn gì nhất?"]
+          }
+        },
+        "t1-bai-13-16": {
+          label: "l/n, ăn/ăng, ân/âng · Câu kể, câu cảm", icon: "📖", source: "kntt", unit: "Tập 1 · Bài 13–16",
+          questionTypes: ["spell-fill", "find-word-class", "sentence-purpose", "punctuation"],
+          marks: [".", "!", "?"],
+          spelling: ["{l|n|nh}ù lù", "{l|n|nh}ăn đều", "{n|l|nh}ét chữ", "{l|n|nh}ung linh", "{n|l|nh}ụ cười",
+            "l{ăn|ăng|ăm} tăn", "v{ằng|ằn|ầng} vặc", "m{ăng|ăn|anh} non",
+            "{ch|tr|th}ân thành", "tr{ân|âng|ăn} trọng", "trào d{âng|ân|ăng}", "d{ân|âng|ăn} số", "{ch|tr|th}ân dung"],
+          words: {
+            sv: ["thư viện", "từ điển", "giá sách", "thẻ thư viện"],
+            hd: ["mượn sách", "trả sách", "đọc truyện", "ghi chép"]
+          },
+          purposes: {
+            ke: ["Thư viện trường em có rất nhiều sách.", "Tớ là bút chì nâu.", "Bạn Nam đọc sách trong giờ ra chơi.", "Chiều nay, lớp em vào thư viện."],
+            cam: ["Quyển từ điển này hữu ích quá!", "Bạn ấy đọc nhiều sách lắm!", "Thư viện trường mình rộng thật!",
+              "Chao ôi, cuốn truyện này hay quá!", "Ôi, bút chì nâu cao và nhọn quá!"]
+          },
+          punctuation: ["Thư viện đóng cửa muộn thế{!}", "Hôm nay bạn mượn sách gì{?}", "Em mượn một cuốn truyện cổ tích{.}",
+            "Ôi, bức tranh đẹp quá{!}", "Bạn đã vào Đội chưa{?}", "Chủ nhật này, lớp em đi tham quan{.}"]
+        },
+        "t1-bai-17-20": {
+          label: "iêu/ươu, en/eng, s/x · Câu kể, cảm, khiến · Dấu hai chấm", icon: "🎁", source: "kntt", unit: "Tập 1 · Bài 17–20",
+          questionTypes: ["spell-fill", "sentence-purpose", "punctuation"],
+          marks: [":", ".", "!"],
+          spelling: ["thả d{iều|ườu|ìu}", "h{ươu|iêu|iu} cao cổ", "hoa loa k{èn|èng|ènh}", "thợ r{èn|èng|ành}", "giấy kh{en|eng|anh}",
+            "kêu r{eng|en|ang} reng", "{ch|tr|th}en chúc", "{s|x|ch}ôi nổi", "{x|s|ch}ôi gấc", "lịch {s|x|ch}ử", "{x|s|ch}ét xử", "{gi|r|d}ọt nước"],
+          purposes: {
+            ke: ["Chị cắm cúi viết thêm vào tấm thiệp.", "Mẹ em là người đảm đang.", "Cả nhà em quây quần bên mâm cơm."],
+            cam: ["A, bố đẹp trai quá!", "Ôi, tấm thiệp xinh quá!", "Chao ôi, món canh mẹ nấu ngon thật!"],
+            khien: ["Con hãy dọn bàn học đi!", "Em đừng nghịch kéo nhé!", "Chúng mình cùng làm thiệp tặng mẹ nào!", "Chị ơi, giúp em gấp quần áo với!"]
+          },
+          punctuation: ["Hoa giấy có một điều lạ{:} hoa rụng mà vẫn còn tươi.", "Nhà em có bốn người{:} bố, mẹ, em và bé Na.",
+            "Chú sóc có bộ lông rất đẹp{:} lưng xám, bụng đỏ.", "Mẹ dặn em{:} đi học về phải rửa tay.",
+            "Ôi, căn nhà mới rộng quá{!}", "Bà nội em năm nay đã bảy mươi tuổi{.}"]
+        },
+        "t1-bai-21-24": {
+          label: "uôn/uông, ươn/ương, r/d/gi · So sánh", icon: "🐶", source: "kntt", unit: "Tập 1 · Bài 21–24",
+          questionTypes: ["spell-fill", "find-word-class", "classify-word", "comparison", "pick-comparison"],
+          spelling: ["c{uốn|uống|ướn} phăng", "c{uồn|uồng|ồn} cuộn", "rau m{uống|uốn|ướng}", "c{uống|uốn|ống} quýt", "vào ch{uồng|uồn|ồng}",
+            "con đ{ường|ườn|ừng}", "hoa hướng d{ương|ươn|ưng}", "v{ườn|ường|ừn} rau",
+            "{r|d|gi}au xanh", "quả {d|r|gi}ứa", "{gi|d|r}àn mướp", "hàng {r|d|gi}ào"],
+          words: {
+            sv: ["chú chó", "cá vàng", "con thỏ", "chiếc ti vi", "bàn ghế"],
+            hd: ["đẩy xe", "nắm tay", "dắt em", "cho cá ăn"],
+            dd: ["dài", "thẳng", "rộng", "khoẻ", "rộn ràng"]
+          },
+          comparisons: ["{Mặt trăng} tròn như {cái đĩa}.", "{Tàu cau} xoè ra như {bàn tay}.", "{Cánh diều} nhỏ xíu như {con bướm}.",
+            "{Mái tóc của bà} trắng như {bông}.", "{Em bé} ngủ ngon như {chú mèo con}.", "{Đôi mắt em bé} sáng như {sao}.",
+            "{Bàn tay ông} sần sùi như {vỏ cây}."]
+        },
+        "t1-bai-25-28": {
+          label: "ch/tr, ăn/ăng, l/n · Từ trái nghĩa · Câu khiến", icon: "🌞", source: "kntt", unit: "Tập 1 · Bài 25–28",
+          questionTypes: ["spell-fill", "word-meaning", "sentence-purpose"],
+          spelling: ["tiếng {tr|ch|th}ống", "{ch|tr|th}ào hỏi", "buổi {tr|ch|th}ưa", "{tr|ch|th}ên cao", "buổi {ch|tr|th}iều",
+            "con tr{ăn|ăng|ân}", "búp m{ăng|ăn|anh}", "mặt tr{ăng|ăn|âng}", "tung t{ăng|ăn|anh}",
+            "{l|n|nh}ặng im", "{n|l|nh}ặng trĩu", "{l|n|nh}a đà"],
+          antonyms: [["vui", "buồn"], ["nóng", "lạnh"], ["đẹp", "xấu"], ["cao", "thấp"], ["sạch", "bẩn"], ["nhanh", "chậm"],
+            ["khoẻ", "yếu"], ["siêng năng", "lười biếng"]],
+          purposes: {
+            ke: ["Nam đi học.", "Sáng nay trời mưa to.", "Chú công nhân đang làm đường."],
+            hoi: ["Mấy giờ bạn đi học?", "Nam đi học chưa?", "Vì sao bạn khóc?", "Bao giờ chúng mình đi tham quan?"],
+            khien: ["Các con hãy giữ trật tự!", "Em đừng chạy ngoài hành lang nhé!", "Bạn ơi, cho mình mượn cái bút với!", "Cả lớp mở sách ra nào!"]
+          }
+        },
+        "t1-bai-29-32": {
+          label: "s/x, ao/au · Sự vật, hoạt động · So sánh âm thanh", icon: "🌊", source: "kntt", unit: "Tập 1 · Bài 29–32",
+          questionTypes: ["spell-fill", "find-word-class", "classify-word", "comparison", "pick-comparison"],
+          spelling: ["ngôi {s|x|ch}ao", "{x|s|ch}ao xuyến", "yến {s|x|ch}ào", "{x|s|ch}ếp hàng", "{x|s|ch}ô đẩy", "cây {s|x|ch}ào",
+            "con t{àu|ào|àn}", "cái đ{ầu|ào|ầm}", "c{ao|au|ai} vút", "r{au|ao|âu} muống"],
+          words: {
+            sv: ["sóng biển", "đèn biển", "đoàn tàu", "hải đăng", "con dã tràng"],
+            hd: ["thức dậy", "cõng", "đứng gác", "thổi"],
+            dd: ["chậm chạp", "tinh nhanh", "đen sạm", "khéo tay"]
+          },
+          comparisons: ["{Tiếng suối} trong như {tiếng hát}.", "{Tiếng ve} râm ran như {dàn đồng ca}.", "{Tiếng sóng} rì rào như {lời ru}.",
+            "{Tiếng chim} líu lo như {tiếng sáo}.", "{Tiếng gà gáy} vang như {tiếng kèn}.", "{Tiếng còi tàu} vang như {tiếng sấm}."]
+        },
+        "t2-bai-1-4": {
+          label: "tr/ch, s/x, at/ac · Từ đồng nghĩa · Câu cảm, câu khiến", icon: "🌧️", source: "kntt", unit: "Tập 2 · Bài 1–4",
+          questionTypes: ["spell-fill", "word-meaning", "sentence-purpose"],
+          spelling: ["{tr|ch|th}uyền tin", "dây {ch|tr|th}uyền", "{ch|tr|th}uyền cành", "bóng {ch|tr|th}uyền", "{tr|ch|th}uyền hình",
+            "{s|x|ch}inh sôi", "{x|s|ch}ào xạc", "{s|x|ch}an sẻ", "{s|x|ch}áng sủa",
+            "th{ác|át|ắc} nước", "t{ạc|ạt|ặc} tượng", "v{ạt|ạc|ặt} áo"],
+          synonyms: [["hiền lành", "hiền hậu"], ["xa xôi", "xa tít"], ["yêu quý", "yêu mến"], ["gọn gàng", "ngăn nắp"],
+            ["trắng tinh", "trắng phau"], ["xinh xắn", "xinh đẹp"], ["chăm chỉ", "siêng năng"]],
+          purposes: {
+            ke: ["Bầu trời hôm nay trong xanh.", "Cơn mưa rào vừa tạnh.", "Cóc lên thiên đình kiện Trời."],
+            cam: ["Trời ơi, nóng quá!", "Chao ôi, bầu trời xanh thật!", "Ôi, cơn mưa mát quá!"],
+            khien: ["Hãy đội mũ khi ra ngoài trời nắng!", "Các bạn đừng tắm mưa nhé!", "Con mặc áo mưa vào đi!"]
+          }
+        },
+        "t2-bai-5-8": {
+          label: "ât/âc, r/d/gi, in/inh · So sánh · Ở đâu? Khi nào?", icon: "🐘", source: "kntt", unit: "Tập 2 · Bài 5–8",
+          questionTypes: ["spell-fill", "comparison", "pick-comparison", "question-part"],
+          spelling: ["quả g{ấc|ất|ắc}", "b{ậc|ật|ặc} thềm", "lật đ{ật|ậc|ặt}", "mặt đ{ất|ấc|ắt}",
+            "{r|d|gi}ong biển", "thong {d|r|gi}ong", "{d|r|gi}ứt khoát", "thược {d|r|gi}ược",
+            "m{ịn|ịnh|ìn} màng", "cục p{in|inh|un}", "t{in|inh|un} tưởng", "b{inh|in|anh} lính"],
+          comparisons: ["{Cây gạo} sừng sững như {một tháp đèn}.", "{Trăng tháng Tám} tròn như {quả bưởi}.", "{Hoa gạo} đỏ rực như {ngọn lửa}.",
+            "{Đàn voi} to như {những quả đồi nhỏ}.", "{Lá cọ} xoè ra như {chiếc ô}.", "{Dòng thác} trắng xoá như {dải lụa}."],
+          questionParts: {
+            "Ở đâu?": ["Gấu đang uống nước [ở suối].", "[Trên cây gạo], chim chóc ríu rít.", "Đàn voi sống [trong rừng sâu].",
+              "Bé Lan ngồi đọc sách [dưới gốc cây]."],
+            "Khi nào?": ["[Mùa xuân], cây gạo nở hoa đỏ rực.", "[Sáng sớm], đàn chim bay đi kiếm mồi.",
+              "Chúng em đi cắm trại [vào chủ nhật tuần trước].", "[Tối nay], cả nhà em đi xem phim."]
+          }
+        },
+        "t2-bai-9-12": {
+          label: "l/n, hỏi/ngã, iu/ưu · Đồng nghĩa · Bằng gì?", icon: "🍎", source: "kntt", unit: "Tập 2 · Bài 9–12",
+          questionTypes: ["spell-fill", "word-meaning", "question-part", "punctuation"],
+          marks: [":", ".", "?"],
+          spelling: ["quả {l|n|nh}ựu", "{n|l|nh}ăm cánh", "{n|l|nh}ở hoa", "{bụ|bũ|bủ} bẫm", "{khoẻ|khoẽ|khoé} khoắn", "{phẳng|phẵng|phắng} phiu",
+            "{nghĩ|nghỉ|nghị} ngợi", "{vẫy|vẩy|vấy} vùng", "h{iu|ưu|iêu} hiu", "s{ưu|iu|ươu} tập", "l{iu|ưu|iêu} riu"],
+          synonyms: [["chăm chỉ", "cần cù"], ["kiên nhẫn", "kiên trì"], ["to lớn", "khổng lồ"], ["vui vẻ", "vui tươi"], ["nhỏ bé", "bé nhỏ"]],
+          questionParts: {
+            "Bằng gì?": ["Cái túi này được làm [bằng giấy].", "Bạn nhỏ đánh răng [bằng bàn chải].", "Cô giáo viết bài [bằng phấn trắng].",
+              "Bà đan chiếc khăn [bằng len].", "Em đi học [bằng xe đạp]."],
+            "Ở đâu?": ["Mèo nằm sưởi nắng [bên cửa sổ]."],
+            "Khi nào?": ["[Hằng sáng], ông em tập thể dục."]
+          },
+          punctuation: ["Cô giáo dặn cả lớp{:} ngày mai mang theo bút màu.", "Ông em có nhiều dụng cụ làm vườn{:} cuốc, xẻng, kéo, bình tưới.",
+            "Bạn Lan có ba sở thích{:} đọc sách, vẽ tranh và hát.", "Bạn có thích tập thể dục buổi sáng không{?}", "Thỏ con mang quả hồng về cho bà{.}"]
+        },
+        "t2-bai-13-16": {
+          label: "s/x, v/d, r/d/gi · Câu hỏi, câu kể", icon: "📱", source: "kntt", unit: "Tập 2 · Bài 13–16",
+          questionTypes: ["spell-fill", "sentence-purpose", "punctuation"],
+          marks: [".", "?", "!"],
+          spelling: ["cá {s|x|ch}ấu", "{x|s|ch}ót xa", "{x|s|ch}ấu xí", "cái {x|s|ch}ẻng", "cái {v|d|r}í", "con {v|d|r}ịt", "{v|d|r}ất vả",
+            "quả {d|v|r}âu", "{d|v|gi}ữ dằn", "{d|v|gi}ân tộc", "{r|d|gi}án cá", "con {gi|d|r}án", "{d|r|gi}án tem"],
+          purposes: {
+            ke: ["Các bạn học sinh nói chuyện lễ phép với thầy cô.", "An và Minh đang gọi điện thoại cho nhau.",
+              "Mèo con đi câu cá bên bờ sông.", "Bác thợ rèn làm việc rất vất vả."],
+            hoi: ["Bạn đang làm gì đấy?", "Ngày như thế nào là đẹp?", "Cháu đã biết phi ngựa chưa?", "Ai đang gọi điện thoại cho tớ thế?",
+              "Bạn có muốn học nghề mộc không?"]
+          },
+          punctuation: ["A lô, ai đấy ạ{?}", "Tớ là Minh đây{.}", "Bao giờ bạn về quê{?}", "Mèo con ngồi câu cá bên hồ{.}", "Bạn có khoẻ không{?}"]
+        },
+        "t2-bai-17-20": {
+          label: "ch/tr, ươc/ươt · Đồng nghĩa, so sánh · Câu cảm, khiến", icon: "⛰️", source: "kntt", unit: "Tập 2 · Bài 17–20",
+          questionTypes: ["spell-fill", "word-meaning", "comparison", "pick-comparison", "sentence-purpose"],
+          spelling: ["nắng {ch|tr|th}iều", "thuỷ {tr|ch|th}iều", "{ch|tr|th}e chở", "{tr|ch|th}ở thành", "{ch|tr|th}ở hàng",
+            "đi ng{ược|ượt|ực} về xuôi", "đi tr{ước|ướt|ức} về sau", "non xanh n{ước|ướt|ức} biếc", "v{ượt|ược|ựt} núi băng rừng"],
+          synonyms: [["im lặng", "yên tĩnh"], ["đất nước", "non sông"], ["nổi tiếng", "lừng danh"], ["vui mừng", "hân hoan"],
+            ["mênh mông", "bao la"], ["chăm chỉ", "siêng năng"]],
+          comparisons: ["{Dòng sông} uốn lượn như {dải lụa}.", "{Ngọn núi} sừng sững như {người khổng lồ}.", "{Mặt hồ} phẳng lặng như {tấm gương}.",
+            "{Ruộng bậc thang} như {những bậc cầu thang khổng lồ}.", "{Nước sông Hương} xanh biếc như {ngọc}.", "{Đất nước ta} cong cong như {chữ S}."],
+          purposes: {
+            ke: ["Sông Hương chảy qua thành phố Huế.", "Hà Nội là thủ đô của Việt Nam."],
+            cam: ["Vịnh Hạ Long đẹp quá!", "Chao ôi, núi quê tôi hùng vĩ thật!", "Ôi, sông Hương thơ mộng làm sao!"],
+            khien: ["Các em hãy giữ gìn tiếng Việt trong sáng!", "Chúng mình cùng hát bài Quốc ca nào!", "Đừng vứt rác xuống dòng sông nhé!"]
+          }
+        },
+        "t2-bai-21-24": {
+          label: "s/x, ch/tr · Dấu câu trong lời nói · 4 kiểu câu", icon: "🛖", source: "kntt", unit: "Tập 2 · Bài 21–24",
+          questionTypes: ["spell-fill", "sentence-purpose", "punctuation"],
+          marks: [":", "?", "!", "."],
+          spelling: ["{s|x|ch}ơ lược", "{s|x|ch}ơ đồ", "{x|s|ch}ơ xác", "{x|s|ch}ơ dừa", "{x|s|ch}ơ mướp",
+            "{ch|tr|th}ú ý", "chăm {ch|tr|th}ú", "{tr|ch|th}ú ẩn", "hỗ {tr|ch|th}ợ", "hội {ch|tr|th}ợ", "{tr|ch|th}ợ giúp"],
+          purposes: {
+            ke: ["Nhà rông là ngôi nhà chung của buôn làng.", "Hai Bà Trưng là những nữ anh hùng."],
+            hoi: ["Nhà rông dùng để làm gì?", "Hội Lim diễn ra vào mùa nào?"],
+            cam: ["Ôi, mái nhà rông cao vút quá!", "Chà, lễ hội vui quá!"],
+            khien: ["Các cháu hãy học thật giỏi nhé!", "Bạn kể cho tớ nghe chuyện Hai Bà Trưng đi!"]
+          },
+          punctuation: ["Cô giáo hỏi{:} “Hôm nay ai trực nhật?”", "Mẹ dặn{:} “Con nhớ đội mũ nhé!”", "Bạn Nam reo lên{:} “A, mưa rồi!”",
+            "Bé hỏi mẹ: “Nhà rông dùng để làm gì{?}”", "Ông bảo: “Cháu ngoan lắm{!}”", "Bác hỏi: “Chú được mấy cháu{?}”"]
+        },
+        "t2-bai-25-28": {
+          label: "r/d/gi · Dấu hai chấm, dấu phẩy · Để làm gì?", icon: "🤖", source: "kntt", unit: "Tập 2 · Bài 25–28",
+          questionTypes: ["spell-fill", "question-part", "sentence-purpose", "punctuation"],
+          marks: [":", ",", "."],
+          spelling: ["{r|d|gi}ành mạch", "{d|r|gi}ành dụm", "tranh {gi|r|d}ành", "{gi|r|d}ành chiến thắng", "{r|d|gi}ác thải",
+            "{d|r|gi}ọn dẹp", "{gi|d|r}ảm bớt", "{r|d|gi}ừng xanh", "quàng kh{ăn|ăng|ân}", "biêng b{iếc|iết|ếch}"],
+          questionParts: {
+            "Để làm gì?": ["Rô-bốt được tạo ra [để giúp đỡ con người].", "Em tắt điện [để tiết kiệm năng lượng].",
+              "Chúng em trồng cây [để Trái Đất thêm xanh].", "Bác sĩ ở lại vùng biển [để chữa bệnh cho người nghèo]."],
+            "Vì sao?": ["[Vì trời mưa], trận đấu phải hoãn lại.", "Cây héo [vì thiếu nước]."]
+          },
+          purposes: {
+            ke: ["Bà nhờ cháu đi chợ mua tương."],
+            hoi: ["Bà ơi, bát nào đựng tương?"],
+            cam: ["Trời, nước hồ trong xanh quá!"],
+            khien: ["Cháu mua giúp bà một chai nước mắm nhé!", "Chúng ta hãy bỏ rác đúng nơi quy định!"]
+          },
+          punctuation: ["Rô-bốt có thể làm nhiều việc{:} quét nhà, nấu ăn, trông em.", "Ở Ô-lim-pích có nhiều môn thể thao{:} bơi, chạy, nhảy xa.",
+            "Em làm nhiều việc để bảo vệ Trái Đất{:} tắt điện, tiết kiệm nước, trồng cây.", "Bà mua tương{,} mắm và muối.",
+            "Trái Đất có biển{,} sông, núi và rừng.", "Chúng ta không xả rác{,} không chặt phá rừng."]
+        },
+        "t2-bai-29-30": {
+          label: "Ôn tập cuối năm", icon: "🌍", source: "kntt", unit: "Tập 2 · Bài 29–30",
+          questionTypes: ["spell-fill", "word-meaning", "comparison", "question-part", "sentence-purpose", "punctuation"],
+          marks: [".", "?", "!", ",", ":"],
+          spelling: ["{s|x|ch}a mạc", "đại {d|r|gi}ương", "{l|n|nh}ãng phí", "{ch|tr|th}ặt phá", "túi {n|l|nh}i lông",
+            "{ngh|ng|nh}iên cứu", "{ch|tr|th}ăm sóc", "{x|s|ch}anh tươi"],
+          antonyms: [["giữ gìn", "phá hoại"], ["sạch sẽ", "bẩn thỉu"], ["tiết kiệm", "lãng phí"], ["rộng", "hẹp"]],
+          synonyms: [["bảo vệ", "giữ gìn"]],
+          comparisons: ["{Trái Đất} tròn như {quả bóng}.", "{Rừng xanh} như {lá phổi của Trái Đất}.", "{Đại dương} xanh thẳm như {bầu trời}."],
+          questionParts: {
+            "Ở đâu?": ["Bác sĩ Y-éc-xanh sống [ở Nha Trang]."],
+            "Để làm gì?": ["Chúng em nhặt rác [để giữ sạch sân trường]."],
+            "Khi nào?": ["[Ngày mai], lớp em đi trồng cây."]
+          },
+          purposes: {
+            ke: ["Trái Đất là ngôi nhà chung của chúng ta."],
+            hoi: ["Chúng ta cần làm gì để bảo vệ Trái Đất?"],
+            cam: ["Ôi, khu rừng này xanh mát quá!"],
+            khien: ["Các bạn đừng xả rác bừa bãi nhé!"]
+          },
+          punctuation: ["Em yêu những cánh rừng{,} dòng sông và biển cả.", "Ôi, bầu trời trong xanh quá{!}",
+            "Bạn đã làm gì cho Trái Đất hôm nay{?}", "Trên Trái Đất có nhiều loài vật{:} hổ, voi, cá heo, chim cánh cụt."]
+        }
+      }
+
 
     }
   };
@@ -781,7 +1044,39 @@
       "lop-2/t2-bai-25-28": ["Bé cùng bố mẹ tìm trên bản đồ hoặc trong sách 1 nơi đẹp của Việt Nam, rồi giới thiệu bằng 1 câu.",
         "Bố mẹ đọc: xe buýt, máy tính, hạt tiêu — bé viết ra giấy."],
       "lop-2/t2-bai-29-30": ["Bé đặt 3 câu về quê hương: 1 câu Ai là gì?, 1 câu Ai làm gì?, 1 câu Ai thế nào?",
-        "Bé kể tên 3 công việc của người nông dân (cày ruộng, gieo mạ, gặt lúa…)."]
+        "Bé kể tên 3 công việc của người nông dân (cày ruộng, gieo mạ, gặt lúa…)."],
+      "lop-3/t1-bai-1-4": ["Bé chọn 1 loại quả trong nhà, tả nó bằng 3 từ chỉ đặc điểm: màu sắc, hình dáng, mùi vị.",
+        "Bố mẹ đọc: cái kìm, ghi chép, gà gô, cửa sổ — bé viết ra giấy, nhớ k, gh đứng trước e, ê, i."],
+      "lop-3/t1-bai-5-8": ["Bé cùng bố mẹ nấu 1 món đơn giản, rồi kể lại các việc đã làm (nhặt rau, rửa, xào…).",
+        "Bé viết 1 câu liệt kê đồ dùng học tập, có dấu hai chấm (Cặp của em có: …)."],
+      "lop-3/t1-bai-9-12": ["Bé đặt 3 câu hỏi cho bố mẹ về trường lớp của bố mẹ ngày xưa, nhớ dấu chấm hỏi.",
+        "Bé tả con đường đến trường bằng 2 từ chỉ đặc điểm (rộng rãi, khúc khuỷu…)."],
+      "lop-3/t1-bai-13-16": ["Bé cùng bố mẹ đọc 1 cuốn truyện, rồi nói 1 câu cảm về cuốn truyện đó (… hay quá!).",
+        "Bé xếp lại giá sách trong nhà và nói 1 câu kể về việc bé vừa làm."],
+      "lop-3/t1-bai-17-20": ["Bé nói 1 câu khiến nhờ bố mẹ việc gì đó thật lễ phép (Mẹ ơi, mẹ giúp con … nhé!).",
+        "Bé làm 1 tấm thiệp nhỏ tặng người thân và viết 1 câu cảm lên thiệp."],
+      "lop-3/t1-bai-21-24": ["Bé tìm 1 đồ vật trong nhà và nói 1 câu so sánh về nó (Cái đèn tròn như …).",
+        "Bé kể tên 3 đồ vật có vần uông hoặc ương (cái chuông, cái giường…)."],
+      "lop-3/t1-bai-25-28": ["Bố mẹ nói 1 từ, bé nói ngay từ trái nghĩa (cao – thấp, vui – buồn…). Đổi lượt cho bố mẹ đoán!",
+        "Bé đổi câu “Nam đi học.” thành 2 câu hỏi khác nhau."],
+      "lop-3/t1-bai-29-32": ["Bé nhắm mắt nghe 1 âm thanh quanh nhà, rồi so sánh nó với 1 âm thanh khác (Tiếng quạt vù vù như …).",
+        "Bé kể tên 3 việc người làm đồ chơi hoặc người canh hải đăng phải làm."],
+      "lop-3/t2-bai-1-4": ["Bố mẹ nói 1 từ, bé tìm 1 từ cùng nghĩa (chăm chỉ – siêng năng…).",
+        "Bé ngắm bầu trời hôm nay và nói 1 câu cảm (Chao ôi, …!)."],
+      "lop-3/t2-bai-5-8": ["Bé kể 1 việc bé làm hôm qua, nói rõ ở đâu và khi nào.",
+        "Bé tìm 1 cái cây quanh nhà và so sánh lá hoặc hoa của nó với 1 vật khác."],
+      "lop-3/t2-bai-9-12": ["Bé tìm 3 đồ vật trong nhà và nói chúng được làm bằng gì (bằng gỗ, bằng nhựa…).",
+        "Bé cùng bố mẹ tập thể dục 5 phút, rồi tìm 2 từ cùng nghĩa với “khoẻ mạnh”."],
+      "lop-3/t2-bai-13-16": ["Bé gọi điện (hoặc giả vờ gọi) cho ông bà, hỏi thăm bằng 2 câu hỏi lễ phép.",
+        "Bé kể với bố mẹ 1 nghề bé muốn học và vì sao."],
+      "lop-3/t2-bai-17-20": ["Bé cùng bố mẹ xem ảnh 1 cảnh đẹp Việt Nam và nói 1 câu cảm, 1 câu so sánh về cảnh đó.",
+        "Bố mẹ đọc: nước, trước, vượt, ngược — bé viết ra giấy, chú ý vần ươc, ươt."],
+      "lop-3/t2-bai-21-24": ["Bé kể lại 1 câu nói của cô giáo hôm nay và viết ra giấy, có dấu hai chấm và dấu ngoặc kép.",
+        "Bé cùng bố mẹ tìm hiểu 1 lễ hội của quê mình và kể lại bằng 2 câu."],
+      "lop-3/t2-bai-25-28": ["Bé kể 3 việc làm để bảo vệ Trái Đất trong 1 câu có dấu hai chấm.",
+        "Bé nói 2 câu có “để”: em làm việc gì để làm gì (Em tắt điện để tiết kiệm điện)."],
+      "lop-3/t2-bai-29-30": ["Bé cùng bố mẹ phân loại rác trong nhà một lần, rồi nói 1 câu khiến nhắc mọi người giữ vệ sinh.",
+        "Bé nói 4 câu về Trái Đất: 1 câu kể, 1 câu hỏi, 1 câu cảm, 1 câu khiến."]
     }
   };
 })();

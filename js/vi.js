@@ -22,6 +22,12 @@
        "pick-sentence"   : "Câu nào là câu giới thiệu?" → chọn 1 trong 3 câu
        "punctuation"     : câu có chỗ trống → chọn dấu . ? ! ,
        "alphabet"        : chữ nào đứng ngay sau chữ này trong bảng chữ cái
+     Lớp 3 (dùng lại spell-fill, find-word-class, classify-word, punctuation + khối "LỚP 3"):
+       "sentence-purpose": 1 câu → câu kể / câu hỏi / câu cảm / câu khiến
+       "comparison"      : câu so sánh → "A được so sánh với gì?"
+       "pick-comparison" : "Câu nào có hình ảnh so sánh?" → chọn 1 trong 3 câu
+       "word-meaning"    : từ đồng nghĩa / trái nghĩa
+       "question-part"   : bộ phận in đậm trả lời câu hỏi Ở đâu? Khi nào? Bằng gì?…
    Lựa chọn sai do engine tự sinh: đổi dấu thanh, đổi sang âm/vần khác trong
    chủ đề (hoặc chủ đề trước). Không đổi giữa các âm đọc giống nhau
    (c/k/q, g/gh, ng/ngh, d/gi/r, s/x, ch/tr) — trừ chủ đề có
@@ -700,7 +706,7 @@
       if (p.emoji) addBlock(card, ui.emojiHtml(p.emoji), "q-emoji q-emoji--small");
       addListenButton(card, p.word);
       addBlock(card, escapeHtml(before) + '<span class="vi-blank">?</span>' + escapeHtml(after), "q-word vi-word vi-phrase");
-      const short = options.every((/** @type {string} */ option) => Array.from(option).length <= 4);
+      const short = options.every((/** @type {string} */ option) => Array.from(option).length <= 3);
       addChoices(card, options.map((/** @type {string} */ option) => ({ value: option, html: escapeHtml(option) })), options[0],
         short ? "letter" : "text", (chosen) => explainWord(p.word, before + chosen + after) + (why ? " " + why : ""));
       return p.word;
@@ -759,7 +765,7 @@
       addBlock(card, escapeHtml(before) + '<span class="vi-blank">?</span>' + escapeHtml(after), "vi-sentence");
       /** @type {string[]} */
       const pool = [];
-      options.concat(topic.marks || [], [".", "?", "!", ","]).forEach((/** @type {string} */ mark) => { if (!pool.includes(mark)) pool.push(mark); });
+      options.concat(topic.marks || [], [".", "?", "!", ",", ":"]).forEach((/** @type {string} */ mark) => { if (!pool.includes(mark)) pool.push(mark); });
       const choices = pool.slice(0, 3).map((mark) => ({ value: mark, html: mark === "," ? "," : mark }));
       addChoices(card, choices, answer, "letter", (chosen) => "Ở đây " + MARKS[answer].note + "." + (why ? " " + why : "") +
         (MARKS[chosen] ? " Không dùng " + MARKS[chosen].name + "." : "") + " Câu đúng: <b>" + escapeHtml(p.word) + "</b>");
@@ -780,6 +786,173 @@
         return "Bảng chữ cái: … " + around + " … Sau " + letterWithName(p.letter) + " là " + letterWithName(answer) + ".";
       });
       return LETTER_NAMES[p.letter] || p.letter;
+    }
+  });
+
+  /* =======================================================================
+     LỚP 3 (📗 Tiếng Việt 3 – KNTT): thêm 5 kiểu soạn sẵn (dùng chung
+     spell-fill, find-word-class, classify-word, punctuation của Lớp 2):
+       purposes    : { ke: [câu kể], hoi: [câu hỏi], cam: [câu cảm], khien: [câu khiến] }
+       comparisons : ["{Trăng} tròn như {quả bưởi}."] — {sự vật được so sánh} … {sự vật so sánh với}
+       synonyms    : [["chăm chỉ", "siêng năng"]] · antonyms: [["cao", "thấp"]]
+                     (lựa chọn sai lấy từ các cặp khác của chủ đề → các cặp phải khác nghĩa hẳn nhau)
+       questionParts : { "Ở đâu?": ["Gấu uống nước [ở suối]."], "Khi nào?": […], … }
+                     [ ] = bộ phận trả lời câu hỏi
+     ======================================================================= */
+  /** @type {Record<string, { name: string, note: string }>} */
+  const PURPOSES = {
+    ke: { name: "Câu kể", note: "dùng để kể, tả hoặc giới thiệu về sự vật, sự việc; cuối câu có dấu chấm" },
+    hoi: { name: "Câu hỏi", note: "dùng để hỏi, thường có từ để hỏi (gì, ai, nào, sao, đâu, mấy, không…); cuối câu có dấu chấm hỏi" },
+    cam: { name: "Câu cảm", note: "dùng để bộc lộ cảm xúc (vui, mừng, ngạc nhiên…), thường có từ ôi, chao ôi, quá, lắm, thật, thế; cuối câu có dấu chấm than" },
+    khien: { name: "Câu khiến", note: "dùng để yêu cầu, đề nghị, nhờ người khác làm gì, thường có từ hãy, đừng, chớ, đi, nào, nhé; cuối câu có dấu chấm than hoặc dấu chấm" }
+  };
+  /** @type {Record<string, string>} */
+  const QUESTION_NOTES = {
+    "Ở đâu?": "chỉ nơi chốn",
+    "Khi nào?": "chỉ thời gian",
+    "Bằng gì?": "chỉ đồ vật, cách thức hoặc chất liệu dùng để làm việc đó",
+    "Để làm gì?": "chỉ mục đích của việc làm",
+    "Vì sao?": "chỉ nguyên nhân",
+    "Như thế nào?": "chỉ cách thức, dáng vẻ của hoạt động"
+  };
+  const COMPARE_WORDS = ["giống như", "như là", "tựa như", "y như", "như", "tựa", "là", "hơn", "chẳng bằng", "bằng"];
+
+  /** "{Trăng} tròn như {quả bưởi}." → { a, b, middle, plain } @param {string} text */
+  function parseComparison(text) {
+    const match = /^(.*?)\{([^}]+)\}(.*?)\{([^}]+)\}(.*)$/.exec(text) || ["", "", text, "", "", ""];
+    return { before: match[1], a: match[2], middle: match[3], b: match[4], after: match[5], plain: text.replace(/[{}]/g, "") };
+  }
+  /** Từ so sánh trong đoạn giữa 2 sự vật @param {string} middle */
+  function compareWord(middle) {
+    const words = " " + middle.trim().toLowerCase() + " ";
+    return COMPARE_WORDS.find((word) => words.includes(" " + word + " ")) || "";
+  }
+  /** @param {any} comparison */
+  function comparisonNote(comparison) {
+    const word = compareWord(comparison.middle);
+    return "<b>" + escapeHtml(comparison.a) + "</b> được so sánh với <b>" + escapeHtml(comparison.b) + "</b>" +
+      (word ? " (từ so sánh: “" + escapeHtml(word) + "”)" : "") + ".";
+  }
+  /** Mọi câu mục đích của chủ đề @param {any} topic @returns {Array<[string, string]>} */
+  function purposePool(topic) {
+    /** @type {Array<[string, string]>} */
+    const list = [];
+    Object.keys(topic.purposes || {}).forEach((type) => topic.purposes[type].forEach((/** @type {string} */ s) => list.push([type, s])));
+    return list;
+  }
+  /** "Gấu uống nước [ở suối]." → phần trước, phần in đậm, phần sau @param {string} text */
+  function parseBracket(text) {
+    const match = /^(.*?)\[([^\]]+)\](.*)$/.exec(text) || ["", text, "", ""];
+    return { before: match[1], part: match[2], after: match[3], plain: match[1] + match[2] + match[3] };
+  }
+  /** Từ của các cặp đồng nghĩa / trái nghĩa trong chủ đề @param {any} topic @returns {string[]} */
+  function pairWords(topic) {
+    /** @type {string[]} */
+    const words = [];
+    (topic.synonyms || []).concat(topic.antonyms || []).flat().forEach((/** @type {string} */ w) => { if (!words.includes(w)) words.push(w); });
+    return words;
+  }
+
+  Object.assign(MARKS, {
+    ":": { name: "dấu hai chấm", note: "phía sau là phần liệt kê hoặc giải thích cho ý đứng trước, đặt <b>dấu hai chấm</b>" }
+  });
+
+  Object.assign(GENERATORS, {
+    "sentence-purpose": (/** @type {any} */ topic) => purposePool(topic).map(([type, s]) => ({ key: s, word: s, type })),
+    "comparison": (/** @type {any} */ topic) => (topic.comparisons || []).map((/** @type {string} */ text) => {
+      const comparison = parseComparison(text);
+      return { key: comparison.plain, word: comparison.plain, comparison };
+    }),
+    "pick-comparison": (/** @type {any} */ topic) => (topic.comparisons || []).map((/** @type {string} */ text) => {
+      const comparison = parseComparison(text);
+      return { key: "pick:" + comparison.plain, word: comparison.plain, comparison };
+    }),
+    "word-meaning": (/** @type {any} */ topic) => {
+      /** @type {any[]} */
+      const list = [];
+      [["syn", topic.synonyms || []], ["ant", topic.antonyms || []]].forEach(([kind, pairs]) =>
+        /** @type {string[][]} */ (pairs).forEach(([a, b]) => {
+          list.push({ key: kind + ":" + a, word: a, kind, answer: b });
+          list.push({ key: kind + ":" + b, word: b, kind, answer: a });
+        }));
+      return list;
+    },
+    "question-part": (/** @type {any} */ topic) => Object.keys(topic.questionParts || {}).flatMap((question) =>
+      topic.questionParts[question].map((/** @type {string} */ text) => {
+        const parsed = parseBracket(text);
+        return { key: parsed.plain, word: parsed.plain, question, parsed };
+      }))
+  });
+
+  Object.assign(RENDERERS, {
+    "sentence-purpose": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const card = makeCard(playArea, "Đây là kiểu câu gì?");
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      /** @type {string[]} */
+      const pool = [p.type];
+      Object.keys(topic.purposes || {}).concat(Object.keys(PURPOSES)).forEach((type) => { if (!pool.includes(type)) pool.push(type); });
+      const others = pickBy(pool.slice(1, Math.max(3, Object.keys(topic.purposes || {}).length)), p.word, 2);
+      const choices = [p.type].concat(others).map((type) => ({ value: type, html: PURPOSES[type].name }));
+      addChoices(card, choices, p.type, "text", (chosen) => "Đây là <b>" + PURPOSES[p.type].name.toLowerCase() + "</b>: " +
+        PURPOSES[p.type].note + "." + (PURPOSES[chosen] ? " " + PURPOSES[chosen].name + " thì " + PURPOSES[chosen].note + "." : ""));
+      return p.word;
+    },
+    "comparison": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const c = p.comparison;
+      const card = makeCard(playArea, "Trong câu, <b>" + escapeHtml(c.a) + "</b> được so sánh với gì?");
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(c.before) + "<b>" + escapeHtml(c.a) + "</b>" + escapeHtml(c.middle + c.b + c.after), "vi-sentence");
+      /** @type {string[]} */
+      const others = [];
+      (topic.comparisons || []).map(parseComparison).forEach((/** @type {any} */ other) => {
+        if (other.b !== c.b && other.b !== c.a && !others.includes(other.b)) others.push(other.b);
+      });
+      const choices = [c.b].concat(pickBy(others, p.word, 2)).map((b) => ({ value: b, html: escapeHtml(b) }));
+      addChoices(card, choices, c.b, "text", () => comparisonNote(c));
+      return p.word;
+    },
+    "pick-comparison": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const prompt = "Câu nào có hình ảnh so sánh?";
+      const card = makeCard(playArea, prompt);
+      // câu không so sánh: lấy câu kể của chủ đề (thiếu thì cả cấp)
+      let plain = (topic.purposes && topic.purposes.ke) || [];
+      if (plain.length < 2) plain = Object.values(levelOf(topic).level.topics).flatMap((/** @type {any} */ t) => (t.purposes && t.purposes.ke) || []);
+      const choices = [p.word].concat(pickBy(plain, p.word, 2)).map((s) => ({ value: s, html: escapeHtml(s) }));
+      addChoices(card, choices, p.word, "sentence", () => "Câu <b>" + escapeHtml(p.word) + "</b> có so sánh: " + comparisonNote(p.comparison) +
+        " Các câu kia chỉ kể hoặc tả, không có từ so sánh.");
+      return prompt;
+    },
+    "word-meaning": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const relation = p.kind === "syn" ? "cùng nghĩa (đồng nghĩa)" : "trái nghĩa";
+      const prompt = "Từ nào " + (p.kind === "syn" ? "cùng nghĩa" : "trái nghĩa") + " với “" + p.word + "”?";
+      const card = makeCard(playArea, "Từ nào <b>" + relation + "</b> với từ này?");
+      addListenButton(card, prompt);
+      addBlock(card, escapeHtml(p.word), "q-word vi-word");
+      const related = (topic.synonyms || []).concat(topic.antonyms || [])
+        .filter((/** @type {string[]} */ pair) => pair.includes(p.word)).flat();
+      // từ có quan hệ khác với từ đang hỏi (vd từ trái nghĩa khi hỏi đồng nghĩa) là lựa chọn sai hay nhất
+      const tricky = related.filter((/** @type {string} */ w) => w !== p.word && w !== p.answer);
+      const rest = pairWords(topic).filter((w) => w !== p.word && w !== p.answer && !related.includes(w));
+      const wrong = tricky.slice(0, 1).concat(pickBy(rest, p.word, 2)).slice(0, 2);
+      const choices = [p.answer].concat(wrong).map((w) => ({ value: w, html: escapeHtml(w) }));
+      addChoices(card, choices, p.answer, "text", (chosen) => "<b>" + escapeHtml(p.word) + "</b> và <b>" + escapeHtml(p.answer) + "</b> là hai từ " +
+        relation + "." + (tricky.includes(chosen) ? " Còn “" + escapeHtml(chosen) + "” " + (p.kind === "syn" ? "trái nghĩa" : "cùng nghĩa") +
+          " với “" + escapeHtml(p.word) + "”." : ""));
+      return prompt;
+    },
+    "question-part": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const { before, part, after, plain } = p.parsed;
+      const card = makeCard(playArea, "Bộ phận in đậm trả lời câu hỏi nào?");
+      addListenButton(card, plain);
+      addBlock(card, escapeHtml(before) + '<b class="vi-mark">' + escapeHtml(part) + "</b>" + escapeHtml(after), "vi-sentence");
+      /** @type {string[]} */
+      const pool = [];
+      Object.keys(topic.questionParts || {}).concat(Object.keys(QUESTION_NOTES)).forEach((q) => { if (q !== p.question && !pool.includes(q)) pool.push(q); });
+      const choices = [p.question].concat(pool.slice(0, 2)).map((q) => ({ value: q, html: escapeHtml(q) }));
+      addChoices(card, choices, p.question, "text", () => "<b>" + escapeHtml(part) + "</b> " + (QUESTION_NOTES[p.question] || "") +
+        " → trả lời câu hỏi <b>" + escapeHtml(p.question) + "</b>");
+      return plain;
     }
   });
 
