@@ -28,6 +28,24 @@
        "pick-comparison" : "Câu nào có hình ảnh so sánh?" → chọn 1 trong 3 câu
        "word-meaning"    : từ đồng nghĩa / trái nghĩa
        "question-part"   : bộ phận in đậm trả lời câu hỏi Ở đâu? Khi nào? Bằng gì?…
+     Lớp 4 (khối "LỚP 4"; danh từ / động từ / tính từ thay cho "từ chỉ …"):
+       "noun-group"      : danh từ này chỉ người / con vật / hiện tượng tự nhiên…?
+       "odd-word"        : từ nào khác loại với các từ còn lại
+       "word-in-sentence": từ nào trong câu là danh từ (động từ, tính từ)
+       "fill-word"       : chọn từ hợp nhất điền vào câu
+       "pick-personify"  : "Câu nào có hình ảnh nhân hoá?" → chọn 1 trong 3 câu
+       "personify-way"   : sự vật trong câu được nhân hoá bằng cách nào
+       "personify-what"  : sự vật nào trong câu được nhân hoá
+       "word-group"      : từ này thuộc nhóm nào (nhóm soạn sẵn)
+       "quiz"            : câu hỏi soạn sẵn (như môn Toán)
+       "agency-name", "agency-parts" : viết hoa tên cơ quan, tổ chức; tên gồm mấy bộ phận
+       "dict-order"      : từ nào đứng đầu tiên / cuối cùng trong từ điển
+       "mark-use"        : dấu gạch ngang / ngoặc kép / ngoặc đơn dùng để làm gì
+       "mark-place"      : câu nào đặt dấu ngoặc đúng chỗ
+       "full-sentence"   : dòng nào đã là câu
+       "order-words"     : xếp các từ ngữ thành câu
+       "subject-predicate" : đâu là chủ ngữ / vị ngữ
+       "adverbial-find", "adverbial-kind" : đâu là trạng ngữ; trạng ngữ bổ sung thông tin gì
    Lựa chọn sai do engine tự sinh: đổi dấu thanh, đổi sang âm/vần khác trong
    chủ đề (hoặc chủ đề trước). Không đổi giữa các âm đọc giống nhau
    (c/k/q, g/gh, ng/ngh, d/gi/r, s/x, ch/tr) — trừ chủ đề có
@@ -854,7 +872,7 @@
   }
 
   Object.assign(MARKS, {
-    ":": { name: "dấu hai chấm", note: "phía sau là phần liệt kê hoặc giải thích cho ý đứng trước, đặt <b>dấu hai chấm</b>" }
+    ":": { name: "dấu hai chấm", note: "phía sau là lời nói, phần liệt kê hoặc giải thích cho ý đứng trước, đặt <b>dấu hai chấm</b>" }
   });
 
   Object.assign(GENERATORS, {
@@ -956,6 +974,405 @@
     }
   });
 
+  /* =======================================================================
+     LỚP 4 (📗 Tiếng Việt 4 – KNTT, phần Luyện từ và câu):
+       nouns       : { nguoi: [từ], convat, dovat, cay, hientuong, thoigian }
+                     (odd-word dùng nouns; không có thì dùng words như Lớp 2)
+       taggedSentences : ["{sv:Dòng sông} {hd:chảy} {dd:êm đềm}."] — mỗi câu có đúng
+                     1 từ mỗi loại (sv = danh từ, hd = động từ, dd = tính từ)
+       askClasses  : loại từ được hỏi trong "word-in-sentence", vd ["sv"]
+       fillWords   : ["{Gió|Nắng|Sương} thổi.", { t: "…", why: "…" }] (từ đầu = đáp án)
+       fillPrompt  : lời hỏi riêng cho fill-word (không ghi = câu hỏi chung)
+       personified : { goi: ["[Chị ong] bay…"], ta: […], noi: […] } — [ ] = từ ngữ
+                     nhân hoá; mỗi câu chỉ dùng ĐÚNG 1 cách
+       notPersonified  : [câu tả, kể bình thường]
+       personifiedThings : ["{Chị gió} thổi {lá khô} bay khắp {sân trường}."]
+                     (sự vật đầu tiên trong {…} = sự vật được nhân hoá)
+       groupSets   : [{ prompt: "Động từ này chỉ gì?", groups: { "Hoạt động di chuyển": [từ], … } }]
+                     (≥ 3 nhóm; 1 từ chỉ thuộc đúng 1 nhóm)
+       quiz        : [{ q, text?, answer, wrong: [2 lựa chọn], why }] (text = câu/đoạn hiện thêm)
+       agencies    : ["Trường | Tiểu học | Kim Đồng"] — viết đúng, "|" tách bộ phận (≥ 3 bộ phận)
+       dictGroups  : [["ba", "bé", "bò"]] — 3 từ, engine tự xếp theo bảng chữ cái
+       markUses    : { <khoá trong MARK_USES>: [câu] } ("\n" = xuống dòng)
+       markPlaces  : ["Em {thích đọc} {truyện} “Đất rừng phương Nam”."] — dấu đã đặt đúng;
+                     2 cụm {…} = chỗ đặt sai
+       fullSentences, fragments : [câu hoàn chỉnh], [cụm từ chưa thành câu]
+       chunks      : ["Bạn Lan | đọc | quyển truyện"] (người – việc – đồ vật)
+       clauses     : ["Cô giáo | đang chấm | bài kiểm tra."] — chủ ngữ | vị ngữ (2 mẩu)
+       adverbials  : { thoigian: ["[Buổi sáng], đàn chim | hót líu lo."], noichon, nguyennhan,
+                     mucdich, phuongtien } — [trạng ngữ], chủ ngữ | vị ngữ
+     ======================================================================= */
+  /** @type {Record<string, string>} */
+  const NOUN_GROUPS = {
+    nguoi: "người", convat: "con vật", dovat: "đồ vật", cay: "cây cối", hientuong: "hiện tượng tự nhiên", thoigian: "thời gian"
+  };
+  /** @type {Record<string, { name: string, note: string }>} */
+  const GRAMMAR_CLASSES = {
+    sv: { name: "danh từ", note: "từ chỉ sự vật (người, vật, hiện tượng tự nhiên, thời gian…)" },
+    hd: { name: "động từ", note: "từ chỉ hoạt động, trạng thái của sự vật" },
+    dd: { name: "tính từ", note: "từ chỉ đặc điểm của sự vật, hoạt động, trạng thái" }
+  };
+  /** @type {Record<string, { name: string, note: string }>} */
+  const PERSONIFY_WAYS = {
+    goi: { name: "Gọi vật như gọi người", note: "gọi sự vật bằng từ vốn dùng để gọi người (ông, bác, cô, chị…)" },
+    ta: { name: "Tả vật như tả người", note: "dùng từ chỉ hoạt động, đặc điểm của người để kể, tả sự vật" },
+    noi: { name: "Trò chuyện với vật như với người", note: "nói chuyện, xưng hô với sự vật như với người" }
+  };
+
+  /** Các nhóm từ cho odd-word: [khoá nhóm, từ] @param {any} topic @returns {Array<[string, string]>} */
+  function groupedWords(topic) {
+    const groups = topic.nouns || topic.words || {};
+    return Object.keys(groups).flatMap((group) => groups[group].map((/** @type {string} */ word) => /** @type {[string, string]} */ ([group, word])));
+  }
+  /** Tên nhóm: "danh từ chỉ người" / "động từ" @param {string} group */
+  function groupName(group) { return NOUN_GROUPS[group] ? "danh từ chỉ " + NOUN_GROUPS[group] : GRAMMAR_CLASSES[group].name; }
+  /** "{sv:Dòng sông} {hd:chảy}." → câu + các từ đã gắn loại @param {string} text */
+  function parseTagged(text) {
+    /** @type {Array<[string, string]>} */
+    const words = [];
+    const plain = text.replace(/\{(\w+):([^}]+)\}/g, (_, cls, word) => { words.push([cls, word]); return word; });
+    return { plain, words };
+  }
+  /** Câu nhân hoá của chủ đề @param {any} topic @returns {Array<[string, any]>} */
+  function personifyPool(topic) {
+    return Object.keys(topic.personified || {}).flatMap((way) =>
+      topic.personified[way].map((/** @type {string} */ text) => /** @type {[string, any]} */ ([way, parseBracket(text)])));
+  }
+  /** Lời giải thích cách nhân hoá @param {string} part @param {string} way */
+  function personifyNote(part, way) {
+    return "“<b>" + escapeHtml(part) + "</b>” là cách nhân hoá: " + PERSONIFY_WAYS[way].note + ".";
+  }
+  /** Lựa chọn dài thì dùng nút kiểu câu (chữ nhỏ hơn) @param {string[]} options */
+  function choiceKind(options) { return options.some((option) => Array.from(option).length > 14) ? "sentence" : "text"; }
+
+  Object.assign(GENERATORS, {
+    "noun-group": (/** @type {any} */ topic) => groupedWords(topic).map(([group, word]) => ({ key: word, word, group })),
+    // mỗi nhóm lấy 2 từ làm "từ khác loại"
+    "odd-word": (/** @type {any} */ topic) => {
+      const all = groupedWords(topic);
+      const groups = Object.keys(topic.nouns || topic.words || {});
+      return groups.flatMap((group) => pickBy(all.filter(([g]) => g === group), "odd", 2).map(([, word]) => {
+        const other = pickBy(groups.filter((g) => g !== group), word, 1)[0];
+        const same = pickBy(all.filter(([g]) => g === other), word, 2).map(([, w]) => w);
+        return { key: word, word, group, other, same };
+      }));
+    },
+    "word-in-sentence": (/** @type {any} */ topic) => (topic.taggedSentences || []).flatMap((/** @type {string} */ text) => {
+      const { plain, words } = parseTagged(text);
+      return (topic.askClasses || ["sv"]).map((/** @type {string} */ cls) => ({ key: cls + ":" + plain, word: plain, cls, words }));
+    }),
+    "fill-word": (/** @type {any} */ topic) => (topic.fillWords || []).map((/** @type {any} */ entry) => {
+      const blank = parseBlank(entry);
+      const word = blank.before + blank.options[0] + blank.after;
+      return { key: word, word, blank };
+    }),
+    "pick-personify": (/** @type {any} */ topic) => personifyPool(topic).map(([way, parsed]) => ({ key: parsed.plain, word: parsed.plain, way, parsed })),
+    "personify-way": (/** @type {any} */ topic) => personifyPool(topic).map(([way, parsed]) => ({ key: parsed.plain, word: parsed.plain, way, parsed })),
+    "personify-what": (/** @type {any} */ topic) => (topic.personifiedThings || []).map((/** @type {string} */ text) => {
+      const plain = text.replace(/[{}]/g, "");
+      return { key: plain, word: plain, things: (text.match(/\{[^}]+\}/g) || []).map((part) => part.slice(1, -1)) };
+    })
+  });
+
+  Object.assign(RENDERERS, {
+    "noun-group": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const card = makeCard(playArea, "Danh từ này chỉ gì?");
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "q-word vi-word");
+      const others = pickBy(Object.keys(topic.nouns).filter((group) => group !== p.group), p.word, 2);
+      const choices = [p.group].concat(others).map((group) => ({ value: group, html: "Chỉ " + NOUN_GROUPS[group] }));
+      addChoices(card, choices, p.group, "text", (chosen) => "<b>" + escapeHtml(p.word) + "</b> là " + groupName(p.group) + "." +
+        (NOUN_GROUPS[chosen] ? " Danh từ chỉ " + NOUN_GROUPS[chosen] + " là những từ như: " +
+          escapeHtml(topic.nouns[chosen].slice(0, 2).join(", ")) + "." : ""));
+      return p.word;
+    },
+    "odd-word": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Từ nào khác loại với hai từ còn lại?";
+      const card = makeCard(playArea, prompt);
+      const choices = [p.word].concat(p.same).map((/** @type {string} */ w) => ({ value: w, html: escapeHtml(w) }));
+      addChoices(card, choices, p.word, "text", () => "<b>" + escapeHtml(p.same.join(", ")) + "</b> đều là " + groupName(p.other) +
+        ". Còn <b>" + escapeHtml(p.word) + "</b> là " + groupName(p.group) + ".");
+      return prompt;
+    },
+    "word-in-sentence": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const asked = GRAMMAR_CLASSES[p.cls];
+      const prompt = "Từ nào trong câu là " + asked.name + "?";
+      const card = makeCard(playArea, prompt);
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      const answer = p.words.find((/** @type {string[]} */ [cls]) => cls === p.cls)[1];
+      const choices = p.words.map((/** @type {string[]} */ [, w]) => ({ value: w, html: escapeHtml(w.toLowerCase()) }));
+      addChoices(card, choices, answer, "text", (chosen) => {
+        const wrong = p.words.find((/** @type {string[]} */ [, w]) => w === chosen);
+        return "<b>" + escapeHtml(answer.toLowerCase()) + "</b> là " + asked.name + ": " + asked.note + "." +
+          (wrong && wrong[0] !== p.cls ? " Còn <b>" + escapeHtml(chosen.toLowerCase()) + "</b> là " + GRAMMAR_CLASSES[wrong[0]].name + ": " +
+            GRAMMAR_CLASSES[wrong[0]].note + "." : "");
+      });
+      return prompt;
+    },
+    "fill-word": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const { before, options, after, why } = p.blank;
+      const prompt = topic.fillPrompt || "Chọn từ hợp nhất điền vào chỗ trống";
+      const card = makeCard(playArea, prompt);
+      addBlock(card, escapeHtml(before) + '<span class="vi-blank">?</span>' + escapeHtml(after), "vi-sentence");
+      const choices = options.map((/** @type {string} */ option) => ({ value: option, html: escapeHtml(option) }));
+      addChoices(card, choices, options[0], choiceKind(options), () => (why ? why + " " : "") + "Câu đúng: <b>" + escapeHtml(p.word) + "</b>");
+      return prompt;
+    },
+    "pick-personify": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const prompt = "Câu nào có hình ảnh nhân hoá?";
+      const card = makeCard(playArea, prompt);
+      const choices = [p.word].concat(pickBy(topic.notPersonified || [], p.word, 2)).map((s) => ({ value: s, html: escapeHtml(s) }));
+      addChoices(card, choices, p.word, "sentence", (chosen) => "Câu <b>" + escapeHtml(p.word) + "</b> có nhân hoá. " + personifyNote(p.parsed.part, p.way) +
+        (chosen !== p.word ? " Câu bé chọn chỉ kể, tả sự vật như bình thường." : ""));
+      return prompt;
+    },
+    "personify-way": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const { before, part, after, plain } = p.parsed;
+      const card = makeCard(playArea, "Sự vật trong câu được nhân hoá bằng cách nào?");
+      addListenButton(card, plain);
+      addBlock(card, escapeHtml(before) + '<b class="vi-mark">' + escapeHtml(part) + "</b>" + escapeHtml(after), "vi-sentence");
+      const choices = Object.keys(PERSONIFY_WAYS).map((way) => ({ value: way, html: PERSONIFY_WAYS[way].name }));
+      addChoices(card, choices, p.way, "sentence", () => personifyNote(part, p.way));
+      return plain;
+    },
+    "personify-what": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Sự vật nào trong câu được nhân hoá?";
+      const card = makeCard(playArea, prompt);
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      const choices = p.things.map((/** @type {string} */ thing) => ({ value: thing, html: escapeHtml(thing.toLowerCase()) }));
+      addChoices(card, choices, p.things[0], "text", (chosen) => "Trong câu, <b>" + escapeHtml(p.things[0].toLowerCase()) +
+        "</b> được gọi hoặc tả như một con người, đó là nhân hoá." +
+        (chosen !== p.things[0] ? " Còn “" + escapeHtml(chosen.toLowerCase()) + "” chỉ được nhắc đến như bình thường." : ""));
+      return prompt;
+    }
+  });
+
+  /** @type {Record<string, { mark: string, use: string }>} */
+  const MARK_USES = {
+    loithoai: { mark: "Dấu gạch ngang", use: "Đánh dấu lời nói của nhân vật" },
+    lietke: { mark: "Dấu gạch ngang", use: "Đánh dấu các ý liệt kê" },
+    noitu: { mark: "Dấu gạch ngang", use: "Nối các từ ngữ trong một liên danh" },
+    tacpham: { mark: "Dấu ngoặc kép", use: "Đánh dấu tên tác phẩm, tài liệu" },
+    loinoi: { mark: "Dấu ngoặc kép", use: "Đánh dấu lời nói của nhân vật" },
+    chuthich: { mark: "Dấu ngoặc đơn", use: "Đánh dấu phần chú thích, giải thích thêm" }
+  };
+  /** @type {Record<string, { name: string, question: string }>} */
+  const ADVERBIALS = {
+    thoigian: { name: "Thời gian", question: "Khi nào?" },
+    noichon: { name: "Nơi chốn", question: "Ở đâu?" },
+    nguyennhan: { name: "Nguyên nhân", question: "Vì sao?" },
+    mucdich: { name: "Mục đích", question: "Để làm gì?" },
+    phuongtien: { name: "Phương tiện", question: "Bằng gì? Với cái gì?" }
+  };
+  Object.assign(MARKS, {
+    "–": { name: "dấu gạch ngang", note: "cần đánh dấu lời nói của nhân vật, các ý liệt kê hoặc nối các từ ngữ trong một liên danh, đặt <b>dấu gạch ngang</b>" }
+  });
+
+  /** So thứ tự từ điển (chữ cái trước, chưa xét dấu thanh) @param {string} a @param {string} b */
+  function dictCompare(a, b) {
+    const codes = (/** @type {string} */ word) => Array.from(stripTone(word)).map((char) => ALPHABET.indexOf(char));
+    const [x, y] = [codes(a), codes(b)];
+    for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] - y[i];
+    return x.length - y.length;
+  }
+  /** @param {string} text */
+  function capitalize(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+  /** @param {string} text */
+  function splitBar(text) { return text.split("|").map((part) => part.trim()); }
+  /** "[Buổi sáng], đàn chim | hót líu lo." → trạng ngữ, chủ ngữ, vị ngữ @param {string} text */
+  function parseAdverbial(text) {
+    const match = /^\[([^\]]+)\], (.*?) \| (.*?)([.!?])$/.exec(text) || ["", text, "", "", ""];
+    return { adverbial: match[1], subject: match[2], predicate: match[3], plain: text.replace(/[[\]]/g, "").replace(" | ", " ") };
+  }
+  /** Mọi cặp [khoá, câu] của 1 nhóm soạn sẵn @param {any} groups @returns {Array<[string, string]>} */
+  function entriesOf(groups) {
+    return Object.keys(groups || {}).flatMap((key) => groups[key].map((/** @type {string} */ text) => /** @type {[string, string]} */ ([key, text])));
+  }
+  /** 3 nút lựa chọn chữ, tự chọn cỡ nút theo độ dài @param {HTMLElement} card @param {string[]} options @param {string} answer
+   *  @param {(chosen: string) => string} explain */
+  function addTextChoices(card, options, answer, explain) {
+    addChoices(card, options.map((option) => ({ value: option, html: escapeHtml(option) })), answer, choiceKind(options), explain);
+  }
+
+  Object.assign(GENERATORS, {
+    "word-group": (/** @type {any} */ topic) => (topic.groupSets || []).flatMap((/** @type {any} */ set) =>
+      entriesOf(set.groups).map(([group, word]) => ({ key: word, word, group, set }))),
+    "quiz": (/** @type {any} */ topic) => (topic.quiz || []).map((/** @type {any} */ quiz) =>
+      ({ key: quiz.q + (quiz.text || "") + quiz.answer, word: quiz.answer, quiz })),
+    "agency-name": (/** @type {any} */ topic) => (topic.agencies || []).map((/** @type {string} */ text) => {
+      const parts = splitBar(text);
+      return { key: parts.join(" "), word: parts.join(" "), parts };
+    }),
+    // đa số tên có 3 bộ phận → chỉ lấy 5 tên 3 bộ phận để đáp án không lặp mãi 1 số
+    "agency-parts": (/** @type {any} */ topic) => {
+      const all = (topic.agencies || []).map(splitBar);
+      return all.filter((/** @type {string[]} */ parts) => parts.length !== 3).concat(all.filter((/** @type {string[]} */ parts) => parts.length === 3).slice(0, 5))
+        .map((/** @type {string[]} */ parts) => ({ key: parts.join(" "), word: parts.join(" "), parts }));
+    },
+    "dict-order": (/** @type {any} */ topic) => (topic.dictGroups || []).flatMap((/** @type {string[]} */ group) => {
+      const sorted = group.slice().sort(dictCompare);
+      return [true, false].map((first) => ({ key: (first ? "first:" : "last:") + group.join(","), word: first ? sorted[0] : sorted[2], sorted, first }));
+    }),
+    "mark-use": (/** @type {any} */ topic) => entriesOf(topic.markUses).map(([use, text]) => ({ key: text, word: text, use })),
+    "mark-place": (/** @type {any} */ topic) => (topic.markPlaces || []).map((/** @type {string} */ text) => {
+      const [open, close] = text.includes("(") ? ["(", ")"] : ["“", "”"];
+      const answer = text.replace(/[{}]/g, "");
+      const bare = text.replace(/[“”()]/g, "");
+      const wrong = (text.match(/\{[^}]+\}/g) || []).map((chunk) =>
+        bare.replace(chunk, open + chunk.slice(1, -1) + close).replace(/[{}]/g, ""));
+      return { key: answer, word: answer, wrong, quote: open === "“" };
+    }),
+    "full-sentence": (/** @type {any} */ topic) => (topic.fullSentences || []).map((/** @type {string} */ s) => ({ key: s, word: s })),
+    "order-words": (/** @type {any} */ topic) => (topic.chunks || []).map((/** @type {string} */ text) => {
+      const parts = splitBar(text);
+      return { key: text, word: parts.join(" "), parts };
+    }),
+    "subject-predicate": (/** @type {any} */ topic) => (topic.clauses || []).flatMap((/** @type {string} */ text) => {
+      const [subject, verb, rest] = splitBar(text.replace(/[.!?]$/, ""));
+      const plain = text.replace(/\s*\|\s*/g, " ");
+      return ["cn", "vn"].map((ask) => ({ key: ask + ":" + plain, word: plain, ask, subject, verb, rest }));
+    }),
+    "adverbial-find": (/** @type {any} */ topic) => entriesOf(topic.adverbials).map(([kind, text]) => {
+      const parsed = parseAdverbial(text);
+      return { key: parsed.plain, word: parsed.plain, kind, parsed };
+    }),
+    "adverbial-kind": (/** @type {any} */ topic) => entriesOf(topic.adverbials).map(([kind, text]) => {
+      const parsed = parseAdverbial(text);
+      return { key: parsed.plain, word: parsed.plain, kind, parsed };
+    })
+  });
+
+  Object.assign(RENDERERS, {
+    "word-group": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const card = makeCard(playArea, escapeHtml(p.set.prompt));
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "q-word vi-word");
+      const names = [p.group].concat(pickBy(Object.keys(p.set.groups).filter((name) => name !== p.group), p.word, 2));
+      const sample = (/** @type {string} */ name) => escapeHtml(p.set.groups[name].filter((/** @type {string} */ w) => w !== p.word).slice(0, 2).join(", "));
+      addTextChoices(card, names, p.group, (chosen) => "<b>" + escapeHtml(p.word) + "</b> thuộc nhóm “<b>" + escapeHtml(p.group) +
+        "</b>”, giống như: " + sample(p.group) + "." + (chosen !== p.group ? " Nhóm “" + escapeHtml(chosen) + "” có các từ như: " + sample(chosen) + "." : ""));
+      return p.word;
+    },
+    "quiz": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const { q, text, answer, wrong, why } = p.quiz;
+      const card = makeCard(playArea, escapeHtml(q));
+      if (text) addBlock(card, escapeHtml(text), "vi-sentence");
+      addTextChoices(card, [answer].concat(wrong), answer, () => escapeHtml(why));
+      return q;
+    },
+    "agency-name": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Cách viết nào đúng?";
+      const card = makeCard(playArea, prompt);
+      const everyWord = p.word.split(" ").map(capitalize).join(" ");
+      const lowerMiddle = p.parts.map((/** @type {string} */ part, /** @type {number} */ i) =>
+        i === 1 ? part.charAt(0).toLowerCase() + part.slice(1) : part).join(" ");
+      const lowerFirst = p.word.charAt(0).toLowerCase() + p.word.slice(1);
+      const wrong = [everyWord, lowerMiddle, lowerFirst].filter((name, i, all) => name !== p.word && all.indexOf(name) === i).slice(0, 2);
+      addChoices(card, [p.word].concat(wrong).map((name) => ({ value: name, html: escapeHtml(name) })), p.word, "sentence", () =>
+        "Tên cơ quan, tổ chức: viết hoa chữ cái đầu của <b>từng bộ phận</b> tạo thành tên (tên người, tên địa lí vẫn viết hoa như thường). " +
+        "Ở đây có " + p.parts.length + " bộ phận: <b>" + escapeHtml(p.parts.join(" / ")) + "</b>.");
+      return prompt;
+    },
+    "agency-parts": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Tên này gồm mấy bộ phận?";
+      const card = makeCard(playArea, prompt);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      addTextChoices(card, ["2", "3", "4"], String(p.parts.length), () =>
+        "Tên này có " + p.parts.length + " bộ phận: <b>" + escapeHtml(p.parts.join(" / ")) + "</b>. Mỗi bộ phận được viết hoa chữ cái đầu.");
+      return prompt;
+    },
+    "dict-order": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Trong từ điển, từ nào đứng " + (p.first ? "đầu tiên" : "cuối cùng") + "?";
+      const card = makeCard(playArea, prompt);
+      const sameStart = stripTone(p.sorted[0])[0] === stripTone(p.sorted[2])[0];
+      addTextChoices(card, p.sorted, p.word, () => "Từ điển xếp từ theo bảng chữ cái: <b>" + escapeHtml(p.sorted.join(" → ")) + "</b>. " +
+        (sameStart ? "Các từ này giống nhau chữ cái đầu nên phải so chữ cái thứ hai." : "Ta so chữ cái đầu tiên của mỗi từ" +
+          (stripTone(p.sorted[0])[0] === stripTone(p.sorted[1])[0] || stripTone(p.sorted[1])[0] === stripTone(p.sorted[2])[0] ? ", giống nhau thì so chữ tiếp theo." : ".")));
+      return prompt;
+    },
+    "mark-use": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const info = MARK_USES[p.use];
+      const prompt = info.mark + " ở đây dùng để làm gì?";
+      const card = makeCard(playArea, prompt);
+      addBlock(card, escapeHtml(p.word).replace(/\n/g, "<br>").replace(/[–“”()]/g, "<b class=\"vi-mark\">$&</b>"), "vi-sentence");
+      const uses = Object.keys(topic.markUses).concat(Object.keys(MARK_USES)).map((key) => MARK_USES[key].use);
+      const wrong = uses.filter((use, i) => use !== info.use && uses.indexOf(use) === i).slice(0, 2);
+      addTextChoices(card, [info.use].concat(wrong), info.use, () => info.mark + " ở đây dùng để <b>" + info.use.charAt(0).toLowerCase() + info.use.slice(1) + "</b>.");
+      return prompt;
+    },
+    "mark-place": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Câu nào đặt dấu ngoặc " + (p.quote ? "kép" : "đơn") + " đúng chỗ?";
+      const card = makeCard(playArea, prompt);
+      const choices = [p.word].concat(p.wrong).map((s) => ({ value: s, html: escapeHtml(s) }));
+      const inside = (/[“(]([^”)]+)[”)]/.exec(p.word) || ["", ""])[1];
+      addChoices(card, choices, p.word, "sentence", () => p.quote
+        ? "Dấu ngoặc kép đặt trước và sau tên tác phẩm, tài liệu: <b>“" + escapeHtml(inside) + "”</b>."
+        : "Dấu ngoặc đơn đặt trước và sau phần chú thích, giải thích thêm: <b>(" + escapeHtml(inside) + ")</b>. Bỏ phần này đi, câu vẫn đủ ý.");
+      return prompt;
+    },
+    "full-sentence": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const prompt = "Dòng nào đã là câu?";
+      const card = makeCard(playArea, prompt);
+      // bỏ dấu chấm và viết hoa đầu dòng như nhau để không lộ đáp án
+      const bare = (/** @type {string} */ s) => capitalize(s.replace(/[.!?]$/, ""));
+      const options = [p.word].concat(pickBy(topic.fragments || [], p.word, 2)).map(bare);
+      addChoices(card, options.map((s) => ({ value: s, html: escapeHtml(s) })), options[0], "sentence", (chosen) =>
+        "<b>" + escapeHtml(options[0]) + "</b> diễn đạt một ý trọn vẹn nên là câu." +
+        (chosen !== options[0] ? " Còn “" + escapeHtml(chosen) + "” chưa trọn ý, đọc lên ta vẫn phải hỏi thêm." : "") + " Khi viết, cuối câu có dấu kết thúc câu.");
+      return prompt;
+    },
+    "order-words": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Xếp các từ ngữ này thành câu đúng";
+      const card = makeCard(playArea, prompt);
+      const [who, action, thing] = p.parts;
+      const lower = (/** @type {string} */ s) => /^(Bạn|Bác|Chú|Cô|Mẹ|Bố|Ông|Bà|Em|Chị|Anh)(?= )/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+      addBlock(card, escapeHtml([thing, lower(who), action].join(" / ")), "vi-sentence");
+      const options = [[who, action, thing], [action, lower(who), thing], [thing, action, lower(who)]].map((list) => capitalize(list.join(" ")) + ".");
+      addChoices(card, options.map((s) => ({ value: s, html: escapeHtml(s) })), options[0], "sentence", () =>
+        "Câu đúng: <b>" + escapeHtml(options[0]) + "</b> Ai? → " + escapeHtml(lower(who)) + ". Làm gì? → " + escapeHtml(action + " " + thing) + ".");
+      return prompt;
+    },
+    "subject-predicate": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const isSubject = p.ask === "cn";
+      const prompt = isSubject ? "Đâu là chủ ngữ của câu?" : "Đâu là vị ngữ của câu?";
+      const card = makeCard(playArea, prompt);
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      const subject = p.subject;
+      const predicate = p.verb + " " + p.rest;
+      const options = isSubject ? [subject, p.verb, p.rest] : [predicate, subject, p.rest];
+      addTextChoices(card, options, options[0], (chosen) => "Chủ ngữ: <b>" + escapeHtml(subject) + "</b> (nêu người, vật được nói đến). Vị ngữ: <b>" +
+        escapeHtml(predicate) + "</b> (nêu hoạt động, đặc điểm hoặc giới thiệu về chủ ngữ)." +
+        (!isSubject && chosen === p.rest ? " “" + escapeHtml(p.rest) + "” mới chỉ là một phần của vị ngữ." : ""));
+      return prompt;
+    },
+    "adverbial-find": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const prompt = "Đâu là trạng ngữ của câu?";
+      const card = makeCard(playArea, prompt);
+      addListenButton(card, p.word);
+      addBlock(card, escapeHtml(p.word), "vi-sentence");
+      const { adverbial, subject, predicate } = p.parsed;
+      addTextChoices(card, [adverbial, subject, predicate].map(capitalize), capitalize(adverbial), (chosen) => "<b>" + escapeHtml(adverbial) +
+        "</b> là trạng ngữ, bổ sung thông tin về " + ADVERBIALS[p.kind].name.toLowerCase() + " cho câu, ngăn cách bằng dấu phẩy." +
+        (chosen === capitalize(subject) ? " “" + escapeHtml(subject) + "” là chủ ngữ." : chosen === capitalize(predicate) ? " “" + escapeHtml(predicate) + "” là vị ngữ." : ""));
+      return prompt;
+    },
+    "adverbial-kind": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p, /** @type {any} */ topic) => {
+      const card = makeCard(playArea, "Trạng ngữ in đậm cho biết điều gì?");
+      const { adverbial, plain } = p.parsed;
+      addListenButton(card, plain);
+      addBlock(card, '<b class="vi-mark">' + escapeHtml(adverbial) + "</b>" + escapeHtml(plain.slice(adverbial.length)), "vi-sentence");
+      const kinds = Object.keys(topic.adverbials).concat(Object.keys(ADVERBIALS)).filter((kind, i, all) => kind !== p.kind && all.indexOf(kind) === i).slice(0, 2);
+      const choices = [p.kind].concat(kinds).map((kind) => ({ value: kind, html: ADVERBIALS[kind].name }));
+      addChoices(card, choices, p.kind, "text", (chosen) => "“<b>" + escapeHtml(adverbial) + "</b>” trả lời câu hỏi <b>" + ADVERBIALS[p.kind].question +
+        "</b> nên là trạng ngữ chỉ " + ADVERBIALS[p.kind].name.toLowerCase() + "." +
+        (chosen !== p.kind ? " Trạng ngữ chỉ " + ADVERBIALS[chosen].name.toLowerCase() + " trả lời câu hỏi " + ADVERBIALS[chosen].question : ""));
+      return plain;
+    }
+  });
+
   /** @type {any} */ (window).VietEngine = {
     /** Ngân hàng câu hỏi của 1 chủ đề: mỗi từ (chữ) × mỗi kiểu hỏi, id ổn định
      *  @param {any} topic @returns {any[]} */
@@ -984,6 +1401,6 @@
     },
 
     // cho công cụ kiểm tra (tools/, test) — không dùng trong game
-    _internal: { isBlocked, parseSyllable, applyTone, stripTone, toneOf, misspellings, focusOf, spellOut, wordHasLetter }
+    _internal: { isBlocked, parseSyllable, applyTone, stripTone, toneOf, misspellings, focusOf, spellOut, wordHasLetter, dictCompare, MARK_USES, ADVERBIALS }
   };
 })();

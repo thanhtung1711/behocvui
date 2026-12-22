@@ -22,6 +22,9 @@
        làm Lớp 2, thêm purposes (câu kể/hỏi/cảm/khiến), comparisons (so sánh),
        synonyms/antonyms, questionParts (Ở đâu? Khi nào? Bằng gì? Để làm gì?
        Vì sao?) — xem khối "LỚP 3" trong js/vi.js.
+     - Lớp 4 (📗 Tiếng Việt 4 – KNTT): chỉ phần Luyện từ và câu (nằm ở bài lẻ;
+       sách không còn mục chính tả). Mục lục đọc nguyên văn từ vietjack. 17
+       chủ đề, câu tự soạn. Cách ghi: khối "LỚP 4" trong js/vi.js.
    -------------------------------------------------------------------------
    Mỗi chủ đề:
      label, icon (emoji), source ("mn" | "kntt"), unit (nhãn trên thẻ),
@@ -943,6 +946,410 @@
       }
 
 
+    },
+    "lop-4": {
+      label: "Lớp 4",
+      color: "#e76f51",
+      topics: {
+        "t1-danh-tu": {
+          label: "Danh từ", icon: "📚", source: "kntt", unit: "Tập 1 · Bài 1, 5",
+          questionTypes: ["noun-group", "odd-word", "word-in-sentence", "fill-word"],
+          nouns: {
+            nguoi: ["bác sĩ", "học sinh", "ông nội", "ca sĩ"],
+            convat: ["chim sẻ", "cá chép", "con trâu", "con ong"],
+            dovat: ["thước kẻ", "cái trống", "quyển vở", "xe đạp"],
+            cay: ["cây bàng", "hoa hồng", "khóm tre", "cây lúa"],
+            hientuong: ["cơn mưa", "cơn bão", "cầu vồng", "sấm sét"],
+            thoigian: ["buổi sáng", "mùa hè", "hôm qua", "tháng ba"]
+          },
+          askClasses: ["sv"],
+          taggedSentences: ["{sv:Dòng sông} {hd:chảy} {dd:êm đềm}.", "{sv:Vầng trăng} {dd:tròn} {hd:toả} ánh sáng xuống sân.",
+            "{sv:Cơn gió} {hd:thổi} {dd:mát rượi}.", "Bé {hd:vẽ} {sv:ngôi nhà} {dd:xinh xắn}.",
+            "{sv:Học sinh} {hd:xếp hàng} {dd:ngay ngắn}.", "Mẹ {hd:cắm} {sv:hoa hồng} {dd:đỏ thắm} vào lọ.",
+            "{sv:Con thuyền} {dd:nhỏ bé} {hd:lướt} trên mặt hồ.", "Ông {hd:kể} cho em nghe những {sv:câu chuyện} {dd:thú vị}.",
+            "{sv:Mùa xuân} {hd:đến}, cây cối {dd:xanh tươi}.", "Chú thợ {hd:xây} {sv:bức tường} {dd:vững chắc}."],
+          fillWords: [
+            { t: "{Cầu vồng|Sấm|Gió} bảy sắc hiện ra sau cơn mưa.", why: "Hiện tượng có bảy sắc màu là cầu vồng." },
+            { t: "{Gió|Nắng|Sương} thổi làm lá cây bay xào xạc.", why: "Chỉ có gió mới thổi." },
+            { t: "{Sấm|Nắng|Sương} nổ đùng đoàng làm em bé giật mình.", why: "Hiện tượng phát ra tiếng nổ là sấm." },
+            { t: "{Bác sĩ|Thợ xây|Phi công} khám bệnh cho mọi người.", why: "Người khám bệnh là bác sĩ." },
+            { t: "{Bác nông dân|Cô ca sĩ|Chú phi công} gặt lúa trên cánh đồng.", why: "Gặt lúa là việc của bác nông dân." },
+            { t: "Em dùng {thước kẻ|cục tẩy|hộp bút} để đo chiều dài quyển vở.", why: "Đồ vật dùng để đo độ dài là thước kẻ." },
+            { t: "{Mùa đông|Mùa hè|Mùa thu} đến, trời rét buốt, ai cũng mặc áo thật ấm.", why: "Mùa có trời rét buốt là mùa đông." },
+            { t: "{Đàn ong|Đàn bò|Đàn cá} bay đi hút mật hoa.", why: "Con vật biết bay và hút mật hoa là ong." }
+          ]
+        },
+        "t1-danh-tu-rieng": {
+          label: "Danh từ chung, danh từ riêng", icon: "🗺️", source: "kntt", unit: "Tập 1 · Bài 3",
+          questionTypes: ["word-group", "quiz"],
+          groupSets: [{ prompt: "Từ này thuộc nhóm nào?", groups: {
+            "Danh từ riêng chỉ người": ["Kim Đồng", "Võ Thị Sáu", "Trần Quốc Toản", "Nguyễn Hiền", "Lê Lợi"],
+            "Danh từ riêng chỉ địa danh": ["Hà Nội", "Đà Nẵng", "Sa Pa", "Hạ Long", "Việt Nam"],
+            "Danh từ chung": ["thành phố", "học sinh", "dòng sông", "ngọn núi", "đất nước"]
+          } }],
+          quiz: [
+            { q: "Cách viết nào đúng?", answer: "Nguyễn Thị Minh Khai", wrong: ["Nguyễn thị Minh Khai", "nguyễn Thị Minh Khai"], why: "Tên người Việt Nam viết hoa chữ cái đầu của mọi tiếng." },
+            { q: "Cách viết nào đúng?", answer: "Lương Thế Vinh", wrong: ["Lương thế Vinh", "Lương thế vinh"], why: "Tên người Việt Nam viết hoa chữ cái đầu của mọi tiếng." },
+            { q: "Cách viết nào đúng?", answer: "Trần Hưng Đạo", wrong: ["Trần hưng đạo", "Trần Hưng đạo"], why: "Tên người Việt Nam viết hoa chữ cái đầu của mọi tiếng." },
+            { q: "Cách viết nào đúng?", answer: "Hải Phòng", wrong: ["Hải phòng", "hải phòng"], why: "Hải Phòng là tên riêng của một thành phố, viết hoa cả hai tiếng." },
+            { q: "Cách viết nào đúng?", answer: "sông Bạch Đằng", wrong: ["sông Bạch đằng", "sông bạch đằng"], why: "“sông” là danh từ chung nên không viết hoa, “Bạch Đằng” là tên riêng nên viết hoa cả hai tiếng." },
+            { q: "Cách viết nào đúng?", answer: "núi Bà Đen", wrong: ["núi bà đen", "núi Bà đen"], why: "“núi” là danh từ chung, “Bà Đen” là tên riêng nên viết hoa cả hai tiếng." },
+            { q: "Cách viết nào đúng?", answer: "hồ Hoàn Kiếm", wrong: ["hồ Hoàn kiếm", "hồ hoàn kiếm"], why: "“hồ” là danh từ chung, “Hoàn Kiếm” là tên riêng nên viết hoa cả hai tiếng." },
+            { q: "Cách viết nào đúng?", answer: "tỉnh Lào Cai", wrong: ["tỉnh Lào cai", "tỉnh lào cai"], why: "“tỉnh” là danh từ chung, “Lào Cai” là tên riêng nên viết hoa cả hai tiếng." },
+            { q: "Từ nào trong câu là danh từ riêng?", text: "Mùa hè, cả nhà Lan đi tắm biển.", answer: "Lan", wrong: ["mùa hè", "biển"], why: "“Lan” là tên riêng của một người. “mùa hè”, “biển” là danh từ chung." },
+            { q: "Từ nào trong câu là danh từ riêng?", text: "Thủ đô của nước ta là Hà Nội.", answer: "Hà Nội", wrong: ["thủ đô", "nước"], why: "“Hà Nội” là tên riêng của một thành phố. “thủ đô”, “nước” là danh từ chung." },
+            { q: "Từ nào trong câu là danh từ riêng?", text: "Dòng sông Hương chảy qua thành phố.", answer: "Hương", wrong: ["dòng sông", "thành phố"], why: "“Hương” là tên riêng của dòng sông. “dòng sông”, “thành phố” là danh từ chung." },
+            { q: "Từ nào trong câu là danh từ riêng?", text: "Chú mèo nhà em tên là Mướp.", answer: "Mướp", wrong: ["chú mèo", "nhà"], why: "“Mướp” là tên riêng đặt cho một con mèo nên được viết hoa." },
+            { q: "Từ nào trong câu là danh từ riêng?", text: "Anh Kim Đồng làm liên lạc cho bộ đội.", answer: "Kim Đồng", wrong: ["liên lạc", "bộ đội"], why: "“Kim Đồng” là tên riêng của một người." },
+            { q: "Từ nào trong câu là danh từ chung?", text: "Phan-xi-păng là ngọn núi cao nhất Việt Nam.", answer: "ngọn núi", wrong: ["Phan-xi-păng", "Việt Nam"], why: "“ngọn núi” gọi chung mọi ngọn núi nên là danh từ chung. Hai từ kia là tên riêng." },
+            { q: "Từ nào trong câu là danh từ chung?", text: "Lê Lợi là vị anh hùng quê ở Thanh Hoá.", answer: "anh hùng", wrong: ["Lê Lợi", "Thanh Hoá"], why: "“anh hùng” gọi chung nhiều người nên là danh từ chung. Hai từ kia là tên riêng." },
+            { q: "Từ nào trong câu là danh từ chung?", text: "Bạn Minh vừa chuyển từ Huế đến.", answer: "bạn", wrong: ["Minh", "Huế"], why: "“bạn” là từ gọi chung nên là danh từ chung. “Minh”, “Huế” là tên riêng." },
+            { q: "Danh từ riêng được viết như thế nào?", answer: "Luôn được viết hoa", wrong: ["Chỉ viết hoa ở đầu câu", "Không bao giờ viết hoa"], why: "Danh từ riêng là tên của một người, một vật cụ thể nên luôn được viết hoa, đứng ở đâu cũng vậy." }
+          ]
+        },
+        "t1-ten-co-quan": {
+          label: "Viết tên cơ quan, tổ chức", icon: "🏫", source: "kntt", unit: "Tập 1 · Bài 7 + Tập 2 · Bài 23",
+          questionTypes: ["agency-name", "agency-parts", "word-group"],
+          agencies: ["Trường | Tiểu học | Kim Đồng", "Trường | Mầm non | Hoa Sen", "Trường | Trung học cơ sở | Nguyễn Du",
+            "Trường | Đại học | Sư phạm | Hà Nội", "Trường | Đại học | Y | Hà Nội", "Trường | Tiểu học | Lê Văn Tám", "Bệnh viện | Mắt | Trung ương",
+            "Bảo tàng | Dân tộc học | Việt Nam", "Thư viện | Quốc gia | Việt Nam", "Đài | Truyền hình | Việt Nam",
+            "Hội | Chữ thập đỏ | Việt Nam", "Nhà xuất bản | Giáo dục | Việt Nam", "Nhà hát | Múa rối | Thăng Long", "Cung | Thiếu nhi | Hà Nội",
+            "Nhà xuất bản | Kim Đồng", "Nhà hát | Tuổi trẻ", "Bộ | Y tế", "Nhà xuất bản | Trẻ", "Trường | Đại học | Dược | Hà Nội"],
+          groupSets: [{ prompt: "Đây là tên gì?", groups: {
+            "Tên người": ["Nguyễn Du", "Lê Văn Tám", "Hồ Xuân Hương", "Chu Văn An"],
+            "Tên địa lí": ["Thăng Long", "Cần Thơ", "Trường Sa", "Nha Trang"],
+            "Tên cơ quan, tổ chức": ["Bộ Quốc phòng", "Hội Nông dân Việt Nam", "Nhà hát Lớn Hà Nội", "Trường Tiểu học Ba Đình"]
+          } }]
+        },
+        "t1-dong-tu": {
+          label: "Động từ", icon: "🏃", source: "kntt", unit: "Tập 1 · Bài 9, 11, 13",
+          questionTypes: ["word-group", "word-in-sentence", "odd-word", "fill-word"],
+          words: { sv: ["cánh diều", "sân trường", "bạn bè"], hd: ["nhảy dây", "leo trèo", "bơi lội"], dd: ["dũng cảm", "mềm mại", "rực rỡ"] },
+          groupSets: [{ prompt: "Động từ này chỉ gì?", groups: {
+            "Hoạt động di chuyển": ["chạy", "bò", "bơi", "leo"],
+            "Tình cảm, cảm xúc": ["yêu", "ghét", "nhớ", "lo lắng"],
+            "Hoạt động nói năng": ["kể", "hỏi", "trả lời", "gọi"]
+          } }],
+          askClasses: ["hd"],
+          taggedSentences: ["{sv:Đàn cá} {dd:nhỏ xíu} {hd:bơi} dưới hồ.", "Bà {hd:quét} {sv:sân} {dd:sạch sẽ}.", "{sv:Em bé} {hd:ngủ} {dd:ngon lành} trong nôi.",
+            "Bố {hd:trồng} {sv:cây cam} {dd:xanh tốt} sau nhà.", "{sv:Chim én} {hd:bay} {dd:nhanh} trên trời.", "Cả lớp {hd:lắng nghe} {sv:câu chuyện} {dd:cảm động}.",
+            "Em {hd:nhớ} {sv:ngôi trường} {dd:cũ}.", "{sv:Chú khỉ} {dd:tinh nghịch} {hd:leo} lên cây.", "Chị {hd:gấp} {sv:chiếc áo} {dd:trắng}.", "{sv:Mẹ} {hd:nấu} nồi canh {dd:thơm phức}."],
+          fillWords: [
+            { t: "Con rùa {bò|bay|nhảy} chậm chạp trên bãi cát.", why: "Rùa di chuyển bằng cách bò." },
+            { t: "Đàn chim {bay|bơi|bò} về tổ khi trời tối.", why: "Chim di chuyển trên trời bằng cách bay." },
+            { t: "Chú thỏ {nhảy|bơi|bay} qua bụi cỏ.", why: "Thỏ di chuyển bằng cách nhảy." },
+            { t: "Đi học xa, chị rất {nhớ|ghét|sợ} bố mẹ và mong sớm về nhà.", why: "Xa người thân và mong về gặp là tình cảm nhớ." },
+            { t: "Nam {xin lỗi|cảm ơn|khen} cô giáo vì đã đi học muộn.", why: "Khi làm sai, ta xin lỗi." },
+            { t: "Em {cảm ơn|xin lỗi|trách} bác bảo vệ vì bác đã giúp em.", why: "Khi được giúp đỡ, ta cảm ơn." },
+            { t: "Bác thợ mộc đang {bào|nấu|khâu} tấm gỗ cho nhẵn.", why: "Bào là việc làm cho gỗ nhẵn." },
+            { t: "Bà {khâu|cưa|nấu} lại chiếc áo bị rách.", why: "Áo rách thì dùng kim chỉ để khâu." },
+            { t: "Bạn Mai {giơ|đá|ngồi} tay xin phát biểu.", why: "Muốn phát biểu, ta giơ tay." },
+            { t: "Trời tối, mẹ {bật|tắt|rửa} đèn cho sáng nhà.", why: "Muốn nhà sáng thì bật đèn." }
+          ]
+        },
+        "t1-tu-dien": {
+          label: "Dùng từ điển", icon: "📖", source: "kntt", unit: "Tập 1 · Bài 15",
+          questionTypes: ["dict-order", "quiz"],
+          dictGroups: [["cá", "bàn", "dê"], ["ong", "áo", "ếch"], ["lá", "hoa", "kẹo"], ["quê", "mây", "nắng"], ["cua", "ca", "chim"],
+            ["bò", "ba", "bé"], ["túi", "tai", "tim"], ["nụ", "nai", "nho"], ["đồi", "đá", "đèn"], ["gió", "gà", "ghế"], ["sông", "sao", "sen"], ["vở", "tay", "xe"]],
+          quiz: [
+            { q: "Từ điển dùng để làm gì?", answer: "Tra nghĩa của từ", wrong: ["Tính toán các con số", "Xem dự báo thời tiết"], why: "Từ điển giúp ta tìm hiểu nghĩa của từ và cách dùng từ." },
+            { q: "Ý nào nêu đúng công dụng của từ điển?", answer: "Cho biết từ thuộc loại nào", wrong: ["Cho biết đường đi", "Cho biết giờ học"], why: "Trong từ điển, sau mỗi từ có ghi từ đó là danh từ, động từ hay tính từ." },
+            { q: "Các từ trong từ điển được xếp theo thứ tự nào?", answer: "Theo bảng chữ cái", wrong: ["Từ ngắn đến từ dài", "Từ dễ đến từ khó"], why: "Từ điển xếp từ theo thứ tự bảng chữ cái để ta tìm cho nhanh." },
+            { q: "Muốn tra từ “hoang vu”, em tìm ở phần chữ nào trước?", answer: "Chữ H", wrong: ["Chữ V", "Chữ O"], why: "Ta tìm theo chữ cái đầu tiên của từ: “hoang vu” bắt đầu bằng chữ H." },
+            { q: "Muốn tra từ “kiên trì”, em tìm ở phần chữ nào trước?", answer: "Chữ K", wrong: ["Chữ T", "Chữ C"], why: "Ta tìm theo chữ cái đầu tiên của từ: “kiên trì” bắt đầu bằng chữ K." },
+            { q: "Muốn tra từ “cheo leo”, em tìm ở phần chữ nào trước?", answer: "Chữ C", wrong: ["Chữ L", "Chữ H"], why: "“cheo leo” bắt đầu bằng chữ C, rồi mới tới chữ h." },
+            { q: "Trong từ điển, chữ viết tắt “d.” sau một từ cho biết điều gì?", answer: "Từ đó là danh từ", wrong: ["Từ đó rất dài", "Từ đó bắt đầu bằng chữ d"], why: "Nhiều từ điển viết tắt: d. là danh từ, đg. là động từ, t. là tính từ." },
+            { q: "Trong từ điển, chữ viết tắt “đg.” sau một từ cho biết điều gì?", answer: "Từ đó là động từ", wrong: ["Từ đó là danh từ", "Từ đó đã cũ"], why: "Nhiều từ điển viết tắt: d. là danh từ, đg. là động từ, t. là tính từ." },
+            { q: "“Bao la” nghĩa là gì?", answer: "Rộng lớn, không thấy giới hạn", wrong: ["Rất cao và nhọn", "Rất ồn ào"], why: "Bao la nghĩa là rộng lớn đến mức không thấy giới hạn: biển cả bao la." },
+            { q: "“Cheo leo” nghĩa là gì?", answer: "Cao, dốc, dễ ngã", wrong: ["Bằng phẳng, dễ đi", "Đông người qua lại"], why: "Cheo leo nghĩa là cao và không có chỗ bám vững, dễ ngã: vách đá cheo leo." },
+            { q: "“Hoang vu” nghĩa là gì?", answer: "Vắng vẻ, chưa có người ở", wrong: ["Đông vui, nhộn nhịp", "Sạch sẽ, gọn gàng"], why: "Hoang vu nghĩa là bỏ không, chưa có bàn tay con người: khu rừng hoang vu." },
+            { q: "“Tí hon” nghĩa là gì?", answer: "Rất nhỏ bé", wrong: ["Rất thông minh", "Rất nhanh nhẹn"], why: "Tí hon nghĩa là hết sức nhỏ bé: chú bé tí hon." },
+            { q: "“Kiên trì” nghĩa là gì?", answer: "Bền bỉ, không bỏ dở", wrong: ["Vội vàng, hấp tấp", "Hay quên"], why: "Kiên trì nghĩa là làm đến cùng, không bỏ dở dù khó khăn." }
+          ]
+        },
+        "t1-nhan-hoa": {
+          label: "Nhân hoá", icon: "🌞", source: "kntt", unit: "Tập 1 · Bài 17, 19",
+          questionTypes: ["pick-personify", "personify-way", "personify-what", "fill-word"],
+          personified: {
+            goi: ["[Bác gà trống] gáy vang khắp xóm.", "[Chị ong] bay từ bông hoa này sang bông hoa khác.",
+              "[Cô gió] thổi mát cả cánh đồng.", "[Ông mặt trời] mọc sau dãy núi.",
+              "[Anh dế mèn] gáy trong đám cỏ.", "[Cậu chim sẻ] đậu trên cành cây."],
+            ta: ["Những vì sao [nháy mắt tinh nghịch] trên bầu trời.", "Cây bàng [dang tay che mát] sân trường.",
+              "Mặt trời [đi ngủ] sau dãy núi.", "Luỹ tre [đứng canh] cho xóm làng.",
+              "Hoa hồng [khoe áo mới] trong nắng sớm.", "Hàng liễu [soi gương, chải tóc] bên hồ."],
+            noi: ["[Trăng ơi], trăng có theo em về nhà không?", "[Gió ơi], hãy thổi thật mát nhé!",
+              "[Mèo con ơi], đừng buồn nữa nhé!", "[Bút chì ơi], hôm nay chúng mình cùng vẽ nhé!",
+              "[Mưa ơi], hãy tạnh nhanh để tớ đi chơi nào!", "[Cây bưởi ơi], mau ra quả ngọt cho bà nhé!"]
+          },
+          notPersonified: ["Mặt trời mọc ở phía đông.", "Đàn ong bay quanh vườn hoa.", "Con mèo nằm ngủ bên bếp.",
+            "Cây bàng rụng lá vào mùa đông.", "Dòng suối chảy qua khu rừng.", "Những vì sao sáng lấp lánh trên bầu trời.",
+            "Gió thổi làm lá cây rung rinh.", "Hoa hồng nở đỏ thắm trong vườn.", "Con gà trống có bộ lông nhiều màu.", "Mưa rơi trên mái nhà."],
+          personifiedThings: ["{Chị gió} nô đùa, thổi {lá khô} bay khắp {sân trường}.", "{Hàng cau} vẫy tay trong gió, toả bóng xuống {mái nhà} và {giếng nước}.",
+            "{Bác đồng hồ} trên {bức tường} nhắc em cất {quyển vở} vào cặp.", "{Mặt trời} tỉnh giấc, rọi nắng xuống {dòng sông} và {cánh đồng}.",
+            "{Cái trống} buồn bã nằm im bên {cửa sổ}, cạnh {bộ bàn ghế} cũ.", "{Anh ếch} ngồi trên {lá sen}, say sưa hát dưới {cơn mưa}.",
+            "{Cô mây} mặc áo trắng, bay qua {ngọn núi} và {khu rừng}.", "{Bông cúc} mỉm cười bên {hàng rào}, cạnh {gốc cau}."],
+          fillPrompt: "Chọn từ ngữ để câu có hình ảnh nhân hoá",
+          fillWords: [
+            { t: "Những vì sao {thì thầm trò chuyện|sáng lấp lánh|hiện ra rất nhiều} trên bầu trời.", why: "Thì thầm trò chuyện là hoạt động của người." },
+            { t: "Cây đa {dang tay ôm|mọc cạnh|cao hơn} ngôi đình cũ.", why: "Dang tay ôm là hoạt động của người." },
+            { t: "{Bác|Con|Đàn} trâu gặm cỏ ngoài đồng.", why: "“Bác” là từ dùng để gọi người." },
+            { t: "{Chị|Con|Đàn} bướm bay quanh khóm hoa.", why: "“Chị” là từ dùng để gọi người." },
+            { t: "Cơn gió {đùa nghịch|thổi mạnh|thổi nhẹ} trên mái tóc em.", why: "Đùa nghịch là hoạt động của người." },
+            { t: "Chiếc lá vàng {tạm biệt|rơi khỏi|lìa khỏi} cành cây.", why: "Tạm biệt là lời nói, hoạt động của người." },
+            { t: "Đám mây trắng {thong thả dạo chơi|trôi rất chậm|bay rất cao} trên bầu trời.", why: "Thong thả dạo chơi là hoạt động của người." },
+            { t: "Mầm cây {vươn vai thức dậy|nhú lên|mọc lên} sau cơn mưa xuân.", why: "Vươn vai thức dậy là hoạt động của người." }
+          ]
+        },
+        "t1-tinh-tu": {
+          label: "Tính từ", icon: "🎨", source: "kntt", unit: "Tập 1 · Bài 21, 23",
+          questionTypes: ["word-group", "word-in-sentence", "odd-word", "fill-word"],
+          words: { sv: ["bầu trời", "chiếc lá", "con đường"], hd: ["vẽ tranh", "nghe nhạc", "đánh đàn"], dd: ["trong veo", "chăm chỉ", "nhẹ nhàng"] },
+          groupSets: [{ prompt: "Tính từ này chỉ đặc điểm gì?", groups: {
+            "Màu sắc": ["xanh", "tím biếc", "đỏ rực", "vàng"],
+            "Hình dáng, kích thước": ["tròn", "cao", "nhỏ xíu", "vuông vắn"],
+            "Âm thanh": ["ồn ào", "du dương", "rì rào", "líu lo"],
+            "Hương vị": ["ngọt", "chua", "cay", "thơm ngát"]
+          } }],
+          askClasses: ["dd"],
+          taggedSentences: ["{sv:Bản nhạc} {hd:vang lên} {dd:du dương}.", "{sv:Dòng suối} {dd:trong vắt} {hd:chảy} qua làng.", "Em {hd:ăn} {sv:quả xoài} {dd:chín vàng}.",
+            "{sv:Chú rùa} {hd:đi} {dd:chậm chạp}.", "Bà {hd:kể} {sv:chuyện} rất {dd:hay}.", "{sv:Cánh diều} {dd:sặc sỡ} {hd:bay} trên cao.",
+            "Bạn Hà {hd:viết} {sv:chữ} {dd:đẹp}.", "{sv:Đoàn tàu} {dd:dài} {hd:chạy} qua cầu.", "Mẹ {hd:mua} {sv:chiếc cặp} {dd:mới}.", "{sv:Mặt trời} {dd:đỏ rực} {hd:lặn} sau núi."],
+          fillWords: [
+            { t: "Quả chanh rất {chua|ngọt|mặn}.", why: "Vị của quả chanh là chua." },
+            { t: "Nước biển có vị {mặn|ngọt|cay}.", why: "Nước biển có nhiều muối nên mặn." },
+            { t: "Quả ớt chín có vị {cay|chua|ngọt}, ăn vào phải hít hà.", why: "Ăn ớt phải hít hà vì cay." },
+            { t: "Con sên bò rất {chậm|nhanh|cao}.", why: "Sên di chuyển chậm." },
+            { t: "Hươu cao cổ có cái cổ rất {dài|ngắn|tròn}, ăn được lá trên ngọn cây.", why: "Ăn được lá trên ngọn cây vì cổ dài." },
+            { t: "Đêm khuya, xóm nhỏ {yên tĩnh|ồn ào|náo nhiệt}, ai cũng đã ngủ.", why: "Mọi người ngủ hết nên xóm yên tĩnh." },
+            { t: "Giờ ra chơi, sân trường {ồn ào|vắng lặng|yên ắng} tiếng cười đùa.", why: "Có nhiều tiếng cười đùa thì ồn ào." },
+            { t: "Hòn đá {cứng|mềm|xốp} nên đập mãi không vỡ.", why: "Đập mãi không vỡ vì đá cứng." },
+            { t: "Chiếc gối bông {mềm mại|cứng cáp|nhọn hoắt} làm em ngủ rất ngon.", why: "Gối bông thì mềm mại." },
+            { t: "Bạn Tú rất {dũng cảm|nhút nhát|lười biếng}, dám nhảy xuống cứu em nhỏ.", why: "Dám cứu người là dũng cảm." }
+          ]
+        },
+        "t1-muc-do": {
+          label: "Mức độ của tính từ", icon: "🌡️", source: "kntt", unit: "Tập 1 · Bài 25",
+          questionTypes: ["word-group", "quiz", "fill-word"],
+          groupSets: [{ prompt: "Từ ngữ này chỉ đặc điểm ở mức độ nào?", groups: {
+            "Mức độ nhẹ": ["hơi chua", "trăng trắng", "tim tím", "hơi nhanh", "đo đỏ"],
+            "Mức độ bình thường": ["chua", "trắng", "cao", "nhanh", "đỏ"],
+            "Mức độ cao": ["rất chua", "trắng tinh", "cao vút", "nhanh quá", "đỏ rực"]
+          } }],
+          quiz: [
+            { q: "Dòng nào xếp theo mức độ tăng dần?", answer: "hơi cao – cao – rất cao", wrong: ["rất cao – cao – hơi cao", "cao – hơi cao – rất cao"], why: "“hơi” chỉ mức độ nhẹ, “rất” chỉ mức độ cao." },
+            { q: "Dòng nào xếp theo mức độ tăng dần?", answer: "trăng trắng – trắng – trắng tinh", wrong: ["trắng tinh – trắng – trăng trắng", "trắng – trăng trắng – trắng tinh"], why: "“trăng trắng” là hơi trắng, “trắng tinh” là rất trắng." },
+            { q: "Dòng nào xếp theo mức độ tăng dần?", answer: "xanh xanh – xanh – xanh ngắt", wrong: ["xanh ngắt – xanh xanh – xanh", "xanh – xanh ngắt – xanh xanh"], why: "“xanh xanh” là hơi xanh, “xanh ngắt” là rất xanh." },
+            { q: "Dòng nào xếp theo mức độ tăng dần?", answer: "hơi chậm – chậm – chậm lắm", wrong: ["chậm lắm – chậm – hơi chậm", "chậm – chậm lắm – hơi chậm"], why: "“hơi” chỉ mức độ nhẹ, “lắm” chỉ mức độ cao." },
+            { q: "Từ ngữ nào chỉ mức độ cao nhất?", answer: "đỏ rực", wrong: ["đo đỏ", "hơi đỏ"], why: "“đỏ rực” là rất đỏ. “đo đỏ”, “hơi đỏ” chỉ đỏ một chút." },
+            { q: "Từ ngữ nào chỉ mức độ cao nhất?", answer: "thơm phức", wrong: ["thơm", "hơi thơm"], why: "“thơm phức” là rất thơm." },
+            { q: "Từ ngữ nào chỉ mức độ cao nhất?", answer: "cao vút", wrong: ["cao", "cao cao"], why: "“cao vút” là rất cao. “cao cao” là hơi cao." },
+            { q: "Từ ngữ nào chỉ mức độ nhẹ nhất?", answer: "vàng vàng", wrong: ["vàng", "vàng rực"], why: "“vàng vàng” là hơi vàng." },
+            { q: "Từ ngữ nào chỉ mức độ nhẹ nhất?", answer: "hơi lạnh", wrong: ["lạnh", "lạnh buốt"], why: "“hơi” chỉ mức độ nhẹ, “lạnh buốt” là rất lạnh." },
+            { q: "Từ nào giúp chỉ mức độ cao của đặc điểm?", answer: "rất", wrong: ["hơi", "đang"], why: "“rất” đứng trước tính từ để chỉ mức độ cao: rất đẹp, rất nhanh." },
+            { q: "Từ nào giúp chỉ mức độ nhẹ của đặc điểm?", answer: "hơi", wrong: ["rất", "lắm"], why: "“hơi” chỉ mức độ nhẹ: hơi chua, hơi mệt." }
+          ],
+          fillWords: [
+            { t: "Tuyết trên đỉnh núi {trắng xoá|đen kịt|xanh rì}.", why: "Trắng xoá là rất trắng, trắng đều khắp." },
+            { t: "Trời tối {đen kịt|trắng tinh|vàng rực}, không nhìn thấy gì.", why: "Đen kịt là rất đen." },
+            { t: "Con báo chạy {rất nhanh|hơi nhanh|rất chậm}, ít con vật nào đuổi kịp.", why: "Ít con vật đuổi kịp nên phải là rất nhanh." },
+            { t: "Nước này chỉ {hơi nóng|rất nóng|nóng bỏng}, em uống được rồi.", why: "Uống được rồi thì chỉ nóng ở mức độ nhẹ." },
+            { t: "Con kiến {bé tí|to đùng|cao vút}, phải nhìn kĩ mới thấy.", why: "Phải nhìn kĩ mới thấy vì kiến rất bé." },
+            { t: "Con voi {to đùng|bé tí|nho nhỏ}, nặng bằng mấy chục người cộng lại.", why: "Nặng bằng mấy chục người nên phải là rất to." },
+            { t: "Bạn Lan chỉ {hơi mệt|rất mệt|mệt lử} nên vẫn đi học được.", why: "Vẫn đi học được thì chỉ mệt ở mức độ nhẹ." },
+            { t: "Toà tháp {cao vút|thấp tè|cao cao}, ngửa cổ mãi mới thấy đỉnh.", why: "Ngửa cổ mãi mới thấy đỉnh nên phải là rất cao." }
+          ]
+        },
+        "t1-gach-ngang": {
+          label: "Dấu gạch ngang", icon: "➖", source: "kntt", unit: "Tập 1 · Bài 27, 29",
+          questionTypes: ["mark-use", "punctuation", "quiz"],
+          marks: ["–", ":", ","],
+          markUses: {
+            loithoai: ["Thấy bà, Hoa reo lên:\n– Cháu chào bà ạ!", "Cô giáo hỏi:\n– Ai xung phong lên bảng nào?", "Nam ngạc nhiên:\n– Sao cậu biết tớ ở đây?",
+              "Bố nói với em:\n– Con làm tốt lắm!", "Thỏ bảo Rùa:\n– Chúng mình chạy thi nhé!", "Mẹ dặn:\n– Con nhớ đội mũ khi ra nắng."],
+            lietke: ["Khi đi biển, em cần mang:\n– Mũ rộng vành\n– Kem chống nắng", "Việc em làm buổi tối:\n– Soạn sách vở\n– Đánh răng", "Nội quy thư viện:\n– Giữ trật tự\n– Không làm rách sách",
+              "Để trồng cây, cần chuẩn bị:\n– Hạt giống\n– Đất và nước", "Đồ dùng học vẽ gồm có:\n– Bút chì\n– Hộp màu", "Trước khi ăn, em nhớ:\n– Rửa tay\n– Mời ông bà"],
+            noitu: ["Đoàn tàu Hà Nội – Hải Phòng sắp khởi hành.", "Chuyến bay Hà Nội – Đà Nẵng cất cánh lúc 8 giờ.", "Tuyến xe buýt Cầu Giấy – Hồ Tây rất đông khách.",
+              "Tình hữu nghị Việt Nam – Lào mãi bền chặt.", "Trận đấu Việt Nam – Thái Lan bắt đầu lúc 19 giờ.", "Đường cao tốc Nội Bài – Lào Cai rất dài."]
+          },
+          punctuation: ["Hoa reo lên{:} – A, mẹ đã về!", "Bà hỏi: {–} Cháu ăn cơm chưa?", "Tuyến tàu Hà Nội {–} Vinh chạy mỗi ngày.", "Lan đáp: {–} Tớ khoẻ rồi, cảm ơn cậu!",
+            "Chuyến bay Huế {–} Hà Nội bị chậm.", "Trong cặp có sách{,} vở và bút.", "Cô dặn: {–} Các em nhớ làm bài nhé!", "Minh thì thầm{:} – Cậu đừng nói với ai nhé!",
+            "Xe khách Hà Nội {–} Ninh Bình đã đến bến.", "Buổi sáng, em đánh răng{,} rửa mặt."],
+          quiz: [
+            { q: "Dấu gạch ngang đánh dấu lời nói của nhân vật đặt ở đâu?", answer: "Ở đầu dòng", wrong: ["Ở cuối dòng", "Ở giữa dòng"], why: "Lời nói của nhân vật được viết xuống dòng, đầu dòng có dấu gạch ngang." },
+            { q: "Cách viết nào đúng?", answer: "tuyến đường Hà Nội – Lạng Sơn", wrong: ["tuyến đường Hà Nội ? Lạng Sơn", "tuyến đường Hà Nội : Lạng Sơn"], why: "Dấu gạch ngang nối hai địa danh trong một liên danh." },
+            { q: "Cách viết nào đúng?", answer: "tình bạn Việt Nam – Cu-ba", wrong: ["tình bạn Việt Nam ! Cu-ba", "tình bạn Việt Nam : Cu-ba"], why: "Dấu gạch ngang nối tên hai nước trong một liên danh." },
+            { q: "Trong đoạn này có mấy lời nói của nhân vật?", text: "Lan hỏi: – Cậu đi đâu thế? Minh đáp: – Tớ đi đá bóng.", answer: "2 lời nói", wrong: ["1 lời nói", "3 lời nói"], why: "Có 2 dấu gạch ngang đánh dấu 2 lời nói: một của Lan, một của Minh." },
+            { q: "Trước phần liệt kê hoặc lời nói có gạch ngang đầu dòng thường là dấu gì?", answer: "Dấu hai chấm", wrong: ["Dấu phẩy", "Dấu chấm hỏi"], why: "Dấu hai chấm báo hiệu phần sau là lời nói hoặc phần liệt kê." }
+          ]
+        },
+        "t1-on-tu-loai": {
+          label: "Ôn danh từ, động từ, tính từ", icon: "🧩", source: "kntt", unit: "Tập 1 · Bài 31",
+          questionTypes: ["word-group", "word-in-sentence", "odd-word"],
+          words: { sv: ["ngôi sao", "bà tiên", "khu vườn", "tia nắng"], hd: ["bay lượn", "ca hát", "tưới cây", "gieo hạt"], dd: ["kì lạ", "lung linh", "hiền hậu", "to lớn"] },
+          groupSets: [{ prompt: "Từ này thuộc loại từ nào?", groups: {
+            "Danh từ": ["phép màu", "vương quốc", "quả táo", "bác thợ", "mùa xuân"],
+            "Động từ": ["ngủ", "chạy nhảy", "suy nghĩ", "viết", "hái"],
+            "Tính từ": ["xinh đẹp", "tốt bụng", "lấp lánh", "ngọt ngào", "rộng"]
+          } }],
+          askClasses: ["sv", "hd", "dd"],
+          taggedSentences: ["{sv:Bà tiên} {dd:hiền hậu} {hd:tặng} em bé quà.", "Em {hd:trồng} {sv:khóm hồng} {dd:đỏ thắm}.", "{sv:Chú bộ đội} {hd:đứng gác} {dd:nghiêm trang}.",
+            "{sv:Ngọn đèn} {dd:nhỏ} {hd:chiếu sáng} căn phòng.", "Bạn Lan {hd:hát} {sv:bài ca} {dd:vui tươi}.", "{sv:Con thỏ} {dd:trắng} {hd:gặm} củ cà rốt.",
+            "Ông {hd:đan} {sv:cái rổ} {dd:xinh xinh}.", "{sv:Lá cờ} {dd:đỏ thắm} {hd:bay} trên cột."]
+        },
+        "t2-cau": {
+          label: "Câu", icon: "📝", source: "kntt", unit: "Tập 2 · Bài 1",
+          questionTypes: ["full-sentence", "order-words", "quiz", "punctuation"],
+          marks: [".", "?", "!"],
+          fullSentences: ["Bố em là kĩ sư.", "Đàn cò trắng bay về tổ.", "Em rất yêu ông bà.", "Bạn Lan đang tưới rau.", "Dòng sông này rất rộng.", "Chú mèo rình bắt chuột.",
+            "Trời hôm nay nắng to.", "Cả lớp chăm chú nghe giảng.", "Bà nội kể chuyện cổ tích.", "Hoa cúc nở vàng khắp vườn.", "Tàu hoả chạy rất nhanh.", "Mẹ em nấu ăn ngon."],
+          fragments: ["Cánh đồng lúa của quê em", "Trên cành cây cao", "Chiếc cặp sách màu xanh của em", "Khi mùa hè đến", "Ngôi trường thân yêu", "Vào một buổi sáng đẹp trời",
+            "Đôi giày mới của bố", "Ở phía sau ngọn đồi"],
+          chunks: ["Bạn Lan | đọc | quyển truyện", "Bác nông dân | cày | thửa ruộng", "Chú thợ mộc | đóng | cái tủ", "Cô giáo | chấm | bài kiểm tra", "Mẹ em | nấu | nồi canh",
+            "Bố em | sửa | cái quạt", "Ông em | trồng | cây bưởi", "Bà em | vá | chiếc áo", "Bạn Nam | tưới | luống rau", "Chị em | gấp | chăn màn"],
+          quiz: [
+            { q: "Đoạn này có mấy câu?", text: "Trời mưa to. Em mặc áo mưa. Mẹ đưa em đến trường.", answer: "3 câu", wrong: ["2 câu", "4 câu"], why: "Có 3 dấu chấm kết thúc 3 câu." },
+            { q: "Đoạn này có mấy câu?", text: "Bạn có thích đọc sách không? Tớ thích lắm!", answer: "2 câu", wrong: ["1 câu", "3 câu"], why: "Có 1 dấu chấm hỏi và 1 dấu chấm than, kết thúc 2 câu." },
+            { q: "Đoạn này có mấy câu?", text: "Sáng nay, bố, mẹ và em đi chợ. Chợ rất đông.", answer: "2 câu", wrong: ["3 câu", "4 câu"], why: "Dấu phẩy không kết thúc câu. Chỉ có 2 dấu chấm nên có 2 câu." },
+            { q: "Chữ cái đầu câu được viết như thế nào?", answer: "Viết hoa", wrong: ["Viết thường", "Viết nghiêng"], why: "Chữ cái đầu câu luôn được viết hoa." },
+            { q: "Dấu nào KHÔNG dùng để kết thúc câu?", answer: "Dấu phẩy", wrong: ["Dấu chấm", "Dấu chấm hỏi"], why: "Câu kết thúc bằng dấu chấm, dấu chấm hỏi hoặc dấu chấm than. Dấu phẩy chỉ ngăn cách trong câu." }
+          ],
+          punctuation: ["Hôm nay lớp em được đi thăm vườn thú{.}", "Bạn có biết bơi không{?}", "Ôi, bông hoa này thơm quá{!}", "Bà em trồng rất nhiều rau{.}",
+            "Vì sao lá cây có màu xanh{?}", "Chà, cậu vẽ đẹp thật{!}", "Chú Hùng là thợ điện{.}", "Mấy giờ thì tàu chạy{?}"]
+        },
+        "t2-chu-vi-ngu": {
+          label: "Chủ ngữ, vị ngữ", icon: "🔑", source: "kntt", unit: "Tập 2 · Bài 3, 5, 7, 9",
+          questionTypes: ["subject-predicate", "sentence-type", "fill-word"],
+          clauses: ["Cô giáo | đang chấm | bài kiểm tra.", "Đàn chim sẻ | ríu rít | trên mái nhà.", "Bác bảo vệ | đánh | ba hồi trống.", "Những bông hoa | toả | hương thơm ngát.",
+            "Chú mèo mướp | nằm ngủ | bên bếp lửa.", "Lê Lợi | là | vị anh hùng dân tộc.", "Các bạn nhỏ | thả diều | trên triền đê.", "Mẹ em | là | công nhân may.",
+            "Dòng suối | chảy | qua khe đá.", "Ông nội | dạy | em đánh cờ.", "Chiếc thuyền | lướt nhẹ | trên mặt hồ.", "Lớp em | trồng | một hàng cây."],
+          sentences: {
+            gt: ["Kim Đồng | là một anh hùng nhỏ tuổi.", "Sách | là người bạn tốt của em.", "Chị Hà | là lớp trưởng lớp 5A."],
+            hd: ["Các chú bộ đội | hành quân qua suối.", "Bé Na | tô màu bức tranh.", "Bầy ong | bay đi tìm mật."],
+            dd: ["Cánh đồng lúa | vàng óng.", "Giọng nói của cô | rất dịu dàng.", "Mặt hồ | phẳng lặng như gương."]
+          },
+          fillWords: [
+            { t: "{Bầy gà con|Cái bàn|Đám mây} chạy lon ton theo mẹ.", why: "Chỉ bầy gà con mới chạy theo mẹ được." },
+            { t: "{Cô y tá|Chiếc lá|Con đường} tiêm thuốc cho người bệnh.", why: "Người tiêm thuốc là cô y tá." },
+            { t: "{Mặt trăng|Mặt đất|Con cá} toả sáng trong đêm.", why: "Vật toả sáng trong đêm là mặt trăng." },
+            { t: "{Các cầu thủ|Các cây cầu|Các quả bóng} đá bóng trên sân cỏ.", why: "Người đá bóng là các cầu thủ." },
+            { t: "Con trâu {đang gặm cỏ|đang đọc báo|đang bay lượn} ngoài đồng.", why: "Trâu là con vật ăn cỏ." },
+            { t: "Hà Nội {là thủ đô của nước ta|là một dòng sông|là một loài hoa}.", why: "Vị ngữ phải giới thiệu đúng về Hà Nội: thủ đô của nước ta." },
+            { t: "Chú gà trống {gáy vang báo sáng|đẻ trứng|bơi dưới ao}.", why: "Gà trống gáy báo sáng, không đẻ trứng, không biết bơi như vịt." },
+            { t: "Những hạt sương {long lanh trên lá|chạy ra cổng|kêu quang quác}.", why: "Sương đọng long lanh trên lá." }
+          ]
+        },
+        "t2-trang-ngu-1": {
+          label: "Trạng ngữ chỉ thời gian, nơi chốn", fillPrompt: "Chọn trạng ngữ đúng loại ghi trong ngoặc", icon: "⏰", source: "kntt", unit: "Tập 2 · Bài 11, 13",
+          questionTypes: ["adverbial-find", "adverbial-kind", "fill-word"],
+          adverbials: {
+            thoigian: ["[Buổi sáng], đàn chim | hót líu lo.", "[Mùa thu], bầu trời | trong xanh.", "[Tối qua], cả nhà em | xem phim.", "[Năm ngoái], bố em | trồng cây xoài.",
+              "[Lúc 6 giờ], em | tập thể dục.", "[Ngày mai], lớp em | đi tham quan.", "[Khi trời tối], đom đóm | bay ra.", "[Chủ nhật], ông | dạy em đánh cờ."],
+            noichon: ["[Trong vườn], hoa hồng | nở rộ.", "[Trên cành cây], ve sầu | kêu râm ran.", "[Ngoài đồng], các bác nông dân | gặt lúa.", "[Ở thư viện], các bạn | đọc sách.",
+              "[Dưới ao], đàn vịt | bơi lội.", "[Trước cổng trường], học sinh | xếp hàng.", "[Trên bầu trời], những cánh diều | bay lượn.", "[Bên bờ suối], chú nai | uống nước."]
+          },
+          fillWords: [
+            { t: "{Trong bếp|Buổi tối|Mùa đông}, mẹ đang nấu cơm. (nơi chốn)", why: "“Trong bếp” trả lời câu hỏi Ở đâu? nên chỉ nơi chốn." },
+            { t: "{Mùa xuân|Trong rừng|Trên đồi}, trăm hoa đua nở. (thời gian)", why: "“Mùa xuân” trả lời câu hỏi Khi nào? nên chỉ thời gian." },
+            { t: "{Dưới gốc đa|Sáng nay|Hôm qua}, các cụ ngồi uống trà. (nơi chốn)", why: "“Dưới gốc đa” trả lời câu hỏi Ở đâu? nên chỉ nơi chốn." },
+            { t: "{Đêm khuya|Ngoài phố|Trên đường}, mọi người đã ngủ say. (thời gian)", why: "“Đêm khuya” trả lời câu hỏi Khi nào? nên chỉ thời gian." },
+            { t: "{Trên sân khấu|Tối nay|Lúc 8 giờ}, các nghệ sĩ đang biểu diễn. (nơi chốn)", why: "“Trên sân khấu” trả lời câu hỏi Ở đâu? nên chỉ nơi chốn." },
+            { t: "{Sau giờ học|Ngoài sân|Trong lớp}, chúng em chơi nhảy dây. (thời gian)", why: "“Sau giờ học” trả lời câu hỏi Khi nào? nên chỉ thời gian." }
+          ]
+        },
+        "t2-trang-ngu-2": {
+          label: "Trạng ngữ chỉ nguyên nhân, mục đích, phương tiện", icon: "🚲", source: "kntt", unit: "Tập 2 · Bài 15, 17",
+          questionTypes: ["adverbial-find", "adverbial-kind", "fill-word"],
+          adverbials: {
+            nguyennhan: ["[Vì mưa to], trận đấu | bị hoãn.", "[Nhờ chăm chỉ], Nam | học giỏi hơn.", "[Do thức khuya], em | dậy muộn.", "[Vì đường trơn], bác | đi rất chậm.",
+              "[Nhờ có bạn giúp], em | hiểu bài.", "[Do bão lớn], tàu thuyền | không ra khơi."],
+            mucdich: ["[Để khoẻ mạnh], em | tập thể dục.", "[Để kịp giờ học], Lan | dậy sớm.", "[Để giữ gìn đôi mắt], chúng em | ngồi học đúng tư thế.", "[Để tiết kiệm điện], bố | tắt bớt đèn.",
+              "[Để có nhiều bóng mát], trường em | trồng cây.", "[Để tặng mẹ], em | vẽ một bức tranh."],
+            phuongtien: ["[Bằng đôi tay khéo léo], bà | đan áo cho em.", "[Với chiếc xe đạp cũ], bố | chở em đi học.", "[Bằng cái mỏ nhọn], chim gõ kiến | bắt sâu.", "[Với cây bút chì], em | vẽ ngôi nhà.",
+              "[Bằng giọng kể ấm áp], ông | kể chuyện cho cháu.", "[Với chiếc cần câu mới], chú | câu được cá to."]
+          },
+          fillPrompt: "Chọn từ thích hợp điền vào chỗ trống",
+          fillWords: [
+            { t: "{Vì|Để|Bằng} trời rét, em mặc áo ấm.", why: "Trời rét là nguyên nhân nên dùng “vì”." },
+            { t: "{Để|Tại|Bằng} đạt điểm cao, Hoa chăm chỉ ôn bài.", why: "Đạt điểm cao là mục đích nên dùng “để”." },
+            { t: "{Bằng|Vì|Để} chiếc kéo nhỏ, chị cắt giấy thành bông hoa.", why: "Chiếc kéo là phương tiện để làm việc nên dùng “bằng”." },
+            { t: "{Nhờ|Để|Tại} cô giáo tận tình chỉ bảo, em đã tiến bộ.", why: "Nguyên nhân dẫn đến kết quả tốt thì dùng “nhờ”." },
+            { t: "{Vì|Để|Bằng} bị ốm, bạn Tuấn phải nghỉ học.", why: "Bị ốm là nguyên nhân nên dùng “vì”." },
+            { t: "{Để|Do|Với} bảo vệ môi trường, chúng em nhặt rác ở công viên.", why: "Bảo vệ môi trường là mục đích nên dùng “để”." },
+            { t: "{Với|Để|Tại} chiếc máy ảnh cũ, chú chụp được nhiều ảnh đẹp.", why: "Chiếc máy ảnh là phương tiện nên dùng “với”." },
+            { t: "{Nhờ|Để|Tại} có mưa, cây cối tươi tốt trở lại.", why: "Mưa là nguyên nhân dẫn đến kết quả tốt nên dùng “nhờ”." }
+          ]
+        },
+        "t2-ngoac": {
+          label: "Dấu ngoặc kép, dấu ngoặc đơn", icon: "💬", source: "kntt", unit: "Tập 2 · Bài 19, 21",
+          questionTypes: ["mark-use", "mark-place", "quiz"],
+          markUses: {
+            tacpham: ["Em đang đọc truyện “Dế Mèn phiêu lưu kí”.", "Cả lớp hát vang bài “Đội ca”.", "Bố em hay đọc báo “Nhân Dân”.", "Bà kể cho em nghe truyện “Tấm Cám”.", "Chúng em học thuộc bài thơ “Hạt gạo làng ta”.", "Em thích nhất truyện “Thánh Gióng”."],
+            loinoi: ["Bà bảo: “Cháu ngoan lắm!”", "Em tự nhủ: “Mình phải cố gắng hơn.”", "Mẹ hỏi: “Con đã ăn sáng chưa?”", "Cô khen: “Lớp mình hôm nay rất giỏi!”"],
+            chuthich: ["Hồ Gươm (Hà Nội) có Tháp Rùa cổ kính.", "Bạn Lan (lớp trưởng lớp em) hát rất hay.", "Vịnh Hạ Long (Quảng Ninh) đẹp tuyệt vời.", "Con hổ (còn gọi là con cọp) sống trong rừng.", "Quả na (miền Nam gọi là mãng cầu) rất ngọt.", "Tháng Hai (tháng ngắn nhất trong năm) đã hết."]
+          },
+          markPlaces: ["Em {thích đọc} {truyện} “Đất rừng phương Nam”.", "{Bạn Hoa} {thuộc} bài thơ “Mẹ ốm”.", "Chị em {mua} {tờ báo} “Hoa học trò”.", "{Cả trường} {hát} bài “Tiến quân ca”.",
+            "{Cô giáo} {kể} câu chuyện “Cây khế”.", "Tối nay, {ti vi} {chiếu} phim “Tây du kí”.", "{Ông em} {thích} truyện “Sơn Tinh, Thuỷ Tinh”.",
+            "{Đà Lạt} (Lâm Đồng) có {nhiều hoa đẹp}.", "Bác Tư (hàng xóm của em) {là} {thợ mộc}.", "{Sông Hương} (ở thành phố Huế) {rất thơ mộng}.", "{Bạn Minh} (tổ trưởng tổ em) {học rất giỏi}.", "{Con lợn} (miền Nam gọi là con heo) {ăn rất khoẻ}."],
+          quiz: [
+            { q: "Dấu nào đánh dấu tên cuốn truyện trong câu này?", text: "Em mượn cuốn “Những người khốn khổ”.", answer: "Dấu ngoặc kép", wrong: ["Dấu ngoặc đơn", "Dấu gạch ngang"], why: "Tên tác phẩm được đặt trong dấu ngoặc kép." },
+            { q: "Phần nào là phần chú thích trong câu này?", text: "Sa Pa (Lào Cai) có nhiều ruộng bậc thang.", answer: "Lào Cai", wrong: ["Sa Pa", "ruộng bậc thang"], why: "Phần chú thích nằm trong dấu ngoặc đơn, cho biết Sa Pa ở đâu." },
+            { q: "Phần nào là phần chú thích trong câu này?", text: "Cô Hạnh (cô giáo dạy nhạc) đàn rất hay.", answer: "cô giáo dạy nhạc", wrong: ["Cô Hạnh", "đàn rất hay"], why: "Phần chú thích nằm trong dấu ngoặc đơn, cho biết cô Hạnh là ai." },
+            { q: "Tên tác phẩm trong câu này là gì?", text: "Hôm nay, chúng em học bài “Tre Việt Nam” ở lớp.", answer: "Tre Việt Nam", wrong: ["Hôm nay", "chúng em"], why: "Tên tác phẩm nằm trong dấu ngoặc kép." },
+            { q: "Tên tác phẩm trong câu này là gì?", text: "Bạn Nga kể lại truyện “Cô bé Lọ Lem” cho em nghe.", answer: "Cô bé Lọ Lem", wrong: ["Bạn Nga", "em nghe"], why: "Tên tác phẩm nằm trong dấu ngoặc kép." }
+          ]
+        },
+        "t2-lua-chon-tu": {
+          label: "Lựa chọn từ ngữ", icon: "🔍", source: "kntt", unit: "Tập 2 · Bài 25, 27",
+          questionTypes: ["word-group", "fill-word"],
+          groupSets: [
+            { prompt: "Tiếng “bình” trong từ này có nghĩa là gì?", groups: {
+              "Yên ổn": ["bình yên", "thanh bình", "hoà bình", "bình an"],
+              "Thường, không có gì đặc biệt": ["bình thường", "bình dân", "bình dị"],
+              "Nhận xét, đánh giá": ["bình luận", "phê bình", "bình chọn"]
+            } },
+            { prompt: "Tiếng “kì” trong từ này có nghĩa là gì?", groups: {
+              "Lạ, khác thường": ["kì lạ", "kì diệu", "kì ảo", "kì quặc"],
+              "Khoảng thời gian": ["học kì", "thời kì", "chu kì"],
+              "Lá cờ": ["quốc kì", "hồng kì", "kì đài"]
+            } }
+          ],
+          fillWords: [
+            { t: "Nhân dân ta yêu chuộng {hoà bình|bình thường|bình luận}, ghét chiến tranh.", why: "Trái với chiến tranh là hoà bình." },
+            { t: "Lớp em {bình chọn|bình yên|bình thường} bạn Lan là học sinh gương mẫu.", why: "Cùng nhau lựa chọn, đánh giá là bình chọn." },
+            { t: "Làng quê em rất {thanh bình|phê bình|bình chọn}.", why: "Yên ả, yên ổn là thanh bình." },
+            { t: "Kết thúc {học kì|quốc kì|kì ảo} một, em đạt kết quả tốt.", why: "Khoảng thời gian học trong năm là học kì." },
+            { t: "Sáng thứ Hai, cả trường chào {quốc kì|học kì|chu kì}.", why: "Lá cờ của đất nước là quốc kì." },
+            { t: "Động Phong Nha có nhiều nhũ đá hình thù {kì lạ|định kì|học kì}.", why: "Hình thù khác thường là kì lạ." },
+            { t: "Vị vua {qua đời|toi mạng|bỏ mạng} khi tuổi đã cao.", why: "Nói về người đáng kính, ta dùng từ trang trọng: qua đời." },
+            { t: "Em {mời|bảo|bắt} ông bà vào ăn cơm.", why: "Với ông bà, ta dùng từ lễ phép: mời." },
+            { t: "Bông hoa {xinh xắn|xinh trai|điển trai} đung đưa trong gió.", why: "Tả bông hoa thì dùng “xinh xắn”. Hai từ kia dùng cho người." },
+            { t: "Dòng thác {đổ ào ào|đi rón rén|nhỏ tí tách} từ trên núi cao xuống.", why: "Thác nước mạnh nên đổ ào ào." },
+            { t: "Mưa xuân {lất phất|ầm ầm|xối xả} bay, chỉ đủ ướt mái tóc.", why: "Mưa nhỏ, nhẹ là mưa lất phất." },
+            { t: "Tiếng sáo diều {vi vu|ầm ầm|quang quác} trên bầu trời.", why: "Tiếng sáo diều nghe vi vu." },
+            { t: "Bác Hồ sống rất {giản dị|đơn điệu|sơ sài}, ai cũng kính yêu Bác.", why: "Khen lối sống không cầu kì, ta dùng “giản dị”." },
+            { t: "Mặt biển {mênh mông|chật chội|cao vút}, không thấy bờ.", why: "Rất rộng, không thấy bờ là mênh mông." }
+          ]
+        },
+        "t2-dau-cau": {
+          label: "Luyện tập về dấu câu", icon: "✏️", source: "kntt", unit: "Tập 2 · Bài 29",
+          questionTypes: ["mark-use", "punctuation", "mark-place"],
+          marks: [",", ".", ":"],
+          markUses: {
+            loithoai: ["Bé hỏi mẹ:\n– Mẹ ơi, sao trời xanh thế?", "Bác lái xe gọi to:\n– Mời bà con lên xe!", "Sóc nói:\n– Tớ cho cậu hạt dẻ này."],
+            lietke: ["Lễ hội có nhiều trò chơi:\n– Kéo co\n– Đánh đu", "Em cần mua:\n– Hai quyển vở\n– Một cái bút", "Ngày Tết, nhà em chuẩn bị:\n– Bánh chưng\n– Cành đào"],
+            noitu: ["Tuyến tàu Hà Nội – Lào Cai chạy ban đêm.", "Em đi chuyến xe Huế – Đà Nẵng.", "Cầu truyền hình Hà Nội – Điện Biên rất hay."],
+            tacpham: ["Lớp em diễn vở kịch “Cây tre trăm đốt”.", "Em vừa đọc xong truyện “Cóc kiện Trời”.", "Bé múa theo bài “Cháu yêu bà”."],
+            chuthich: ["Lễ hội Đền Hùng (Phú Thọ) đón rất đông khách.", "Bạn Yến (em họ của Lan) sống ở Nhật Bản.", "Món phở (đặc sản Hà Nội) thơm ngon."]
+          },
+          punctuation: ["Mùa xuân{,} cây cối xanh tươi trở lại.", "Ngày hội có đấu vật{,} kéo co và chọi gà.", "Bạn đã đi lễ hội bao giờ chưa{?}", "Ôi, pháo hoa đẹp quá{!}",
+            "Em mang theo nhiều thứ{:} mũ, ô, nước uống.", "Lễ hội diễn ra trong ba ngày{.}", "Cô hướng dẫn viên nói{:} “Mời các em vào thăm đền.”", "Trên sân đình{,} các cụ chơi cờ người.",
+            "Ai là người thắng cuộc{?}", "Đoàn rước đi rất trang nghiêm{.}", "Chao ôi, chiếc áo dài mới đẹp làm sao{!}", "Bác Ba hỏi: {–} Cháu từ đâu đến?",
+            "Chuyến tàu Hà Nội {–} Đồng Đăng sắp chạy.", "Vì trời mưa{,} buổi diễn phải dừng lại."],
+          markPlaces: ["{Đội em} {diễn} vở kịch “Trí khôn của ta đây”.", "{Em} {học thuộc} bài thơ “Lượm”.", "{Chùa Hương} (Hà Nội) {thu hút nhiều du khách}.", "{Chị Mai} (chị gái của Nam) {biết ba thứ tiếng}.",
+            "{Chú em} {tặng em} cuốn “Hoàng tử bé”.", "{Bánh chưng} (món ăn ngày Tết) {có hình vuông}."]
+        }
+      }
     }
   };
 
@@ -1076,7 +1483,41 @@
       "lop-3/t2-bai-25-28": ["Bé kể 3 việc làm để bảo vệ Trái Đất trong 1 câu có dấu hai chấm.",
         "Bé nói 2 câu có “để”: em làm việc gì để làm gì (Em tắt điện để tiết kiệm điện)."],
       "lop-3/t2-bai-29-30": ["Bé cùng bố mẹ phân loại rác trong nhà một lần, rồi nói 1 câu khiến nhắc mọi người giữ vệ sinh.",
-        "Bé nói 4 câu về Trái Đất: 1 câu kể, 1 câu hỏi, 1 câu cảm, 1 câu khiến."]
+        "Bé nói 4 câu về Trái Đất: 1 câu kể, 1 câu hỏi, 1 câu cảm, 1 câu khiến."],
+      "lop-4/t1-danh-tu": ["Bé nhìn quanh nhà, nói nhanh 5 danh từ chỉ đồ vật. Đổi lượt cho bố mẹ, ai nói lại từ cũ là thua!",
+        "Bé đặt 1 câu có 1 danh từ chỉ người và 1 danh từ chỉ thời gian (Buổi tối, mẹ…)."],
+      "lop-4/t1-nhan-hoa": ["Bé chọn 1 đồ vật trong nhà và nói chuyện với nó như với một người bạn (… ơi, …).",
+        "Bé cùng bố mẹ nhìn ra cửa sổ, mỗi người nói 1 câu nhân hoá về cây, mây, nắng hoặc gió."],
+      "lop-4/t1-danh-tu-rieng": ["Bé viết tên đầy đủ của mọi người trong nhà, nhớ viết hoa đúng.",
+        "Bố mẹ nói 1 danh từ chung (thành phố, con sông…), bé nói 1 danh từ riêng hợp với nó (Đà Nẵng, sông Hồng…)."],
+      "lop-4/t1-ten-co-quan": ["Bé viết tên trường của bé cho đúng cách viết hoa, rồi nhờ bố mẹ kiểm tra.",
+        "Bé hỏi tên nơi bố mẹ làm việc, viết ra giấy và tách tên đó thành từng bộ phận."],
+      "lop-4/t1-dong-tu": ["Chơi diễn kịch câm: bố mẹ làm 1 động tác, bé nói động từ chỉ động tác đó, rồi đổi vai.",
+        "Bé kể 3 việc bé làm sáng nay và chỉ ra động từ trong mỗi câu."],
+      "lop-4/t1-tu-dien": ["Bé xếp tên mọi người trong nhà theo thứ tự từ điển.",
+        "Bé cùng bố mẹ tra nghĩa 1 từ lạ (từ điển giấy hoặc trên mạng) rồi đặt 1 câu với từ đó."],
+      "lop-4/t1-tinh-tu": ["Chơi đoán đồ vật: bé tả 1 đồ vật bằng 3 tính từ, bố mẹ đoán xem là gì.",
+        "Bé tả món ăn tối nay bằng 2 tính từ chỉ màu sắc và hương vị."],
+      "lop-4/t1-muc-do": ["Bé so sánh chiều cao của 3 người trong nhà, dùng các từ hơi, khá, rất.",
+        "Bố mẹ nói 1 màu, bé nói 2 từ chỉ mức độ khác nhau (xanh → xanh xanh, xanh ngắt)."],
+      "lop-4/t1-gach-ngang": ["Bé viết lại 1 đoạn trò chuyện ngắn giữa bé và bố mẹ, nhớ dấu gạch ngang đầu dòng.",
+        "Bé viết danh sách 3 việc cần làm ngày mai, mỗi việc 1 gạch đầu dòng."],
+      "lop-4/t1-on-tu-loai": ["Bố mẹ nói 1 từ bất kì, bé nói nhanh: danh từ, động từ hay tính từ?",
+        "Bé đặt 1 câu có đủ danh từ, động từ, tính từ và chỉ ra từng từ cho bố mẹ."],
+      "lop-4/t2-cau": ["Bố mẹ viết 4 từ ra 4 mảnh giấy, xáo trộn, bé xếp lại thành câu.",
+        "Bé mở 1 trang sách, đếm xem đoạn đầu tiên có mấy câu và cho biết vì sao."],
+      "lop-4/t2-chu-vi-ngu": ["Bố mẹ nói chủ ngữ (Con mèo…), bé nói tiếp vị ngữ cho vui. Đổi lượt!",
+        "Bé đặt 3 câu về bố hoặc mẹ: 1 câu có “là”, 1 câu nêu việc làm, 1 câu tả đặc điểm."],
+      "lop-4/t2-trang-ngu-1": ["Bé kể 1 việc đã làm hôm nay, mở đầu bằng trạng ngữ chỉ thời gian hoặc nơi chốn.",
+        "Bố mẹ hỏi “Khi nào?”, “Ở đâu?”, bé trả lời bằng câu có trạng ngữ."],
+      "lop-4/t2-trang-ngu-2": ["Bé nói 1 câu mở đầu bằng “Để…” về việc giữ gìn sức khoẻ.",
+        "Bé hoàn thành câu cùng bố mẹ: “Vì…, em…”, “Nhờ…, em…”, “Bằng…, em…”."],
+      "lop-4/t2-ngoac": ["Bé viết 1 câu giới thiệu cuốn truyện bé thích nhất, nhớ dấu ngoặc kép.",
+        "Bé viết 1 câu giới thiệu quê của mình, có dấu ngoặc đơn để chú thích tên tỉnh."],
+      "lop-4/t2-lua-chon-tu": ["Bé tìm 3 từ có tiếng “bình” hoặc “kì” và đặt câu với 1 từ.",
+        "Bố mẹ nói câu “Con mèo đi.”, bé thay từ “đi” bằng từ gợi tả hơn (rón rén bước…)."],
+      "lop-4/t2-dau-cau": ["Bé cùng bố mẹ đọc 1 trang truyện, tìm 1 dấu gạch ngang, 1 dấu ngoặc kép hoặc 1 dấu hai chấm và nói công dụng.",
+        "Bố mẹ đọc chậm 2 câu, bé viết lại và tự đặt dấu câu."]
     }
   };
 })();
