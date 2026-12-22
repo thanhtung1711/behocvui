@@ -25,6 +25,8 @@
      - Lớp 4 (📗 Tiếng Việt 4 – KNTT): chỉ phần Luyện từ và câu (nằm ở bài lẻ;
        sách không còn mục chính tả). Mục lục đọc nguyên văn từ vietjack. 17
        chủ đề, câu tự soạn. Cách ghi: khối "LỚP 4" trong js/vi.js.
+     - Lớp 5 (📗 Tiếng Việt 5 – KNTT): như Lớp 4, 16 chủ đề. Cách ghi thêm:
+       khối "LỚP 5" trong js/vi.js.
    -------------------------------------------------------------------------
    Mỗi chủ đề:
      label, icon (emoji), source ("mn" | "kntt"), unit (nhãn trên thẻ),
@@ -1350,6 +1352,444 @@
             "{Chú em} {tặng em} cuốn “Hoàng tử bé”.", "{Bánh chưng} (món ăn ngày Tết) {có hình vuông}."]
         }
       }
+    },
+    "lop-5": {
+      label: "Lớp 5",
+      color: "#6d597a",
+      topics: {
+        "t1-on-tu-loai": {
+          label: "Ôn danh từ, động từ, tính từ", icon: "🧩", source: "kntt", unit: "Tập 1 · Bài 1",
+          questionTypes: ["word-group", "word-in-sentence", "odd-word"],
+          words: { sv: ["cánh buồm", "nhạc sĩ", "bình minh", "thảo nguyên"], hd: ["khám phá", "sáng tác", "bảo vệ", "thưởng thức"], dd: ["hùng vĩ", "khiêm tốn", "rực rỡ", "tinh tế"] },
+          groupSets: [{ prompt: "Từ này thuộc loại từ nào?", groups: {
+            "Danh từ": ["hoàng hôn", "thời tiết", "nghệ sĩ", "kỉ niệm", "đại dương"],
+            "Động từ": ["quan sát", "xây dựng", "chia sẻ", "tham gia", "tưởng tượng"],
+            "Tính từ": ["trung thực", "bát ngát", "nhộn nhịp", "mỏng manh", "kiên cường"]
+          } }],
+          askClasses: ["sv", "hd", "dd"],
+          taggedSentences: ["{sv:Cơn gió} {dd:nhẹ} {hd:lướt} qua đồi cỏ.", "Người nghệ nhân {hd:nặn} {sv:chiếc bình} {dd:tinh xảo}.", "{sv:Đoàn thám hiểm} {hd:khám phá} hang động {dd:kì vĩ}.",
+            "{sv:Dòng thác} {dd:trắng xoá} {hd:đổ} xuống vực.", "Cô giáo {hd:động viên} những {sv:học trò} {dd:nhút nhát}.", "{sv:Nhà khoa học} {dd:kiên trì} {hd:nghiên cứu} suốt nhiều năm.",
+            "Em {hd:giữ gìn} {sv:món quà} {dd:quý giá}."]
+        },
+        "t1-dai-tu": {
+          label: "Đại từ", icon: "💬", source: "kntt", unit: "Tập 1 · Bài 3, 5, 7",
+          questionTypes: ["sentence-group", "quiz", "fill-word"],
+          sentenceSets: [{ prompt: "Đại từ được tô màu dùng để làm gì?",
+            notes: { "Để xưng hô": "Các từ như tôi, tớ, mình, chúng ta, cậu… dùng để xưng hô khi nói chuyện.", "Để hỏi": "Các từ như ai, gì, nào, đâu, mấy, bao giờ… dùng để hỏi.",
+              "Để thay thế": "Các từ như thế, vậy, đó, đấy… thay cho từ ngữ đã nói ở trước, tránh lặp lại." },
+            groups: {
+              "Để xưng hô": ["[Tớ] rất thích bơi lội.", "[Chúng tôi] cùng nhau trồng cây.", "[Cậu] cho em mượn quyển truyện nhé!", "[Tôi] sinh ra ở một làng chài.", "[Chúng ta] hãy giữ trường lớp sạch đẹp.", "[Chúng mình] là đôi bạn thân."],
+              "Để hỏi": ["[Ai] trực nhật hôm nay?", "Cậu đang tìm [gì] thế?", "Nhà bạn ở [đâu]?", "[Bao giờ] lớp mình đi tham quan?", "Có [mấy] bạn vắng mặt?", "Quyển sách [nào] là của bạn Hoa?"],
+              "Để thay thế": ["Lan thích vẽ. Em Lan cũng [thế].", "Nam rất chăm học. Hoa cũng [vậy].", "Quê em ở Huế. Ở [đó] có sông Hương.", "Bố hay kể chuyện cười. Cả nhà rất thích điều [đó].", "Mai luôn giúp đỡ bạn bè. Ai cũng nên làm như [vậy].", "Đà Lạt có nhiều hoa. Em muốn đến [đấy] chơi."]
+            } }],
+          quiz: [
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Lan và Hà cùng học lớp 5A. [Họ] chơi với nhau rất thân.", answer: "Lan và Hà", wrong: ["lớp 5A", "rất thân"], why: "“Họ” chỉ hai người đã nói ở câu trước: Lan và Hà." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Con mèo rình bên bồ thóc. [Nó] chờ lũ chuột chui ra.", answer: "con mèo", wrong: ["bồ thóc", "lũ chuột"], why: "Con vật đang chờ lũ chuột là con mèo, nên “nó” thay cho “con mèo”." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Nghỉ hè, em về quê ngoại. Ở [đó] có dòng sông xanh mát.", answer: "quê ngoại", wrong: ["nghỉ hè", "dòng sông"], why: "“đó” chỉ nơi chốn đã nói ở câu trước: quê ngoại." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Minh dậy sớm tập thể dục. Em trai Minh cũng [vậy].", answer: "dậy sớm tập thể dục", wrong: ["em trai", "Minh"], why: "“vậy” thay cho việc làm đã nói ở câu trước: dậy sớm tập thể dục." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Các bác nông dân ra đồng từ sáng. [Họ] gặt lúa cho kịp mùa.", answer: "các bác nông dân", wrong: ["đồng lúa", "buổi sáng"], why: "Người gặt lúa là các bác nông dân." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Chiếc xe đạp dựng cạnh gốc cây. [Nó] đã theo bố nhiều năm.", answer: "chiếc xe đạp", wrong: ["gốc cây", "bố"], why: "Vật đã theo bố nhiều năm là chiếc xe đạp." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Bạn Tuấn hát rất hay. Bạn Dũng cũng [thế].", answer: "hát rất hay", wrong: ["bạn Tuấn", "bạn Dũng"], why: "“thế” thay cho đặc điểm đã nói ở câu trước: hát rất hay." },
+            { q: "Trong câu này, từ nào là đại từ dùng để hỏi?", text: "Bạn thích môn thể thao nào?", answer: "nào", wrong: ["bạn", "thích"], why: "“nào” dùng để hỏi nên là đại từ nghi vấn." },
+            { q: "Trong câu này, từ nào là đại từ dùng để hỏi?", text: "Hôm qua, ai đã tưới vườn rau?", answer: "ai", wrong: ["đã", "hôm qua"], why: "“ai” dùng để hỏi về người nên là đại từ nghi vấn." },
+            { q: "Dùng đại từ để thay thế có tác dụng gì?", answer: "Tránh lặp lại từ ngữ", wrong: ["Làm câu dài hơn", "Làm câu khó hiểu hơn"], why: "Đại từ thay cho từ ngữ đã nói ở trước, nhờ đó câu văn không bị lặp." }
+          ],
+          fillWords: [
+            { t: "{Chúng em|Chúng nó|Bọn nó} kính chào cô ạ!", why: "Học sinh nói với cô giáo thì xưng “chúng em” cho lễ phép." },
+            { t: "Bà ơi, {cháu|tao|tớ} mời bà xơi nước ạ!", why: "Nói với bà thì xưng “cháu”." },
+            { t: "Hoa ơi, {cậu|nó|hắn} cho tớ mượn cái thước nhé!", why: "Nói trực tiếp với bạn, xưng “tớ” thì gọi bạn là “cậu”." },
+            { t: "{Ai|Đâu|Mấy} là tác giả của bài thơ này?", why: "Hỏi về người thì dùng “ai”." },
+            { t: "Quyển từ điển này giá {bao nhiêu|ở đâu|thế nào} tiền?", why: "Hỏi về số lượng thì dùng “bao nhiêu”." },
+            { t: "Cậu để hộp màu ở {đâu|ai|mấy}?", why: "Hỏi về nơi chốn thì dùng “đâu”." },
+            { t: "Đàn chim sẻ sà xuống sân. {Chúng|Nó|Ai} tranh nhau mổ thóc.", why: "Đàn chim có nhiều con nên thay bằng “chúng”." },
+            { t: "Chị em thích đọc sách. Em cũng {thế|đâu|gì}.", why: "“thế” thay cho “thích đọc sách”." }
+          ]
+        },
+        "t1-dong-nghia": {
+          label: "Từ đồng nghĩa", icon: "🎭", source: "kntt", unit: "Tập 1 · Bài 9, 11",
+          questionTypes: ["word-meaning", "quiz", "fill-word"],
+          synonyms: [["siêng năng", "cần cù"], ["đất nước", "Tổ quốc"], ["gan dạ", "dũng cảm"], ["giúp đỡ", "hỗ trợ"], ["vui vẻ", "phấn khởi"], ["bao la", "mênh mông"], ["yên lặng", "tĩnh lặng"], ["nhỏ xíu", "tí hon"]],
+          quiz: [
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "lười biếng", wrong: ["chăm chỉ", "cần cù"], why: "“chăm chỉ” và “cần cù” đồng nghĩa. “lười biếng” trái nghĩa với hai từ đó." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "chật hẹp", wrong: ["rộng rãi", "thênh thang"], why: "“rộng rãi” và “thênh thang” đều chỉ sự rộng." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "đỏ au", wrong: ["trắng tinh", "trắng muốt"], why: "“trắng tinh” và “trắng muốt” đều chỉ màu trắng." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "vứt bỏ", wrong: ["giữ gìn", "bảo quản"], why: "“giữ gìn” và “bảo quản” đều có nghĩa là giữ cho khỏi hỏng, khỏi mất." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "nhìn", wrong: ["mang", "vác"], why: "“mang” và “vác” đều chỉ việc đưa một vật đi theo mình." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "ồn ào", wrong: ["yên tĩnh", "im ắng"], why: "“yên tĩnh” và “im ắng” đều chỉ sự không có tiếng động." },
+            { q: "Hai từ đồng nghĩa trong thành ngữ “Ngăn sông cấm chợ” là gì?", answer: "ngăn – cấm", wrong: ["sông – chợ", "ngăn – sông"], why: "“ngăn” và “cấm” đều có nghĩa là không cho làm." },
+            { q: "Hai từ đồng nghĩa trong thành ngữ “Thay hình đổi dạng” là gì?", answer: "thay – đổi", wrong: ["thay – hình", "đổi – dạng"], why: "“thay” và “đổi” đồng nghĩa; “hình” và “dạng” cũng gần nghĩa nhau." },
+            { q: "Hai từ đồng nghĩa trong thành ngữ “Đi đến nơi, về đến chốn” là gì?", answer: "nơi – chốn", wrong: ["đi – về", "đi – đến"], why: "“nơi” và “chốn” đều chỉ địa điểm. “đi” và “về” trái nghĩa." },
+            { q: "Từ đồng nghĩa là những từ như thế nào?", answer: "Có nghĩa giống nhau hoặc gần giống nhau", wrong: ["Có nghĩa trái ngược nhau", "Viết giống hệt nhau"], why: "Từ đồng nghĩa có nghĩa giống nhau hoặc gần giống nhau, như: siêng năng, chăm chỉ, cần cù." }
+          ],
+          fillWords: [
+            { t: "Cháu mời ông bà {xơi|ngốn|nhét} cơm ạ!", why: "Mời người lớn tuổi thì dùng từ lễ phép: xơi." },
+            { t: "Bác nông dân {vác|bế|đeo} cái cuốc trên vai.", why: "Mang vật dài, nặng trên vai là vác." },
+            { t: "Chị {bế|vác|xách} em bé vào lòng ru ngủ.", why: "Ôm em bé trong lòng là bế." },
+            { t: "Em {đeo|bế|vác} chiếc khăn quàng đỏ trên cổ.", why: "Mang khăn quàng, đồng hồ, kính là đeo." },
+            { t: "Cánh đồng lúa chín {vàng ươm|vàng vọt|vàng khè} trong nắng.", why: "“vàng ươm” là màu vàng đẹp. “vàng vọt”, “vàng khè” chỉ màu vàng xấu." },
+            { t: "Da người ốm {vàng vọt|vàng ươm|vàng óng}, trông rất mệt mỏi.", why: "“vàng vọt” chỉ màu da nhợt nhạt, ốm yếu." },
+            { t: "Đàn kiến {tha|bế|đeo} mồi về tổ.", why: "Con vật ngậm mồi mang đi là tha." },
+            { t: "Bầu trời mùa thu {xanh ngắt|xanh xao|xanh rờn}, không một gợn mây.", why: "Tả bầu trời thì dùng “xanh ngắt”. “xanh xao” tả nước da, “xanh rờn” tả cây cỏ." }
+          ]
+        },
+        "t1-da-nghia": {
+          label: "Từ đa nghĩa", icon: "👁️", source: "kntt", unit: "Tập 1 · Bài 13, 15",
+          questionTypes: ["sentence-group", "pick-by-group"],
+          sentenceSets: [
+            { prompt: "Từ “mắt” ở đây có nghĩa là gì?", groups: {
+              "Bộ phận để nhìn": ["Bé dụi [mắt] vì buồn ngủ.", "[Mắt] mèo sáng lên trong đêm."],
+              "Lỗ hở đều nhau ở đồ đan": ["Tấm lưới này có [mắt] rất nhỏ.", "Cá con chui lọt qua [mắt] lưới."],
+              "Chỗ lồi lõm trên vỏ, thân cây": ["Mẹ gọt sạch từng [mắt] dứa.", "Từ [mắt] tre mọc ra cành nhỏ."] } },
+            { prompt: "Từ “chân” ở đây có nghĩa là gì?", groups: {
+              "Bộ phận để đi, đứng": ["Em rửa [chân] trước khi đi ngủ.", "Con cò đứng co một [chân]."],
+              "Phần dưới cùng để đỡ đồ vật": ["Cái bàn này bị gãy một [chân].", "[Chân] ghế được bọc cao su."],
+              "Phần dưới cùng, sát mặt đất": ["Nhà em ở ngay [chân] núi.", "Đàn trâu gặm cỏ dưới [chân] đê."] } },
+            { prompt: "Từ “đầu” ở đây có nghĩa là gì?", groups: {
+              "Bộ phận trên cùng của cơ thể": ["Nam đội mũ lên [đầu].", "Bà xoa [đầu] khen em ngoan."],
+              "Thời điểm bắt đầu": ["[Đầu] năm học, em có nhiều sách mới.", "[Đầu] mùa hè, hoa phượng nở."],
+              "Phần ngoài cùng của một nơi, một vật": ["Cây đa mọc ở [đầu] làng.", "Chú buộc sợi dây vào [đầu] gậy."] } },
+            { prompt: "Từ “chín” ở đây có nghĩa là gì?", groups: {
+              "Quả, hạt đã già, ăn được": ["Vườn xoài nhà bà đã [chín].", "Lúa [chín] vàng khắp cánh đồng."],
+              "Thức ăn đã nấu xong": ["Cơm [chín] rồi, mời cả nhà vào ăn.", "Mẹ luộc khoai thật [chín] mới vớt ra."],
+              "Đã suy nghĩ kĩ, đầy đủ": ["Em hãy nghĩ cho [chín] rồi trả lời.", "Ý kiến này chưa [chín], cần bàn thêm."] } }
+          ],
+          pickSets: [{ ask: { "goc": "Câu nào có từ được tô màu mang nghĩa gốc?", "chuyen": "Câu nào có từ được tô màu mang nghĩa chuyển?" },
+            notes: { "goc": "Từ được tô màu dùng với nghĩa gốc (nghĩa có đầu tiên).", "chuyen": "Từ được tô màu dùng với nghĩa chuyển (nghĩa suy ra từ nghĩa gốc)." },
+            groups: {
+              goc: ["Em bé có cái [mũi] nhỏ xinh.", "Bạn Lan bị đau [tai].", "Bác sĩ khám [lưng] cho ông.", "Bé há [miệng] cho mẹ xem răng.", "Em bị xước [cổ] vì ngã.", "Mẹ nắm [tay] em qua đường.", "Con hổ có [răng] rất sắc."],
+              chuyen: ["[Mũi] thuyền rẽ sóng ra khơi.", "Cái ấm này bị sứt [tai].", "Mây trôi ngang [lưng] núi.", "[Miệng] giếng được xây bằng gạch.", "Bố cầm vào [cổ] chai để rót nước.", "Ông ngồi tựa vào [tay] ghế.", "Chiếc bừa có nhiều [răng] nhọn."]
+            } }]
+        },
+        "t1-tu-dien": {
+          label: "Dùng từ điển", icon: "📕", source: "kntt", unit: "Tập 1 · Bài 17, 19",
+          questionTypes: ["dict-order", "quiz"],
+          dictGroups: [["thanh", "thao", "thang"], ["biển", "bé", "bơi"], ["quả", "quê", "quý"], ["nghe", "ngon", "ngủ"], ["chim", "chậm", "chăm"],
+            ["trời", "trăng", "tre"], ["kho", "khăn", "khỉ"], ["mềm", "mèo", "mẹ"], ["lành", "lan", "làng"], ["sân", "sao", "sáng"]],
+          quiz: [
+            { q: "Muốn tra từ “đọc”, việc đầu tiên cần làm là gì?", answer: "Tìm phần có chữ đ", wrong: ["Đọc ví dụ", "Chọn nghĩa phù hợp"], why: "Tra từ điển: tìm phần chữ cái đầu của từ, rồi tìm từ, sau đó đọc các nghĩa và ví dụ." },
+            { q: "Muốn tra từ “đọc”, việc cuối cùng cần làm là gì?", answer: "Đọc nghĩa và ví dụ của từ", wrong: ["Tìm phần có chữ đ", "Tìm từ “đọc”"], why: "Phải tìm thấy từ rồi mới đọc nghĩa và ví dụ." },
+            { q: "Muốn tìm từ cùng nghĩa với “chăm chỉ”, em dùng cuốn nào?", answer: "Từ điển đồng nghĩa", wrong: ["Từ điển Anh – Việt", "Từ điển chính tả"], why: "Từ điển đồng nghĩa tập hợp các từ có nghĩa giống nhau." },
+            { q: "Muốn hiểu câu “mắt thấy tai nghe”, em dùng cuốn nào?", answer: "Từ điển thành ngữ", wrong: ["Từ điển chính tả", "Từ điển Anh – Việt"], why: "“mắt thấy tai nghe” là một thành ngữ." },
+            { q: "Muốn biết viết “xuất sắc” hay “suất sắc”, em dùng cuốn nào?", answer: "Từ điển chính tả", wrong: ["Từ điển thành ngữ", "Từ điển đồng nghĩa"], why: "Từ điển chính tả cho biết cách viết đúng: xuất sắc." },
+            { q: "Muốn biết từ “school” nghĩa là gì, em dùng cuốn nào?", answer: "Từ điển Anh – Việt", wrong: ["Từ điển chính tả", "Từ điển thành ngữ"], why: "“school” là từ tiếng Anh nên tra từ điển Anh – Việt." },
+            { q: "Trong từ điển, nghĩa gốc của từ thường được ghi ở đâu?", answer: "Ghi đầu tiên", wrong: ["Ghi cuối cùng", "Không được ghi"], why: "Từ điển thường ghi nghĩa gốc trước, các nghĩa chuyển ghi sau." },
+            { q: "Thành ngữ “mắt thấy tai nghe” có nghĩa là gì?", answer: "Trực tiếp chứng kiến", wrong: ["Nghe người khác kể lại", "Tai và mắt rất khoẻ"], why: "“mắt thấy tai nghe” là tự mình nhìn thấy, nghe thấy, không qua người khác." },
+            { q: "Thành ngữ “nhanh như chớp” có nghĩa là gì?", answer: "Rất nhanh", wrong: ["Rất sáng", "Rất ồn"], why: "Tia chớp loé lên rồi tắt ngay nên được dùng để tả sự rất nhanh." },
+            { q: "Thành ngữ “chậm như rùa” có nghĩa là gì?", answer: "Rất chậm chạp", wrong: ["Rất chăm chỉ", "Rất cứng cáp"], why: "Rùa đi chậm nên được dùng để tả sự chậm chạp." },
+            { q: "“Cần cù” nghĩa là gì?", answer: "Chăm chỉ, chịu khó", wrong: ["Nhanh trí, khéo léo", "Vui tính, cởi mở"], why: "Cần cù nghĩa là chăm chỉ, chịu khó một cách thường xuyên." },
+            { q: "“Hùng vĩ” nghĩa là gì?", answer: "To lớn, đẹp và mạnh mẽ", wrong: ["Nhỏ bé, xinh xắn", "Cũ kĩ, xấu xí"], why: "Hùng vĩ dùng để tả cảnh rộng lớn, gây ấn tượng mạnh: núi non hùng vĩ." },
+            { q: "“Khiêm tốn” nghĩa là gì?", answer: "Không khoe khoang về mình", wrong: ["Hay khoe về mình", "Hay giận dỗi"], why: "Người khiêm tốn không tự cho mình hơn người khác." },
+            { q: "Một từ có 3 nghĩa trong từ điển thì từ đó là từ gì?", answer: "Từ đa nghĩa", wrong: ["Từ đồng nghĩa", "Từ trái nghĩa"], why: "Từ đa nghĩa là từ có một nghĩa gốc và một hay nhiều nghĩa chuyển." }
+          ]
+        },
+        "t1-gach-ngang": {
+          label: "Dấu gạch ngang", icon: "📰", source: "kntt", unit: "Tập 1 · Bài 21, 23",
+          questionTypes: ["mark-use", "pick-by-group"],
+          markUses: {
+            giaithich: ["Hà Nội – thủ đô của nước ta – có lịch sử nghìn năm.", "Tô Hoài – tác giả Dế Mèn phiêu lưu kí – rất yêu trẻ em.", "Bạn Thảo – lớp phó học tập – giảng bài cho em.",
+              "Hoa sen – loài hoa thanh khiết – nở vào mùa hè.", "Ông Tư – người gác đèn biển – sống trên đảo nhiều năm.", "Sông Hồng – con sông lớn ở miền Bắc – đỏ nặng phù sa."],
+            loithoai: ["Thầy giáo hỏi:\n– Em đã đọc cuốn sách này chưa?", "Chú lái đò cười:\n– Cháu cứ ngồi yên nhé!", "Dế Mèn nói:\n– Tôi sẽ đi khắp nơi.", "Chị Hà gọi:\n– Vào ăn cơm thôi các em!", "Người khách khen:\n– Phong cảnh đẹp quá!"],
+            lietke: ["Quy định ở bảo tàng:\n– Không chạm vào hiện vật\n– Nói khẽ", "Lợi ích của việc đọc sách:\n– Mở rộng hiểu biết\n– Rèn trí tưởng tượng", "Câu lạc bộ có các nhóm:\n– Nhóm hội hoạ\n– Nhóm âm nhạc",
+              "Cách giữ sách bền:\n– Bọc bìa sách\n– Không gấp mép", "Các bước làm bài:\n– Đọc kĩ đề\n– Lập dàn ý"],
+            noitu: ["Cuộc thi chạy Hà Nội – Sơn Tây bắt đầu.", "Đường bay Đà Nẵng – Cần Thơ vừa mở.", "Quan hệ Việt Nam – Nhật Bản ngày càng tốt đẹp.", "Chuyến tàu Sài Gòn – Nha Trang khởi hành buổi tối.", "Hội thao có trận Lớp 5A – Lớp 5B."]
+          },
+          pickSets: [{ ask: { giai: "Câu nào có dấu gạch ngang đánh dấu phần chú thích?", noi: "Câu nào có dấu gạch ngang nối các từ trong liên danh?" },
+            notes: { giai: "Phần nằm giữa hai dấu gạch ngang giải thích thêm cho từ ngữ đứng trước.", noi: "Dấu gạch ngang nối hai tên riêng thành một liên danh." },
+            groups: {
+              giai: ["Cô Mai – cô giáo dạy Toán – rất vui tính.", "Huế – thành phố bên sông Hương – thật yên bình.", "Mực tím – loại mực em thích – đã hết.", "Bác Hai – hàng xóm nhà em – nuôi ong.", "Chim bồ câu – biểu tượng của hoà bình – bay lên trời."],
+              noi: ["Tàu Hà Nội – Huế chạy suốt đêm.", "Trận bóng Việt Nam – Lào rất hấp dẫn.", "Tuyến xe Vinh – Đà Nẵng đông khách.", "Tình hữu nghị Việt Nam – Cu-ba rất bền chặt.", "Tuyến phà Cát Bà – Tuần Châu nhộn nhịp."]
+            } }]
+        },
+        "t1-diep-tu": {
+          label: "Điệp từ, điệp ngữ", icon: "🔁", source: "kntt", unit: "Tập 1 · Bài 25, 27",
+          questionTypes: ["quiz", "pick-by-group"],
+          quiz: [
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Em yêu cánh đồng. Em yêu dòng sông. Em yêu quê hương.", answer: "Em yêu", wrong: ["cánh đồng", "quê hương"], why: "“Em yêu” lặp lại 3 lần, nhấn mạnh tình yêu của em với quê." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Gió thổi qua đồi, gió thổi qua sông, gió thổi vào nhà em.", answer: "gió thổi", wrong: ["qua đồi", "nhà em"], why: "“gió thổi” lặp lại 3 lần, cho thấy gió có ở khắp nơi." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Mẹ thức vì con ốm. Mẹ thức vì con đau. Mẹ thức suốt đêm thâu.", answer: "mẹ thức", wrong: ["con ốm", "đêm thâu"], why: "“mẹ thức” lặp lại 3 lần, nhấn mạnh sự vất vả của mẹ." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Nhớ bà, em nhớ mùi trầu, nhớ câu chuyện cổ, nhớ bàn tay gầy.", answer: "nhớ", wrong: ["mùi trầu", "bàn tay"], why: "“nhớ” lặp lại nhiều lần, nhấn mạnh nỗi nhớ bà." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Đâu cũng thấy hoa: hoa trên cành, hoa trong vườn, hoa bên đường.", answer: "hoa", wrong: ["cành", "đường"], why: "“hoa” lặp lại nhiều lần, cho thấy có rất nhiều hoa." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Học ở thầy, học ở bạn, học ở sách vở.", answer: "học ở", wrong: ["thầy", "sách vở"], why: "“học ở” lặp lại 3 lần, nhấn mạnh ta có thể học ở nhiều nơi." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Xanh núi, xanh rừng, xanh cả những triền đê.", answer: "xanh", wrong: ["núi", "triền đê"], why: "“xanh” lặp lại 3 lần, nhấn mạnh màu xanh trải khắp nơi." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Vì mẹ, con cố gắng. Vì cha, con cố gắng. Con sẽ không bỏ cuộc.", answer: "con cố gắng", wrong: ["mẹ", "bỏ cuộc"], why: "“con cố gắng” lặp lại, nhấn mạnh quyết tâm của người con." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Biển rộng, biển sâu, biển ôm trọn đoàn thuyền.", answer: "biển", wrong: ["rộng", "đoàn thuyền"], why: "“biển” lặp lại 3 lần, làm nổi bật hình ảnh của biển." },
+            { q: "Từ ngữ nào được lặp lại để nhấn mạnh?", text: "Còn sông, còn nước, còn bạn bè, em còn trở lại nơi này.", answer: "còn", wrong: ["sông", "nơi này"], why: "“còn” lặp lại nhiều lần, nhấn mạnh sự gắn bó." },
+            { q: "Điệp từ, điệp ngữ là gì?", answer: "Lặp lại từ ngữ một cách có chủ ý", wrong: ["Dùng các từ trái nghĩa", "So sánh hai sự vật"], why: "Điệp từ, điệp ngữ là lặp lại từ ngữ để nhấn mạnh, gợi cảm xúc cho người đọc." },
+            { q: "Trong câu này, từ “đi” lặp lại nhấn mạnh điều gì?", text: "Đoàn quân đi, đi mãi, đi không nghỉ.", answer: "Đoàn quân đi rất lâu, bền bỉ", wrong: ["Đoàn quân đứng yên", "Đoàn quân đi rất ít"], why: "“đi” lặp lại 3 lần gợi cuộc hành quân dài, bền bỉ." },
+            { q: "Trong câu này, từ “rơi” lặp lại nhấn mạnh điều gì?", text: "Lá rơi, lá rơi, lá rơi đầy sân.", answer: "Lá rơi rất nhiều, liên tiếp", wrong: ["Chỉ có một chiếc lá", "Lá không rơi nữa"], why: "“lá rơi” lặp lại gợi cảnh lá rụng liên tiếp." },
+            { q: "Trường hợp nào là lỗi lặp từ, KHÔNG phải điệp từ?", answer: "Bạn Lan là bạn Lan học giỏi bạn Lan.", wrong: ["Yêu sao cánh đồng, yêu sao dòng sông!", "Mưa rơi trên lá, mưa rơi trên sân."], why: "Lặp từ mà không có tác dụng gì, làm câu lủng củng thì là lỗi." }
+          ],
+          pickSets: [{ ask: { diep: "Câu nào có dùng điệp từ, điệp ngữ?", thuong: "Câu nào KHÔNG dùng điệp từ, điệp ngữ?" }, notes: { diep: "Có từ ngữ được lặp lại để nhấn mạnh.", thuong: "Không có từ ngữ nào lặp lại để nhấn mạnh." },
+            groups: {
+              diep: ["Yêu mẹ, yêu cha, yêu cả mái nhà nhỏ.", "Tre giữ làng, tre giữ nước, tre giữ mái nhà tranh.", "Trăng soi sân nhỏ, trăng soi vườn cà.", "Này là quả ngọt, này là hoa thơm, này là lá biếc.", "Ta hát trên đồi, ta hát bên suối, ta hát dưới trăng.",
+                "Bà ru cháu ngủ, bà ru cả trưa hè.", "Mỗi bông hoa một màu sắc, mỗi bông hoa một mùi hương.", "Người ta đi cấy, đi cày, đi gieo hạt giống.", "Có nắng, có gió, có cả tiếng chim ca.", "Đường dài, đường dốc, đường vẫn gọi ta đi."],
+              thuong: ["Sáng nay, trời se lạnh.", "Em giúp mẹ rửa bát.", "Con thuyền nhỏ lướt trên sông.", "Bầy chim sẻ đậu kín mái hiên.", "Cô giáo đọc bài rất truyền cảm.", "Chiếc lá vàng rơi xuống mặt hồ.", "Bố sửa lại hàng rào sau vườn."]
+            } }]
+        },
+        "t1-ket-tu": {
+          label: "Kết từ", icon: "🌉", source: "kntt", unit: "Tập 1 · Bài 29, 31",
+          questionTypes: ["quiz", "sentence-group", "fill-word"],
+          quiz: [
+            { q: "Từ nào trong câu là kết từ?", text: "Lan và Hoa cùng đi học.", answer: "và", wrong: ["cùng", "đi"], why: "“và” nối “Lan” với “Hoa”." },
+            { q: "Từ nào trong câu là kết từ?", text: "Trời mưa nhưng em vẫn đến lớp.", answer: "nhưng", wrong: ["vẫn", "đến"], why: "“nhưng” nối hai ý trái ngược nhau." },
+            { q: "Từ nào trong câu là kết từ?", text: "Đây là quyển sách của bạn Minh.", answer: "của", wrong: ["đây", "quyển sách"], why: "“của” nối “quyển sách” với “bạn Minh”, cho biết sách thuộc về ai." },
+            { q: "Từ nào trong câu là kết từ?", text: "Em thích uống sữa hoặc nước cam.", answer: "hoặc", wrong: ["thích", "uống"], why: "“hoặc” nối hai thứ để lựa chọn." },
+            { q: "Từ nào trong câu là kết từ?", text: "Chiếc bàn làm bằng gỗ lim.", answer: "bằng", wrong: ["làm", "gỗ"], why: "“bằng” nối “làm” với chất liệu “gỗ lim”." },
+            { q: "Từ nào trong câu là kết từ?", text: "Bạn đi bộ hay đi xe đạp?", answer: "hay", wrong: ["bạn", "đi"], why: "“hay” nối hai cách đi để lựa chọn." },
+            { q: "Từ nào trong câu là kết từ?", text: "Em nghỉ học vì bị sốt.", answer: "vì", wrong: ["nghỉ", "sốt"], why: "“vì” nối việc nghỉ học với nguyên nhân." },
+            { q: "Cặp kết từ trong câu này là gì?", text: "Vì trời rét nên em mặc áo ấm.", answer: "vì … nên …", wrong: ["trời … em …", "rét … ấm …"], why: "“vì … nên …” nối nguyên nhân với kết quả." },
+            { q: "Cặp kết từ trong câu này là gì?", text: "Tuy nhà xa nhưng Hà luôn đi học đúng giờ.", answer: "tuy … nhưng …", wrong: ["nhà … Hà …", "xa … đúng …"], why: "“tuy … nhưng …” nối hai ý trái ngược nhau." },
+            { q: "Kết từ dùng để làm gì?", answer: "Nối các từ ngữ hoặc các câu", wrong: ["Gọi tên sự vật", "Tả đặc điểm của sự vật"], why: "Kết từ (và, nhưng, vì, của, hoặc…) nối các từ ngữ hoặc các câu với nhau." }
+          ],
+          sentenceSets: [{ prompt: "Cặp kết từ được tô màu nêu điều gì?",
+            notes: { "Nguyên nhân và kết quả": "Vế đầu là lí do, vế sau là việc xảy ra do lí do đó.", "Điều kiện và kết quả": "Vế đầu nêu điều kiện (nếu, hễ), vế sau là kết quả khi có điều kiện đó.", "Hai ý trái ngược": "Vế sau trái với điều ta nghĩ khi nghe vế đầu." },
+            groups: {
+              "Nguyên nhân và kết quả": ["[Vì] mưa to [nên] đường ngập nước.", "[Do] chủ quan [nên] thỏ thua rùa.", "[Nhờ] chăm tưới [mà] cây lớn nhanh.", "[Bởi] thức khuya [nên] em bị mệt."],
+              "Điều kiện và kết quả": ["[Nếu] trời nắng [thì] lớp em đi dã ngoại.", "[Hễ] gà gáy [thì] ông thức dậy.", "[Nếu] em cố gắng [thì] em sẽ tiến bộ.", "[Nếu] ai cũng trồng cây [thì] phố sẽ xanh mát."],
+              "Hai ý trái ngược": ["[Tuy] còn nhỏ [nhưng] bé rất tự lập.", "[Mặc dù] trời tối [nhưng] bác vẫn làm việc.", "[Tuy] bài khó [nhưng] Nam vẫn giải được.", "[Dù] đường xa [nhưng] chú không nản lòng."]
+            } }],
+          fillWords: [
+            { t: "Bố {và|nhưng|vì} mẹ cùng nấu bữa tối.", why: "Nối hai người cùng làm một việc thì dùng “và”." },
+            { t: "Quả khế này đẹp {nhưng|và|vì} rất chua.", why: "Đẹp mà chua là hai ý trái ngược nên dùng “nhưng”." },
+            { t: "Chiếc bút này {của|bằng|để} chị em.", why: "Cho biết bút thuộc về ai thì dùng “của”." },
+            { t: "Vở kịch bắt đầu {lúc|bằng|của} 8 giờ tối.", why: "Nêu thời điểm thì dùng “lúc”." },
+            { t: "Cả lớp cười vang {vì|để|của} câu chuyện quá vui.", why: "Nêu nguyên nhân thì dùng “vì”." },
+            { t: "Em tiết kiệm tiền {để|vì|nhưng} mua sách.", why: "Nêu mục đích thì dùng “để”." },
+            { t: "Cậu thích bơi {hay|vì|của} thích chạy?", why: "Hỏi để lựa chọn thì dùng “hay”." },
+            { t: "Nếu trời mưa {thì|nhưng|và} trận đấu sẽ hoãn.", why: "“nếu” đi cùng với “thì”." },
+            { t: "Tuy trời rét {nhưng|nên|thì} các bạn vẫn đến đủ.", why: "“tuy” đi cùng với “nhưng”." },
+            { t: "Vì ham chơi {nên|nhưng|hoặc} Tí quên làm bài.", why: "“vì” đi cùng với “nên”." }
+          ]
+        },
+        "t2-don-ghep": {
+          label: "Câu đơn, câu ghép", icon: "🚂", source: "kntt", unit: "Tập 2 · Bài 1",
+          questionTypes: ["pick-by-group", "quiz"],
+          pickSets: [{ ask: { ghep: "Câu nào là câu ghép?", don: "Câu nào là câu đơn?" },
+            notes: { ghep: "Câu ghép có từ hai vế trở lên, mỗi vế có đủ chủ ngữ và vị ngữ.", don: "Câu đơn chỉ có một cụm chủ ngữ – vị ngữ." },
+            groups: {
+              ghep: ["Trời mưa to và gió thổi mạnh.", "Bố đọc báo, mẹ nấu cơm.", "Mặt trời lên, sương tan dần.", "Em học bài còn chị giặt quần áo.", "Chim hót líu lo và hoa nở khắp vườn.", "Nắng tắt, trời tối hẳn.",
+                "Trống vang lên, học sinh ùa ra sân.", "Vì đường trơn nên xe đi chậm.", "Anh thổi sáo, em hát theo.", "Gió lặng nhưng biển vẫn động."],
+              don: ["Đàn cò trắng bay về phía núi.", "Sáng nay, cả lớp đi thăm bảo tàng.", "Lan và Mai cùng tưới hoa.", "Mẹ đi chợ, nấu cơm và giặt đồ.", "Trên cành cây, chú chim nhỏ hót vang.", "Ông nội em là cựu chiến binh.",
+                "Những con sóng bạc đầu xô vào bờ cát.", "Chiếc diều giấy bay cao trên triền đê.", "Bác thợ rèn làm việc từ sáng sớm.", "Vào mùa thu, lá vàng rơi đầy sân."]
+            } }],
+          quiz: [
+            { q: "Vế thứ nhất của câu ghép này là gì?", text: "Trăng lên, mặt sông sáng lấp lánh.", answer: "Trăng lên", wrong: ["mặt sông", "sáng lấp lánh"], why: "Vế 1: Trăng / lên. Vế 2: mặt sông / sáng lấp lánh." },
+            { q: "Vế thứ hai của câu ghép này là gì?", text: "Mưa tạnh và cầu vồng hiện ra.", answer: "cầu vồng hiện ra", wrong: ["mưa tạnh", "hiện ra"], why: "Vế 1: Mưa / tạnh. Vế 2: cầu vồng / hiện ra. “và” là từ nối." },
+            { q: "Vế thứ hai của câu ghép này là gì?", text: "Bé ngủ say còn mẹ vẫn làm việc.", answer: "mẹ vẫn làm việc", wrong: ["bé ngủ say", "vẫn làm việc"], why: "Vế 1: Bé / ngủ say. Vế 2: mẹ / vẫn làm việc." },
+            { q: "Câu này có mấy vế?", text: "Gió thổi, mây bay, lá rụng.", answer: "3 vế", wrong: ["1 vế", "2 vế"], why: "Có 3 cụm chủ ngữ – vị ngữ: gió / thổi, mây / bay, lá / rụng." },
+            { q: "Câu này có mấy vế?", text: "Thầy giảng bài, học sinh chăm chú nghe.", answer: "2 vế", wrong: ["1 vế", "3 vế"], why: "Có 2 cụm chủ ngữ – vị ngữ: thầy / giảng bài, học sinh / chăm chú nghe." },
+            { q: "Từ nào nối hai vế câu ghép này?", text: "Đêm đã khuya nhưng phố vẫn sáng đèn.", answer: "nhưng", wrong: ["đã", "vẫn"], why: "“nhưng” đứng giữa hai vế: đêm đã khuya – phố vẫn sáng đèn." },
+            { q: "Từ nào nối hai vế câu ghép này?", text: "Em quét nhà còn anh lau cửa.", answer: "còn", wrong: ["quét", "lau"], why: "“còn” đứng giữa hai vế: em quét nhà – anh lau cửa." },
+            { q: "Câu ghép là câu như thế nào?", answer: "Có từ hai vế câu trở lên", wrong: ["Có từ mười tiếng trở lên", "Có từ hai dấu phẩy trở lên"], why: "Câu ghép do hai hay nhiều vế ghép lại, mỗi vế có đủ chủ ngữ và vị ngữ." }
+          ]
+        },
+        "t2-noi-ve": {
+          label: "Cách nối các vế câu ghép", icon: "➕", source: "kntt", unit: "Tập 2 · Bài 3, 5, 7",
+          questionTypes: ["sentence-group", "fill-word"],
+          sentenceSets: [{ prompt: "Các vế câu ghép được nối bằng cách nào?",
+            notes: { "Nối bằng một kết từ": "Giữa hai vế có một kết từ: và, nhưng, còn, hoặc…", "Nối trực tiếp": "Giữa các vế chỉ có dấu câu (dấu phẩy, dấu chấm phẩy…), không có từ nối.",
+              "Nối bằng cặp kết từ": "Hai vế dùng một cặp kết từ: vì … nên …, nếu … thì …, tuy … nhưng …", "Nối bằng cặp từ hô ứng": "Hai vế dùng một cặp từ hô ứng: càng … càng …, vừa … đã …, bao nhiêu … bấy nhiêu…" },
+            groups: {
+              "Nối bằng một kết từ": ["Tôi gọi cửa nhưng không ai trả lời.", "Bà kể chuyện và các cháu ngồi nghe.", "Chị tưới rau còn em bắt sâu.", "Cậu đến nhà tớ hoặc tớ sang nhà cậu.", "Trời đã sáng mà bé vẫn ngủ say."],
+              "Nối trực tiếp": ["Mây tan, trời quang đãng.", "Bố chẻ củi, mẹ nhóm bếp.", "Hoa tàn, quả non hiện ra.", "Thuyền cập bến, mọi người xuống bờ.", "Đèn tắt, cả phòng im lặng."],
+              "Nối bằng cặp kết từ": ["Vì hết xăng nên xe dừng lại.", "Nếu em mệt thì em hãy nghỉ.", "Tuy bà đã già nhưng bà vẫn khoẻ.", "Do nước dâng cao nên thuyền không qua được.", "Mặc dù trời rét nhưng bà vẫn ra đồng."],
+              "Nối bằng cặp từ hô ứng": ["Trời càng nắng, hoa càng rực rỡ.", "Em vừa đến cổng, trống đã vang lên.", "Mẹ dặn bao nhiêu, em nhớ bấy nhiêu.", "Bà đi đâu, cún con theo đó.", "Trời chưa sáng, mẹ đã ra đồng."]
+            } }],
+          fillWords: [
+            { t: "Trời càng về khuya, gió {càng|đã|đó} lạnh.", why: "Cặp từ hô ứng: càng … càng …" },
+            { t: "Mẹ đi {đâu|sao|nào}, bé theo đó.", why: "Cặp từ hô ứng: đâu … đó …" },
+            { t: "Trời chưa sáng, bác nông dân {đã|càng|đó} ra đồng.", why: "Cặp từ hô ứng: chưa … đã …" },
+            { t: "Bố cao bao nhiêu, anh cao {bấy nhiêu|bao giờ|ở đâu}.", why: "Cặp từ hô ứng: bao nhiêu … bấy nhiêu …" },
+            { t: "Em vừa về đến nhà, trời {đã|càng|bấy} đổ mưa.", why: "Cặp từ hô ứng: vừa … đã …" },
+            { t: "Thầy dạy thế nào, chúng em làm {thế ấy|thế nào|thế sao}.", why: "Cặp từ hô ứng: thế nào … thế ấy …" },
+            { t: "{Vì|Tuy|Nếu} bão to nên nhiều cây bị đổ.", why: "“nên” đi cùng với “vì”: nguyên nhân – kết quả." },
+            { t: "{Tuy|Vì|Nếu} nhà nghèo nhưng Hiếu học rất giỏi.", why: "“nhưng” đi cùng với “tuy”: hai ý trái ngược." },
+            { t: "{Nếu|Tuy|Mặc dù} em chăm đọc sách thì vốn từ của em sẽ phong phú.", why: "“thì” đi cùng với “nếu”: điều kiện – kết quả." },
+            { t: "Mưa đã ngớt {nhưng|nên|vì} đường vẫn ngập.", why: "Mưa ngớt mà đường vẫn ngập là hai ý trái ngược." },
+            { t: "Bà ngồi khâu áo {còn|của|bằng} ông đọc báo.", why: "Hai việc của hai người, nối bằng “còn”." },
+            { t: "Vì trời mưa nên {trận đấu bị hoãn|sân bóng rất đẹp|ai cũng thích bóng đá}.", why: "Vế sau phải là kết quả của việc trời mưa." },
+            { t: "Tuy Nam bị đau chân nhưng {bạn vẫn đến lớp|bạn phải nghỉ học|bạn đi rất chậm}.", why: "Sau “nhưng” phải là ý trái với điều ta nghĩ: đau chân mà vẫn đến lớp." },
+            { t: "Nếu chúng ta xả rác xuống sông thì {nước sông sẽ bẩn|cá sẽ sống khoẻ|sông sẽ trong xanh}.", why: "Vế sau phải là kết quả của việc xả rác." }
+          ]
+        },
+        "t2-lien-ket": {
+          label: "Liên kết câu trong đoạn văn", icon: "🧭", source: "kntt", unit: "Tập 2 · Bài 9, 11, 13, 15, 29",
+          questionTypes: ["sentence-group", "fill-word", "quiz"],
+          sentenceSets: [{ prompt: "Các câu liên kết với nhau bằng cách nào?",
+            notes: { "Lặp từ ngữ": "Câu sau lặp lại từ ngữ đã có ở câu trước.", "Dùng từ ngữ nối": "Câu sau có từ ngữ nối: vì vậy, tuy nhiên, sau đó, ngoài ra…", "Dùng từ ngữ thay thế": "Câu sau dùng từ ngữ khác để chỉ người, vật đã nói ở câu trước." },
+            groups: {
+              "Lặp từ ngữ": ["Làng em có một [ngôi đình]. [Ngôi đình] được xây từ lâu đời.", "Em có một [chiếc đèn ông sao]. [Chiếc đèn] do ông em làm.", "Bà trồng một [giàn mướp]. [Giàn mướp] leo kín bờ ao.",
+                "Trước nhà có [cây khế]. [Cây khế] sai trĩu quả.", "[Hội làng] mở vào mùa xuân. [Hội làng] có nhiều trò vui.", "Chú tặng em [cây sáo]. [Cây sáo] làm bằng trúc."],
+              "Dùng từ ngữ nối": ["Hôm qua trời mưa to. [Vì vậy], đường làng lầy lội.", "Em làm xong bài tập. [Sau đó], em đi đá bóng.", "Bạn Hà học giỏi. [Ngoài ra], bạn còn hát hay.",
+                "Đường lên núi rất dốc. [Tuy nhiên], không ai bỏ cuộc.", "Trước hết, em vo gạo. [Tiếp theo], em cho gạo vào nồi.", "Cây bị thiếu nước. [Do đó], lá cây héo rũ."],
+              "Dùng từ ngữ thay thế": ["[Chim sâu] rất có ích. [Loài chim này] bắt sâu cho cây.", "[Kim Đồng] rất gan dạ. [Người đội viên ấy] không sợ hiểm nguy.", "[Ông em] làm nghề mộc. [Người thợ già ấy] rất khéo tay.",
+                "[Mèo Mun] nằm sưởi nắng. [Chú ta] lim dim đôi mắt.", "[Võ Thị Sáu] quê ở Đất Đỏ. [Chị] tham gia cách mạng từ nhỏ.", "[Đàn gà con] ùa ra sân. [Chúng] chạy theo gà mẹ."]
+            } }],
+          fillPrompt: "Chọn từ ngữ để liên kết các câu",
+          fillWords: [
+            { t: "Trời nắng gắt suốt cả tháng. {Vì vậy|Tuy nhiên|Ngoài ra}, ruộng đồng nứt nẻ.", why: "Ruộng nứt nẻ là kết quả của nắng gắt nên dùng “vì vậy”." },
+            { t: "Bài toán rất khó. {Tuy nhiên|Vì vậy|Đầu tiên}, Nam vẫn giải được.", why: "Hai ý trái ngược nên dùng “tuy nhiên”." },
+            { t: "Em đánh răng, rửa mặt. {Sau đó|Tuy nhiên|Trái lại}, em ăn sáng.", why: "Việc làm tiếp theo thì dùng “sau đó”." },
+            { t: "Mẹ mua rau và cá. {Ngoài ra|Vì vậy|Tuy nhiên}, mẹ còn mua hoa quả.", why: "Kể thêm một thứ nữa thì dùng “ngoài ra”." },
+            { t: "{Đầu tiên|Cuối cùng|Vì thế}, em rửa rau. Tiếp theo, em thái rau.", why: "Việc làm trước hết thì dùng “đầu tiên”." },
+            { t: "Em gấp giấy, dán hồ. {Cuối cùng|Đầu tiên|Trái lại}, em buộc dây vào diều là xong.", why: "Làm nốt việc sau hết thì dùng “cuối cùng”." },
+            { t: "Nhà em nuôi một con chó. {Con chó|Con đường|Cây chuối} trông nhà rất giỏi.", why: "Lặp lại “con chó” để hai câu cùng nói về một con vật." },
+            { t: "Ông em trồng nhiều hoa lan. {Ông|Hoa|Vườn} chăm chút từng nhánh hoa.", why: "Người chăm chút hoa là ông, lặp lại “ông” để liên kết hai câu." },
+            { t: "Trần Quốc Toản rất yêu nước. {Vị tướng trẻ|Ngôi làng|Lá cờ} đã lập nhiều chiến công.", why: "“Vị tướng trẻ” thay cho “Trần Quốc Toản”." },
+            { t: "Hà Nội có nhiều hồ đẹp. {Thủ đô|Dòng sông|Ngọn núi} còn có nhiều phố cổ.", why: "“Thủ đô” thay cho “Hà Nội”." }
+          ],
+          quiz: [
+            { q: "Từ ngữ được tô màu chỉ ai, chỉ gì?", text: "Bác Hồ rất yêu thiếu nhi. [Người] thường gửi thư cho các cháu.", answer: "Bác Hồ", wrong: ["thiếu nhi", "các cháu"], why: "“Người” thay cho “Bác Hồ”, thể hiện lòng kính trọng." },
+            { q: "Từ ngữ được tô màu chỉ ai, chỉ gì?", text: "Ếch con ngồi bên bờ ao. [Chú] ngắm đàn cá bơi.", answer: "ếch con", wrong: ["bờ ao", "đàn cá"], why: "Con vật ngắm đàn cá là ếch con." },
+            { q: "Từ ngữ được tô màu chỉ ai, chỉ gì?", text: "Sư tử gầm vang khu rừng. [Chúa sơn lâm] đang đi tìm mồi.", answer: "sư tử", wrong: ["khu rừng", "con mồi"], why: "“Chúa sơn lâm” là cách gọi khác của sư tử trong câu này." },
+            { q: "Dùng từ ngữ thay thế để liên kết câu có tác dụng gì?", answer: "Tránh lặp từ, câu văn hay hơn", wrong: ["Làm mỗi câu nói một chuyện", "Làm câu văn dài dòng"], why: "Từ ngữ thay thế vừa nối các câu với nhau, vừa tránh lặp từ." },
+            { q: "Từ ngữ nối thường đứng ở đâu trong câu?", answer: "Ở đầu câu", wrong: ["Ở cuối câu", "Ở sau dấu chấm hỏi"], why: "Các từ ngữ nối như “vì vậy”, “sau đó” thường đứng đầu câu sau." }
+          ]
+        },
+        "t2-on-dai-ket": {
+          label: "Ôn đại từ, kết từ", icon: "🎯", source: "kntt", unit: "Tập 2 · Bài 17",
+          questionTypes: ["word-group", "quiz", "fill-word"],
+          groupSets: [{ prompt: "Từ này thuộc loại từ nào?", groups: {
+            "Đại từ": ["chúng tôi", "bao nhiêu", "chúng nó", "bao giờ", "chúng mình"],
+            "Kết từ": ["nhưng", "hoặc", "bởi vì", "tuy", "và"],
+            "Danh từ": ["cánh cửa", "giáo viên", "mặt biển", "trang sách", "cây bút"]
+          } }],
+          quiz: [
+            { q: "Đại từ dùng để hỏi trong câu đố này là từ nào?", text: "Quả gì có gai, chín thơm khắp nhà?", answer: "gì", wrong: ["có", "thơm"], why: "“gì” dùng để hỏi nên là đại từ nghi vấn. (Đáp án câu đố: quả sầu riêng hoặc quả mít.)" },
+            { q: "Đại từ dùng để hỏi trong câu đố này là từ nào?", text: "Ai dời đô về Thăng Long?", answer: "ai", wrong: ["về", "dời"], why: "“ai” dùng để hỏi về người. (Đáp án: Lý Thái Tổ.)" },
+            { q: "Đại từ dùng để hỏi trong câu đố này là từ nào?", text: "Con vật nào đi bằng bụng, không có chân?", answer: "nào", wrong: ["không", "bằng"], why: "“nào” dùng để hỏi nên là đại từ nghi vấn. (Đáp án: con rắn.)" },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Văn Miếu ở Hà Nội. [Đây] là trường đại học đầu tiên của nước ta.", answer: "Văn Miếu", wrong: ["Hà Nội", "nước ta"], why: "“Đây” chỉ nơi đang nói tới: Văn Miếu." },
+            { q: "Từ được tô màu thay cho từ ngữ nào?", text: "Chị tặng em một con búp bê. Em đặt [nó] trên giá sách.", answer: "con búp bê", wrong: ["chị", "giá sách"], why: "Vật được đặt trên giá sách là con búp bê." },
+            { q: "Câu nào có kết từ?", answer: "Em học Toán và Tiếng Việt.", wrong: ["Em học rất chăm chỉ.", "Em đang học bài."], why: "“và” nối “Toán” với “Tiếng Việt”." },
+            { q: "Câu nào có đại từ dùng để hỏi?", answer: "Bạn đang đọc sách gì?", wrong: ["Tôi đang đọc sách.", "Sách này rất hay."], why: "“gì” là đại từ dùng để hỏi." },
+            { q: "Câu nào có đại từ xưng hô?", answer: "Chúng tôi trồng một vườn hoa.", wrong: ["Vườn hoa rất đẹp.", "Hoa nở quanh năm."], why: "“chúng tôi” là đại từ dùng để xưng hô." }
+          ],
+          fillWords: [
+            { t: "Đôi mắt bé tròn {như|cho|mà} hai hòn bi.", why: "So sánh thì dùng “như”." },
+            { t: "Bà mua kẹo {cho|như|của} các cháu.", why: "Chỉ người được nhận thì dùng “cho”." },
+            { t: "Ngôi nhà {của|cho|như} ông bà nằm cạnh bờ sông.", why: "Cho biết nhà thuộc về ai thì dùng “của”." },
+            { t: "Mặc dù còn nhỏ {nhưng|nên|thì} Hoa rất hiểu chuyện.", why: "“mặc dù” đi cùng với “nhưng”." },
+            { t: "Bác thợ xây trộn vữa {bằng|của|nhưng} xẻng.", why: "Chỉ dụng cụ thì dùng “bằng”." },
+            { t: "Anh {ấy|gì|đâu} là vận động viên bơi lội.", why: "“anh ấy” là đại từ chỉ người được nói tới." },
+            { t: "Có {bao nhiêu|bao giờ|ở đâu} học sinh tham gia cuộc thi?", why: "Hỏi về số lượng thì dùng “bao nhiêu”." },
+            { t: "Em xin phép mẹ {rồi|của|như} mới đi chơi.", why: "Việc trước xong đến việc sau thì nối bằng “rồi”." },
+            { t: "Trời sắp mưa {nên|hoặc|của} em mang theo ô.", why: "Mang ô là kết quả của việc trời sắp mưa nên dùng “nên”." },
+            { t: "Bạn muốn ăn phở {hay|vì|nên} ăn bún?", why: "Hỏi để lựa chọn thì dùng “hay”." }
+          ]
+        },
+        "t2-on-nghia": {
+          label: "Ôn từ đồng nghĩa, từ đa nghĩa", icon: "🔑", source: "kntt", unit: "Tập 2 · Bài 19",
+          questionTypes: ["sentence-group", "quiz", "fill-word"],
+          sentenceSets: [
+            { prompt: "Từ “ăn” ở đây có nghĩa là gì?", groups: {
+              "Đưa thức ăn vào cơ thể": ["Cả nhà cùng [ăn] cơm tối.", "Đàn bò đang [ăn] cỏ.", "Bé [ăn] hết một bát cháo."],
+              "Dự bữa vui, lễ tết": ["Cả nhà về quê [ăn] Tết.", "Mẹ đi [ăn] cưới cô Hoa.", "Em được mời đi [ăn] sinh nhật bạn."],
+              "Hợp với nhau": ["Hai màu này rất [ăn] nhau.", "Chiếc nơ [ăn] với màu váy.", "Tiếng đàn [ăn] khớp với tiếng hát."] } },
+            { prompt: "Từ “chạy” ở đây có nghĩa là gì?", groups: {
+              "Di chuyển nhanh bằng chân": ["Bé [chạy] ra đón mẹ.", "Các bạn thi [chạy] quanh sân.", "Chú ngựa [chạy] trên đồng cỏ."],
+              "Máy móc hoạt động": ["Đồng hồ [chạy] rất đúng giờ.", "Chiếc quạt cũ vẫn [chạy] tốt.", "Cái máy này [chạy] bằng điện."],
+              "Trải dài theo một đường": ["Con đường [chạy] dọc bờ biển.", "Dãy núi [chạy] dài về phía nam.", "Hàng rào [chạy] quanh khu vườn."] } }
+          ],
+          quiz: [
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "nhân dân", wrong: ["bác sĩ", "thầy thuốc"], why: "“bác sĩ” và “thầy thuốc” đều chỉ người chữa bệnh." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "độc ác", wrong: ["nhân hậu", "hiền từ"], why: "“nhân hậu” và “hiền từ” đều chỉ lòng tốt. “độc ác” trái nghĩa với hai từ đó." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "làng xóm", wrong: ["đất nước", "non sông"], why: "“đất nước” và “non sông” đều chỉ Tổ quốc." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "mau quên", wrong: ["ghi nhớ", "khắc ghi"], why: "“ghi nhớ” và “khắc ghi” đều có nghĩa là nhớ mãi." },
+            { q: "Từ nào KHÔNG cùng nghĩa với hai từ còn lại?", answer: "lạnh giá", wrong: ["nóng nực", "oi bức"], why: "“nóng nực” và “oi bức” đều chỉ trời nóng." },
+            { q: "Từ nào cùng nghĩa với từ được tô màu?", text: "Ông em [am hiểu] về cây cảnh.", answer: "hiểu rõ", wrong: ["quên hẳn", "chán ngán"], why: "“am hiểu” nghĩa là hiểu biết rất rõ." },
+            { q: "Từ nào cùng nghĩa với từ được tô màu?", text: "Cô bé [chăm sóc] bà rất chu đáo.", answer: "săn sóc", wrong: ["làm phiền", "rời xa"], why: "“chăm sóc” và “săn sóc” đồng nghĩa." },
+            { q: "Từ nào cùng nghĩa với từ được tô màu?", text: "Ngôi chùa [cổ kính] nằm bên hồ.", answer: "lâu đời", wrong: ["mới xây", "ồn ào"], why: "“cổ kính” chỉ vật có từ lâu đời, trang nghiêm." }
+          ],
+          fillWords: [
+            { t: "Danh y Tuệ Tĩnh đã {cứu|bỏ|quên} sống nhiều người bệnh.", why: "Danh y là thầy thuốc giỏi, chữa cho người bệnh sống lại là cứu sống." },
+            { t: "Cháu {biếu|cho|bán} ông bà hộp bánh ạ.", why: "Tặng người lớn tuổi thì dùng từ lễ phép: biếu." },
+            { t: "Bà {cho|biếu|dâng} em bé quả cam.", why: "Người lớn tặng trẻ nhỏ thì dùng “cho”." },
+            { t: "Các chiến sĩ đã {hi sinh|mất tích|đi vắng} vì Tổ quốc.", why: "Nói về cái chết cao đẹp vì đất nước thì dùng “hi sinh”." },
+            { t: "Mặt hồ {phẳng lặng|bằng lòng|phẳng phiu} như tấm gương.", why: "Tả mặt nước không gợn sóng thì dùng “phẳng lặng”. “phẳng phiu” tả quần áo, giấy." },
+            { t: "Dòng người {đông đúc|đông lạnh|đông y} đổ về dự lễ hội.", why: "Có nhiều người thì dùng “đông đúc”." },
+            { t: "Con đường làng {quanh co|quanh năm|quanh quẩn} uốn lượn theo bờ sông.", why: "Đường uốn lượn nhiều khúc là quanh co." }
+          ]
+        },
+        "t2-on-cau-ghep": {
+          label: "Ôn câu ghép", icon: "🏰", source: "kntt", unit: "Tập 2 · Bài 21",
+          questionTypes: ["pick-by-group", "sentence-group", "fill-word"],
+          pickSets: [{ ask: { ghep: "Câu nào là câu ghép?" }, notes: { ghep: "Câu có từ hai vế, mỗi vế có đủ chủ ngữ và vị ngữ.", don: "chỉ có một cụm chủ ngữ – vị ngữ nên là câu đơn." },
+            groups: {
+              ghep: ["Chuông reo, cả lớp đứng dậy chào cô.", "Đất nước hoà bình, nhân dân ấm no.", "Tôi viết thư còn bạn tôi vẽ tranh.", "Lửa cháy to và mọi người chạy đến dập.", "Nếu có nước thì cây sẽ sống.", "Ve kêu râm ran, phượng nở đỏ sân trường.",
+                "Xe chạy chậm lại rồi mọi người bước xuống.", "Hễ gió thổi thì chong chóng quay.", "Tiếng còi vang lên, đoàn tàu rời ga.", "Bà mệt nhưng bà vẫn cười."],
+              don: ["Các chú bộ đội giúp dân làm đường.", "Trong đêm tối, ngọn hải đăng toả sáng.", "Em nhặt rau, vo gạo và cắm cơm.", "Người anh hùng ấy sống mãi trong lòng nhân dân.", "Ngày mai, chúng em trồng cây ở công viên.", "Những ngôi nhà mới mọc lên san sát.", "Cậu bé chăn trâu thổi sáo rất hay."]
+            } }],
+          sentenceSets: [{ prompt: "Các vế câu ghép được nối bằng cách nào?",
+            notes: { "Nối bằng kết từ": "Giữa các vế có kết từ hoặc cặp kết từ: và, nhưng, vì … nên …", "Nối trực tiếp": "Giữa các vế chỉ có dấu câu, không có từ nối.", "Nối bằng cặp từ hô ứng": "Hai vế dùng cặp từ như: càng … càng …, vừa … đã …" },
+            groups: {
+              "Nối bằng kết từ": ["Vì đê vỡ nên làng bị ngập.", "Anh hát và em gõ nhịp.", "Tuy đêm lạnh nhưng chú vẫn đứng gác.", "Quân ta ít nhưng quân ta rất mạnh."],
+              "Nối trực tiếp": ["Trời hửng sáng, sương mù tan.", "Súng nổ vang, quân ta xông lên.", "Mẹ gọi, em chạy vào nhà.", "Hè đến, phượng nở đỏ rực."],
+              "Nối bằng cặp từ hô ứng": ["Gió càng to, lửa càng bốc cao.", "Tôi vừa mở cửa, chú mèo đã lao ra.", "Thầy bảo sao, trò làm vậy.", "Anh có bao nhiêu, em có bấy nhiêu."]
+            } }],
+          fillWords: [
+            { t: "Hễ có gió to {thì|nhưng|còn} lá rụng đầy sân.", why: "“hễ” đi cùng với “thì”." },
+            { t: "Mọi người im lặng {vì|của|bằng} cô giáo sắp kể chuyện.", why: "Cô sắp kể chuyện là lí do nên dùng “vì”." },
+            { t: "Chúng ta càng tiết kiệm nước, Trái Đất {càng|đã|vừa} xanh tươi.", why: "Cặp từ hô ứng: càng … càng …" },
+            { t: "Lớp học sạch sẽ {nên|nhưng|tuy} ai cũng thấy vui.", why: "Ai cũng vui là kết quả của lớp sạch nên dùng “nên”." },
+            { t: "Bạn Hùng thích bóng đá {còn|của|bằng} bạn Sơn thích cờ vua.", why: "Nêu sở thích khác nhau của hai bạn, nối bằng “còn”." },
+            { t: "Nếu ai cũng bỏ rác đúng nơi thì {trường em sẽ sạch đẹp|trường em sẽ bẩn|rác sẽ đầy sân}.", why: "Vế sau phải là kết quả của việc bỏ rác đúng nơi." },
+            { t: "Vì em bị ho nên {mẹ đưa em đi khám|em rất khoẻ mạnh|em ăn nhiều kem}.", why: "Bị ho thì kết quả hợp lí là được đưa đi khám." },
+            { t: "Trời vừa tạnh mưa, {cầu vồng đã hiện ra|cầu vồng càng hiện ra|cầu vồng bấy nhiêu}.", why: "Cặp từ hô ứng: vừa … đã …" }
+          ]
+        },
+        "t2-viet-hoa": {
+          label: "Viết hoa: tên nước ngoài, tỏ lòng tôn trọng", icon: "🌏", source: "kntt", unit: "Tập 2 · Bài 23, 25",
+          questionTypes: ["quiz", "word-group"],
+          groupSets: [{ prompt: "Tên này được viết theo cách nào?", groups: {
+            "Tên nước ngoài, viết như tên Việt Nam": ["Bắc Kinh", "Luân Đôn", "Nhật Bản", "Ấn Độ", "Khổng Tử"],
+            "Tên nước ngoài, có dấu gạch nối": ["Mát-xcơ-va", "An-đéc-xen", "Lu-i Pa-xtơ", "Tô-ki-ô", "Cu-ba"],
+            "Tên Việt Nam": ["Nguyễn Trãi", "Lạng Sơn", "Tô Hoài", "Phú Quốc"]
+          } }],
+          quiz: [
+            { q: "Cách viết nào đúng?", answer: "Lu-i Pa-xtơ", wrong: ["Lu-I Pa-Xtơ", "lu-i pa-xtơ"], why: "Viết hoa chữ cái đầu mỗi bộ phận tạo thành tên; các tiếng trong một bộ phận nối bằng dấu gạch nối." },
+            { q: "Cách viết nào đúng?", answer: "Mát-xcơ-va", wrong: ["Mát-Xcơ-Va", "mát-xcơ-va"], why: "Tên này có một bộ phận nên chỉ viết hoa chữ cái đầu tiên." },
+            { q: "Cách viết nào đúng?", answer: "Tô-mát Ê-đi-xơn", wrong: ["Tô-Mát Ê-Đi-Xơn", "Tô-mát ê-đi-xơn"], why: "Tên có 2 bộ phận: Tô-mát và Ê-đi-xơn, mỗi bộ phận viết hoa chữ cái đầu." },
+            { q: "Cách viết nào đúng?", answer: "An-đéc-xen", wrong: ["An-Đéc-Xen", "an-Đéc-xen"], why: "Tên này có một bộ phận nên chỉ viết hoa chữ cái đầu tiên." },
+            { q: "Cách viết nào đúng?", answer: "Lép Tôn-xtôi", wrong: ["Lép tôn-xtôi", "Lép Tôn-Xtôi"], why: "Tên có 2 bộ phận: Lép và Tôn-xtôi, mỗi bộ phận viết hoa chữ cái đầu." },
+            { q: "Cách viết nào đúng?", answer: "sông Von-ga", wrong: ["sông Von-Ga", "sông von-ga"], why: "“sông” là danh từ chung; “Von-ga” là tên riêng có một bộ phận nên chỉ viết hoa chữ V." },
+            { q: "Cách viết nào đúng?", answer: "Niu Di-lân", wrong: ["Niu di-lân", "Niu Di-Lân"], why: "Tên có 2 bộ phận: Niu và Di-lân, mỗi bộ phận viết hoa chữ cái đầu." },
+            { q: "Cách viết nào đúng?", answer: "Triều Tiên", wrong: ["Triều tiên", "triều Tiên"], why: "Tên phiên âm Hán Việt viết hoa như tên Việt Nam: mọi tiếng đều viết hoa." },
+            { q: "Cách viết nào đúng?", answer: "Thái Bình Dương", wrong: ["Thái bình dương", "Thái-bình-dương"], why: "Tên phiên âm Hán Việt viết hoa mọi tiếng, không dùng dấu gạch nối." },
+            { q: "Cách viết nào đúng?", answer: "Lý Bạch", wrong: ["Lý bạch", "Lý-bạch"], why: "Tên phiên âm Hán Việt viết hoa như tên người Việt Nam." },
+            { q: "Danh từ chung nào được viết hoa để tỏ lòng tôn trọng?", text: "Cả đời Người lo cho dân, cho nước.", answer: "Người", wrong: ["dân", "nước"], why: "“Người” chỉ Bác Hồ, được viết hoa để tỏ lòng kính trọng." },
+            { q: "Danh từ chung nào được viết hoa để tỏ lòng tôn trọng?", text: "Chúng em nguyện học tập tốt để xây dựng Tổ quốc.", answer: "Tổ quốc", wrong: ["chúng em", "học tập"], why: "“Tổ quốc” được viết hoa để thể hiện sự tôn trọng đặc biệt." },
+            { q: "Danh từ chung nào được viết hoa để tỏ lòng tôn trọng?", text: "Các em thiếu nhi quây quần bên Bác.", answer: "Bác", wrong: ["thiếu nhi", "các em"], why: "“Bác” chỉ Bác Hồ, được viết hoa để tỏ lòng kính trọng." },
+            { q: "Vì sao từ được tô màu lại viết hoa?", text: "Thiếu nhi cả nước nhớ ơn [Bác] vô cùng.", answer: "Để tỏ lòng kính trọng", wrong: ["Vì đứng ở cuối câu", "Vì là động từ"], why: "“Bác” chỉ Bác Hồ. Danh từ chung có thể viết hoa để thể hiện sự tôn trọng đặc biệt." },
+            { q: "Vì sao từ được tô màu lại viết hoa?", text: "Mẹ em là giáo viên. [Mẹ] rất yêu nghề.", answer: "Vì đứng đầu câu", wrong: ["Vì là tên riêng", "Vì là tên nước ngoài"], why: "“Mẹ” ở đây là danh từ chung, viết hoa vì đứng đầu câu." },
+            { q: "Tên “Tô-mát Ê-đi-xơn” gồm mấy bộ phận?", answer: "2 bộ phận", wrong: ["3 bộ phận", "5 bộ phận"], why: "Hai bộ phận: Tô-mát / Ê-đi-xơn, ngăn cách nhau bằng khoảng trắng." }
+          ]
+        },
+        "t2-gach-noi": {
+          label: "Dấu gạch ngang và dấu gạch nối", icon: "✍️", source: "kntt", unit: "Tập 2 · Bài 27",
+          questionTypes: ["sentence-group", "quiz"],
+          sentenceSets: [{ prompt: "Dấu được tô màu dùng để làm gì?",
+            notes: { "Nối các tiếng trong tên nước ngoài": "Đó là dấu gạch nối: ngắn, viết liền với chữ, không có khoảng trắng.", "Đánh dấu lời nói của nhân vật": "Đó là dấu gạch ngang ở đầu dòng.",
+              "Nối các từ trong một liên danh": "Đó là dấu gạch ngang, dài hơn, hai bên có khoảng trắng.", "Đánh dấu phần chú thích": "Đó là dấu gạch ngang đặt trước và sau phần giải thích thêm." },
+            groups: {
+              "Nối các tiếng trong tên nước ngoài": ["Nhà văn An[-]đéc[-]xen viết nhiều truyện cổ tích.", "Thành phố Mát[-]xcơ[-]va có tuyết rơi.", "Ê[-]đi[-]xơn là nhà phát minh nổi tiếng.", "Em muốn đến thăm Xin[-]ga[-]po.", "Tháp Ép[-]phen cao hơn 300 mét."],
+              "Đánh dấu lời nói của nhân vật": ["Bà lão hỏi:\n[–] Cháu tìm ai?", "Cậu bé đáp:\n[–] Cháu tìm mẹ ạ.", "Mọi người reo lên:\n[–] Tàu đến rồi!", "Người lính nói:\n[–] Có tôi ở đây!", "Cô bé thì thầm:\n[–] Hãy đợi tớ nhé."],
+              "Nối các từ trong một liên danh": ["Đoàn tàu Hà Nội [–] Bắc Kinh chạy qua biên giới.", "Đường bay Hà Nội [–] Luân Đôn rất dài.", "Trận chung kết Đức [–] Pháp thật hấp dẫn.", "Tuần lễ văn hoá Việt Nam [–] Ấn Độ đã khai mạc.", "Tuyến phà Hải Phòng [–] Cát Bà tạm dừng."],
+              "Đánh dấu phần chú thích": ["Pa-ri [–] thủ đô nước Pháp [–] rất cổ kính.", "Sông Nin [–] con sông dài ở châu Phi [–] chảy qua Ai Cập.", "Anh Tú [–] phi công trẻ [–] vừa lái chuyến bay đầu tiên.", "Vạn Lí Trường Thành [–] kì quan của Trung Quốc [–] dài hàng nghìn ki-lô-mét.", "Cô Lan [–] hướng dẫn viên [–] nói tiếng Anh rất giỏi."]
+            } }],
+          quiz: [
+            { q: "Dấu nào dùng để nối các tiếng trong tên nước ngoài?", answer: "Dấu gạch nối", wrong: ["Dấu gạch ngang", "Dấu phẩy"], why: "Dấu gạch nối nối các tiếng trong tên phiên âm: Mát-xcơ-va." },
+            { q: "Dấu gạch nối khác dấu gạch ngang ở điểm nào?", answer: "Ngắn hơn, viết liền với chữ", wrong: ["Dài hơn, viết tách ra", "Luôn đứng đầu dòng"], why: "Dấu gạch nối (-) ngắn hơn dấu gạch ngang (–) và không có khoảng trắng hai bên." },
+            { q: "Cách viết nào đúng?", answer: "Đường bay Hà Nội – Xơ-un", wrong: ["Đường bay Hà-Nội – Xơ-un", "Đường bay Hà Nội – Xơ un"], why: "Hà Nội là tên Việt Nam nên không dùng gạch nối; Xơ-un là tên phiên âm nên có gạch nối." },
+            { q: "Cách viết nào đúng?", answer: "Va-li đựng quần áo", wrong: ["Va – li đựng quần áo", "Va, li đựng quần áo"], why: "Từ mượn viết theo phiên âm dùng dấu gạch nối, viết liền: va-li." },
+            { q: "Cách viết nào đúng?", answer: "Pa-ri là thủ đô nước Pháp.", wrong: ["Pa – ri là thủ đô nước Pháp.", "Pa: ri là thủ đô nước Pháp."], why: "Pa-ri là tên phiên âm, dùng dấu gạch nối, không có khoảng trắng." },
+            { q: "Cách viết nào đúng?", answer: "Tàu Hà Nội – Vinh", wrong: ["Tàu Hà-Nội-Vinh", "Tàu Hà Nội, Vinh"], why: "Hai địa danh trong một liên danh nối bằng dấu gạch ngang, có khoảng trắng hai bên." },
+            { q: "Từ nào viết có dấu gạch nối?", answer: "ra-đi-ô", wrong: ["bàn ghế", "sách vở"], why: "“ra-đi-ô” là từ mượn viết theo phiên âm." },
+            { q: "Tên nào viết có dấu gạch nối?", answer: "Xin-ga-po", wrong: ["Hàn Quốc", "Thái Lan"], why: "“Xin-ga-po” là tên phiên âm từng tiếng. Hai tên kia viết như tên Việt Nam." },
+            { q: "Câu này có mấy dấu gạch nối?", text: "Ma-lai-xi-a là một nước ở châu Á.", answer: "3 dấu", wrong: ["2 dấu", "4 dấu"], why: "Ma-lai-xi-a có 4 tiếng nên có 3 dấu gạch nối." },
+            { q: "Câu này có mấy dấu gạch nối?", text: "Bác sĩ I-véc-xanh rất giỏi.", answer: "2 dấu", wrong: ["1 dấu", "3 dấu"], why: "I-véc-xanh có 3 tiếng nên có 2 dấu gạch nối." }
+          ]
+        }
+      }
     }
   };
 
@@ -1517,7 +1957,39 @@
       "lop-4/t2-lua-chon-tu": ["Bé tìm 3 từ có tiếng “bình” hoặc “kì” và đặt câu với 1 từ.",
         "Bố mẹ nói câu “Con mèo đi.”, bé thay từ “đi” bằng từ gợi tả hơn (rón rén bước…)."],
       "lop-4/t2-dau-cau": ["Bé cùng bố mẹ đọc 1 trang truyện, tìm 1 dấu gạch ngang, 1 dấu ngoặc kép hoặc 1 dấu hai chấm và nói công dụng.",
-        "Bố mẹ đọc chậm 2 câu, bé viết lại và tự đặt dấu câu."]
+        "Bố mẹ đọc chậm 2 câu, bé viết lại và tự đặt dấu câu."],
+      "lop-5/t1-on-tu-loai": ["Bé chọn 1 câu trong sách, chỉ ra 1 danh từ, 1 động từ và 1 tính từ cho bố mẹ.",
+        "Mỗi người lần lượt nói 1 tính từ tả bữa cơm tối nay, cố gắng không lặp lại từ cũ."],
+      "lop-5/t1-dai-tu": ["Bé kể tên các đại từ bé dùng để xưng hô với ông bà, bố mẹ, bạn bè.",
+        "Bé đặt 3 câu hỏi cho bố mẹ, mỗi câu dùng 1 từ: ai, đâu, bao giờ."],
+      "lop-5/t1-dong-nghia": ["Bố mẹ nói 1 từ, bé tìm 2 từ cùng nghĩa (đẹp → xinh, …). Đổi lượt!",
+        "Bé tìm 3 cách nói khác nhau của từ “ăn” (xơi, dùng bữa…) và cho biết khi nào thì dùng."],
+      "lop-5/t1-da-nghia": ["Bé tìm quanh nhà những đồ vật có “chân”, “tay”, “miệng”, “cổ” (chân bàn, tay ghế…).",
+        "Bé đặt 2 câu với từ “đi”: 1 câu nghĩa gốc, 1 câu nghĩa chuyển."],
+      "lop-5/t1-tu-dien": ["Bé tra 1 từ khó trong bài học hôm nay rồi giải thích lại cho bố mẹ nghe.",
+        "Bố mẹ nói 3 từ có chung chữ cái đầu, bé xếp theo thứ tự từ điển."],
+      "lop-5/t1-gach-ngang": ["Bé viết 1 câu giới thiệu bố hoặc mẹ, có phần chú thích đặt giữa hai dấu gạch ngang.",
+        "Bé tìm 1 dấu gạch ngang trong sách hoặc báo và nói công dụng của nó."],
+      "lop-5/t1-diep-tu": ["Bé nói 3 câu về gia đình, câu nào cũng bắt đầu bằng “Em yêu…”.",
+        "Bé cùng bố mẹ đọc 1 bài thơ hoặc hát 1 bài, tìm từ ngữ được lặp lại nhiều lần."],
+      "lop-5/t1-ket-tu": ["Bố mẹ nói vế đầu “Tuy trời mưa…”, bé nói tiếp. Đổi lượt với “Nếu…”, “Vì…”.",
+        "Bé đặt 1 câu có từ “và”, 1 câu có từ “nhưng” kể về ngày hôm nay."],
+      "lop-5/t2-don-ghep": ["Bé kể việc 2 người trong nhà đang làm bằng 1 câu ghép (Bố…, còn mẹ…).",
+        "Bố mẹ nói 1 câu đơn, bé thêm 1 vế nữa để thành câu ghép."],
+      "lop-5/t2-noi-ve": ["Bé đặt câu với “càng … càng …” về bố hoặc mẹ (Mẹ càng cười, em càng vui).",
+        "Bé nói 1 câu ghép có “vừa … đã …” kể chuyện sáng nay."],
+      "lop-5/t2-lien-ket": ["Bé kể cách làm 1 món ăn, dùng: đầu tiên, tiếp theo, sau đó, cuối cùng.",
+        "Bé giới thiệu 1 người trong nhà bằng 3 câu, dùng từ thay thế để không lặp tên."],
+      "lop-5/t2-on-dai-ket": ["Bé ra 1 câu đố có từ “gì” hoặc “nào” cho bố mẹ đoán.",
+        "Bé kể 1 chuyện ở lớp, dùng ít nhất 3 kết từ (và, nhưng, vì…)."],
+      "lop-5/t2-on-nghia": ["Bé nghĩ ra 3 cụm từ có tiếng “ăn” mà không phải là ăn cơm (ăn Tết, ăn ảnh…).",
+        "Bé và bố mẹ thi tìm từ cùng nghĩa với “giỏi”, xem cả nhà tìm được bao nhiêu từ."],
+      "lop-5/t2-on-cau-ghep": ["Bé nói 1 câu ghép về việc giữ nhà cửa sạch đẹp (Nếu… thì…).",
+        "Bé viết 2 câu ghép về bữa tối nay, gạch dưới từng vế câu."],
+      "lop-5/t2-viet-hoa": ["Bé viết tên 3 nước hoặc thành phố nước ngoài bé biết, nhờ bố mẹ kiểm tra cách viết hoa.",
+        "Bé tìm 1 câu trong sách có từ “Người” hoặc “Bác” viết hoa và giải thích vì sao."],
+      "lop-5/t2-gach-noi": ["Bé tìm quanh nhà đồ vật có tên mượn tiếng nước ngoài (ti-vi, va-li…) và viết ra giấy.",
+        "Bé viết tên 1 chuyến tàu hoặc chuyến bay nối 2 thành phố, nhớ dùng dấu gạch ngang."]
     }
   };
 })();

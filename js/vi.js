@@ -46,6 +46,9 @@
        "order-words"     : xếp các từ ngữ thành câu
        "subject-predicate" : đâu là chủ ngữ / vị ngữ
        "adverbial-find", "adverbial-kind" : đâu là trạng ngữ; trạng ngữ bổ sung thông tin gì
+     Lớp 5 (khối "LỚP 5"; dùng lại nhiều kiểu của Lớp 3–4):
+       "sentence-group"  : câu (từ tô màu) thuộc nhóm nào — nghĩa của từ, cách nối vế câu, cách liên kết câu…
+       "pick-by-group"   : chọn câu đúng yêu cầu (câu ghép, nghĩa gốc, có điệp từ…)
    Lựa chọn sai do engine tự sinh: đổi dấu thanh, đổi sang âm/vần khác trong
    chủ đề (hoặc chủ đề trước). Không đổi giữa các âm đọc giống nhau
    (c/k/q, g/gh, ng/ngh, d/gi/r, s/x, ch/tr) — trừ chủ đề có
@@ -1156,6 +1159,7 @@
     noitu: { mark: "Dấu gạch ngang", use: "Nối các từ ngữ trong một liên danh" },
     tacpham: { mark: "Dấu ngoặc kép", use: "Đánh dấu tên tác phẩm, tài liệu" },
     loinoi: { mark: "Dấu ngoặc kép", use: "Đánh dấu lời nói của nhân vật" },
+    giaithich: { mark: "Dấu gạch ngang", use: "Đánh dấu phần chú thích, giải thích thêm" },
     chuthich: { mark: "Dấu ngoặc đơn", use: "Đánh dấu phần chú thích, giải thích thêm" }
   };
   /** @type {Record<string, { name: string, question: string }>} */
@@ -1179,6 +1183,10 @@
   }
   /** @param {string} text */
   function capitalize(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+  /** Tô đậm phần trong [ ], xuống dòng tại "\n" @param {string} text */
+  function highlightHtml(text) {
+    return escapeHtml(text).replace(/\[([^\]]+)\]/g, '<b class="vi-mark">$1</b>').replace(/\n/g, "<br>");
+  }
   /** @param {string} text */
   function splitBar(text) { return text.split("|").map((part) => part.trim()); }
   /** "[Buổi sáng], đàn chim | hót líu lo." → trạng ngữ, chủ ngữ, vị ngữ @param {string} text */
@@ -1258,7 +1266,7 @@
     "quiz": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
       const { q, text, answer, wrong, why } = p.quiz;
       const card = makeCard(playArea, escapeHtml(q));
-      if (text) addBlock(card, escapeHtml(text), "vi-sentence");
+      if (text) addBlock(card, highlightHtml(text), "vi-sentence");
       addTextChoices(card, [answer].concat(wrong), answer, () => escapeHtml(why));
       return q;
     },
@@ -1288,7 +1296,7 @@
       const card = makeCard(playArea, prompt);
       const sameStart = stripTone(p.sorted[0])[0] === stripTone(p.sorted[2])[0];
       addTextChoices(card, p.sorted, p.word, () => "Từ điển xếp từ theo bảng chữ cái: <b>" + escapeHtml(p.sorted.join(" → ")) + "</b>. " +
-        (sameStart ? "Các từ này giống nhau chữ cái đầu nên phải so chữ cái thứ hai." : "Ta so chữ cái đầu tiên của mỗi từ" +
+        (sameStart ? "Các từ này giống nhau chữ cái đầu nên phải so lần lượt các chữ cái tiếp theo." : "Ta so chữ cái đầu tiên của mỗi từ" +
           (stripTone(p.sorted[0])[0] === stripTone(p.sorted[1])[0] || stripTone(p.sorted[1])[0] === stripTone(p.sorted[2])[0] ? ", giống nhau thì so chữ tiếp theo." : ".")));
       return prompt;
     },
@@ -1370,6 +1378,48 @@
         "</b> nên là trạng ngữ chỉ " + ADVERBIALS[p.kind].name.toLowerCase() + "." +
         (chosen !== p.kind ? " Trạng ngữ chỉ " + ADVERBIALS[chosen].name.toLowerCase() + " trả lời câu hỏi " + ADVERBIALS[chosen].question : ""));
       return plain;
+    }
+  });
+
+  /* =======================================================================
+     LỚP 5 (📗 Tiếng Việt 5 – KNTT, phần Luyện từ và câu):
+       sentenceSets : [{ prompt, groups: { "Nhóm A": [câu], … }, notes?: { "Nhóm A": "…" } }]
+                      ≥ 3 nhóm; [ ] trong câu = phần tô màu cam; "\n" = xuống dòng
+       pickSets     : [{ ask: { "Nhóm A": "Câu nào là …?" }, groups, notes? }]
+                      ≥ 2 nhóm; chỉ hỏi các nhóm có trong ask; lựa chọn sai lấy từ nhóm khác
+       quiz.text    : cũng tô đậm được phần trong [ ]
+     Câu hỏi chỉ đọc to lời hỏi (bé Lớp 5 tự đọc câu).
+     ======================================================================= */
+  Object.assign(GENERATORS, {
+    "sentence-group": (/** @type {any} */ topic) => (topic.sentenceSets || []).flatMap((/** @type {any} */ set) =>
+      entriesOf(set.groups).map(([group, text]) => ({ key: set.prompt + text, word: text.replace(/[[\]]/g, ""), text, group, set }))),
+    "pick-by-group": (/** @type {any} */ topic) => (topic.pickSets || []).flatMap((/** @type {any} */ set) =>
+      entriesOf(set.groups).filter(([group]) => set.ask[group]).map(([group, text]) => ({ key: text, word: text.replace(/[[\]]/g, ""), text, group, set })))
+  });
+
+  Object.assign(RENDERERS, {
+    "sentence-group": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const { text, group, set } = p;
+      const card = makeCard(playArea, escapeHtml(set.prompt));
+      addBlock(card, highlightHtml(text), "vi-sentence");
+      const names = [group].concat(pickBy(Object.keys(set.groups).filter((name) => name !== group), text, 2));
+      const note = (/** @type {string} */ name) => set.notes && set.notes[name] ? " " + escapeHtml(set.notes[name]) : "";
+      addTextChoices(card, names, group, (chosen) => "Đáp án là “<b>" + escapeHtml(group) + "</b>”." + note(group) +
+        (chosen !== group && note(chosen) ? " Còn “" + escapeHtml(chosen) + "”:" + note(chosen) : ""));
+      return set.prompt;
+    },
+    "pick-by-group": (/** @type {HTMLElement} */ playArea, /** @type {any} */ p) => {
+      const { text, group, set } = p;
+      const prompt = set.ask[group];
+      const card = makeCard(playArea, escapeHtml(prompt));
+      const others = entriesOf(set.groups).filter(([name]) => name !== group).map(([, other]) => other);
+      const choices = [text].concat(pickBy(others, text, 2)).map((s) => ({ value: s, html: highlightHtml(s) }));
+      addChoices(card, choices, text, "sentence", (chosen) => {
+        const chosenGroup = Object.keys(set.groups).find((name) => set.groups[name].includes(chosen)) || group;
+        const note = (/** @type {string} */ name) => set.notes && set.notes[name] ? " " + escapeHtml(set.notes[name]) : "";
+        return "Câu đúng: <b>" + highlightHtml(text) + "</b>" + note(group) + (chosenGroup !== group && note(chosenGroup) ? " Câu bé chọn:" + note(chosenGroup) : "");
+      });
+      return prompt;
     }
   });
 
