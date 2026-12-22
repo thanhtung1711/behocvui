@@ -453,6 +453,14 @@ button { font-family: inherit; cursor: pointer; border: none; }
   justify-content: center;
   margin-top: 16px;
 }
+/* Màn hẹp (điện thoại): mảnh trong khay nhỏ hơn bàn ghép để 2–4 mảnh vừa
+   1 hàng, đỡ phải cuộn. Mảnh vào bàn thì lấy lại cỡ --board của bàn.
+   Cạnh mảnh luôn ≥ 66px (vùng chạm tối thiểu) nên tranh nhiều mảnh gần như giữ cỡ cũ. */
+@media (max-width: 679px) {
+  .jig-tray {
+    --board: max(min(64vw, 280px), calc(var(--cols) * 66px), calc(var(--rows) * 66px));
+  }
+}
 
 /* ---------- Cơ chế SPELL ---------- */
 .spell-slots {
@@ -463,8 +471,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
   margin: 18px 0 24px;
 }
 .slot {
-  width: clamp(44px, 12vw, 60px);
-  height: clamp(44px, 12vw, 60px);
+  /* chạm ô để gỡ chữ → cũng cần vùng chạm 64px (từ 12 chữ → 3 hàng ở màn 390px) */
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 14px;
   border: 4px dashed rgba(0,0,0,0.2);
   background: #fafafa;
@@ -485,8 +494,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
   justify-content: center;
 }
 .tile {
-  width: clamp(48px, 13vw, 64px);
-  height: clamp(48px, 13vw, 64px);
+  /* luôn đủ vùng chạm 64px, kể cả điện thoại (từ dài nhất 15 ô → 4 hàng ở màn 390px) */
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 14px;
   background: #8ecae6;
   color: #023047;
@@ -793,7 +803,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .day-card__name { font-size: 28px; font-weight: 900; }
 
 @media (min-width: 680px) {
-  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+  .subject-grid { grid-template-columns: repeat(3, 1fr); } /* 3 môn trên 1 hàng */
 }
 
 /* =========================================================================
@@ -978,7 +988,14 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .submit-card { text-align: center; }
 .submit-card__emoji { font-size: 80px; animation: pop 0.5s ease; }
 .btn-submit { font-size: 26px; padding: 18px 48px; margin-top: 16px; }
-.spell-done { display: block; margin: 18px auto 0; }
+/* Từ dài trên điện thoại: câu hỏi cao hơn màn hình → nút "Xong" dính ở đáy
+   màn hình (vẫn nằm trong thẻ câu hỏi), bé không phải cuộn mới thấy.
+   z-index trên bạn đồng hành (40). */
+.spell-done {
+  display: block; margin: 18px auto 0;
+  position: sticky; bottom: 16px; z-index: 41;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.25);
+}
 
 /* Màn kết quả */
 .result-box { max-width: 760px; margin: 16px auto 0; padding: 24px 16px; }
@@ -1005,6 +1022,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 /* Ảnh chụp câu hỏi: thu nhỏ, không bấm được */
 .review-item__question { pointer-events: none; zoom: 0.8; margin: 6px 0; padding: 0; }
 .review-item__question .q-card { box-shadow: none; margin: 0 auto; }
+.review-item__question .spell-done { position: static; } /* ảnh chụp câu sai: nút Xong không dính đáy */
 .review-item__question .is-picked { outline: none; }
 .review-item__question .review-chosen {
   position: relative; outline: 5px solid var(--no); outline-offset: 2px; background: #ffe3e3;
@@ -1028,4 +1046,32 @@ button { font-family: inherit; cursor: pointer; border: none; }
 }
 .review-item__why .emoji-img, .why-pic .emoji-img { width: 1.5em; height: 1.5em; vertical-align: middle; }
 
-#screen-play { padding-bottom: 100px; } /* chừa chỗ cho bạn đồng hành */
+/* chừa chỗ cho bạn đồng hành + bóng nói 2 dòng (~170px) để không che nội dung */
+#screen-play { padding-bottom: 180px; }
+/* game cuộn tới lời giải thích: dừng phía trên bạn đồng hành, không sát đáy */
+.practice-feedback { scroll-margin-bottom: 180px; }
+
+/* ---------- Môn Tiếng Việt (js/vi.js) ---------- */
+/* chữ cái to (Mẫu giáo: "Hình nào có chữ này?") */
+.vi-big-letter {
+  font-size: clamp(90px, 28vw, 150px); font-weight: 900; line-height: 1;
+  color: #e8590c; margin: 4px 0 8px;
+}
+/* 3 chữ cái lựa chọn: xếp 1 hàng, ô vuông to */
+.match-options.vi-letters { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.vi-letter-option {
+  flex: 0 0 auto; width: clamp(84px, 24vw, 120px); aspect-ratio: 1;
+  font-size: clamp(48px, 14vw, 72px); line-height: 1; padding: 0;
+}
+/* từ có chỗ trống (âm/vần còn thiếu) */
+.vi-blank {
+  display: inline-block; min-width: 1.2em; margin: 0 2px; padding: 0 6px;
+  border-radius: 12px; border: 4px dashed #ffb703; color: #b08400;
+}
+/* chữ được tô đậm trong lời giải thích */
+.vi-mark { color: #e8590c; }
+.match-options.vi-words .match-option { font-size: 30px; }
+/* Tiếng Việt Lớp 2: câu, cụm từ, lựa chọn là cả câu */
+.vi-sentence { font-size: 26px; font-weight: 700; line-height: 1.5; margin: 8px 0 12px; }
+.vi-phrase { font-size: clamp(30px, 8vw, 44px); }
+.match-options.vi-sentences .match-option { font-size: 22px; line-height: 1.35; text-align: left; }

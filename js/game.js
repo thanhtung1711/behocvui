@@ -1,10 +1,13 @@
 /* =========================================================================
    ENGINE + UI — dùng chung cho mọi môn/cấp/chủ đề. KHÔNG chứa nội dung.
-   Game "Bé Học Vui" có 2 môn (SUBJECTS bên dưới):
+   Game "Bé Học Vui" có 3 môn (SUBJECTS bên dưới):
      - Tiếng Anh: nội dung ở js/data.js (window.GAME_DATA), kiểu hỏi ở file này.
      - Toán: nội dung ở js/math-data.js (window.MATH_DATA), sinh đề + vẽ câu
-       hỏi ở js/math.js (window.MathEngine). File này lo phần chung: hồ sơ bé,
-       chọn môn/cấp/chủ đề/bộ đề, làm bài, nộp bài, sao, lưu điểm.
+       hỏi ở js/math.js (window.MathEngine).
+     - Tiếng Việt: nội dung ở js/vi-data.js (window.VIET_DATA), sinh đề + vẽ
+       câu hỏi ở js/vi.js (window.VietEngine).
+   File này lo phần chung: hồ sơ bé, chọn môn/cấp/chủ đề/bộ đề, làm bài,
+   nộp bài, sao, lưu điểm.
    -------------------------------------------------------------------------
    Mỗi chủ đề = 1 NGÂN HÀNG CÂU HỎI (mỗi từ × mỗi kiểu hỏi), chia cố định
    thành các BỘ ĐỀ 10 câu. Các kiểu hỏi: xem mục "MÀN 4" bên dưới.
@@ -18,7 +21,7 @@
    rồi khai báo mechanic tương ứng trong data.js.
    -------------------------------------------------------------------------
    Thuật ngữ dùng trong code:
-     subjectKey: môn đang học, "english" | "math"
+     subjectKey: môn đang học, "english" | "math" | "viet"
      levelKey  : khoá của cấp trong dữ liệu của môn, vd "mau-giao", "lop-3"
      topicKey  : khoá của chủ đề trong level.topics, vd "animals"
      item      : 1 từ cần học { word, emoji, hint }
@@ -68,19 +71,30 @@
   const GAME_DATA = /** @type {any} */ (window).GAME_DATA || {};
   /** @type {GameData} */
   const MATH_DATA = /** @type {any} */ (window).MATH_DATA || {};
+  /** @type {GameData} */
+  const VIET_DATA = /** @type {any} */ (window).VIET_DATA || {};
   /** Engine môn Toán (js/math.js) @type {any} */
   const MathEngine = /** @type {any} */ (window).MathEngine;
+  /** Engine môn Tiếng Việt (js/vi.js) @type {any} */
+  const VietEngine = /** @type {any} */ (window).VietEngine;
 
   /* ---------- Các môn học ----------
      data  : dữ liệu cấp/chủ đề của môn
      lang  : giọng đọc
      storagePrefix : chèn vào khoá localStorage để sao/tiến độ mỗi môn tách riêng
-                     (Tiếng Anh để trống → giữ nguyên khoá cũ, không mất sao) */
+                     (Tiếng Anh để trống → giữ nguyên khoá cũ, không mất sao)
+     engine        : môn có engine riêng (buildBank + render) — Toán, Tiếng Việt;
+                     không có = kiểu hỏi Tiếng Anh trong file này
+     audioDir      : thư mục giọng thu sẵn cho câu/từ engine đọc to (assets/audio/vi/…)
+     challenges    : tên biến chứa "Thử thách cùng bố mẹ" ({ byTopic, byType, general }) */
   /** @type {Record<string, { label: string, icon: string, color: string, data: GameData,
-   *          lang: string, storagePrefix: string }>} */
+   *          lang: string, storagePrefix: string, engine?: any, audioDir?: string, challenges?: string }>} */
   const SUBJECTS = {
-    english: { label: "Tiếng Anh", icon: "🔤", color: "#4dabf7", data: GAME_DATA, lang: "en-US", storagePrefix: "" },
-    math:    { label: "Toán",      icon: "🔢", color: "#51cf66", data: MATH_DATA, lang: "vi-VN", storagePrefix: "math:" }
+    english: { label: "Tiếng Anh",  icon: "🔤", color: "#4dabf7", data: GAME_DATA, lang: "en-US", storagePrefix: "" },
+    math:    { label: "Toán",       icon: "🔢", color: "#51cf66", data: MATH_DATA, lang: "vi-VN", storagePrefix: "math:",
+               engine: MathEngine, audioDir: "questions", challenges: "MATH_CHALLENGES" },
+    viet:    { label: "Tiếng Việt", icon: "📖", color: "#ff922b", data: VIET_DATA, lang: "vi-VN", storagePrefix: "vi:",
+               engine: VietEngine, audioDir: "tieng-viet", challenges: "VIET_CHALLENGES" }
   };
 
   /* ---------- Cấu hình độ khó ---------- */
@@ -175,17 +189,18 @@
   }
 
   /**
-   * Recorded Vietnamese voice for a Math question (only fixed questions were
-   * recorded; others fall back to the browser voice). Name = text without
-   * accents (≤ 60 chars) + 4 hex digits of the hash of the exact text, because
-   * removing accents can make 2 questions look the same (dứa / dừa).
-   * @param {string} text @returns {string}
+   * Recorded Vietnamese voice for a Math question / a Vietnamese word (only
+   * fixed texts are recorded; others fall back to the browser voice).
+   * Name = text without accents (≤ 60 chars) + 4 hex digits of the hash of the
+   * exact text, because removing accents can make 2 texts look the same
+   * (dứa / dừa, cá / ca).
+   * @param {string} text @param {string} [dir] folder in assets/audio/vi/ @returns {string}
    */
-  function mathQuestionAudioPath(text) {
+  function viAudioPath(text, dir = "questions") {
     let name = audioFileName(text);
     if (name.length > 60) name = name.slice(0, 60).replace(/-[^-]*$/, "");
     const tag = (hashText(text.trim()) % 65536).toString(16).padStart(4, "0");
-    return `assets/audio/vi/questions/${name}-${tag}.mp3`;
+    return `assets/audio/vi/${dir}/${name}-${tag}.mp3`;
   }
 
   function stopAudio() {
@@ -828,7 +843,8 @@
   /** @param {string} levelKey @param {string} topicKey @returns {Question[]} */
   function buildQuestionBank(levelKey, topicKey) {
     const topic = subjectData()[levelKey].topics[topicKey];
-    if (state.subjectKey === "math") return MathEngine.buildBank(topic);
+    const engine = SUBJECTS[state.subjectKey].engine;
+    if (engine) return engine.buildBank(topic);
     /** @type {Question[]} */
     const bank = [];
     questionTypesOf(levelKey, topicKey).forEach((type) => {
@@ -979,7 +995,7 @@
   }
 
   /* -------- Ôn câu sai --------
-     wrong:<profileId>:[math:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
+     wrong:<profileId>:[math:|vi:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
      Câu sai (lần chọn đầu) được thêm vào; làm đúng ở bất kỳ đâu thì bỏ ra.
      "Ôn câu sai" = tối đa SET_SIZE câu trong danh sách, không tính sao/điểm. */
   /** @returns {string} */
@@ -1076,19 +1092,20 @@
 
   /* -------- Thử thách cùng bố mẹ (màn Kết quả) --------
      Nội dung: ENGLISH_CHALLENGES (data.js), MATH_CHALLENGES (math-data.js),
-     hoặc `challenges` riêng của chủ đề. */
+     VIET_CHALLENGES (vi-data.js), hoặc `challenges` riêng của chủ đề. */
   /** @returns {string} */
   function pickChallenge() {
     const topic = /** @type {any} */ (currentTopic());
     /** @param {string[]} list */
     const pick = (list) => list[Math.floor(Math.random() * list.length)] || "";
     if (Array.isArray(topic.challenges) && topic.challenges.length) return pick(topic.challenges);
-    if (state.subjectKey === "math") {
-      const challenges = /** @type {any} */ (window).MATH_CHALLENGES || { general: [], byType: {}, byTopic: {} };
+    const challengesName = currentSubject().challenges;
+    if (challengesName) {
+      const challenges = /** @type {any} */ (window)[challengesName] || { general: [], byType: {}, byTopic: {} };
       const ownChallenges = (challenges.byTopic || {})[state.levelKey + "/" + state.topicKey];
       if (ownChallenges && ownChallenges.length) return pick(ownChallenges);
       const firstType = (topic.questionTypes || [])[0];
-      return pick((challenges.byType[firstType] || []).concat(challenges.general));
+      return pick(((challenges.byType || {})[firstType] || []).concat(challenges.general || []));
     }
     const items = shuffle((topic.items || []).slice()).slice(0, 3);
     if (!items.length) return "";
@@ -1161,7 +1178,7 @@
     const question = state.questions[state.questionIndex];
     const item = question.item;
 
-    if (state.subjectKey === "math") return renderMathQuestion(question);
+    if (currentSubject().engine) return renderEngineQuestion(question);
 
     // nút loa: nghe lại từ hiện tại (câu điền từ: đọc câu, bỏ qua chỗ trống)
     findOne("#btn-listen").onclick = question.sentence
@@ -1195,17 +1212,20 @@
     }
   }
 
-  // Môn Toán: js/math.js vẽ câu hỏi, trả về câu đọc to (nút loa đọc lại câu đó)
+  // Môn Toán (js/math.js), Tiếng Việt (js/vi.js): engine vẽ câu hỏi, trả về
+  // câu đọc to (nút loa đọc lại câu đó). Có file thu sẵn thì phát file.
   /** @param {Question} question */
-  function renderMathQuestion(question) {
+  function renderEngineQuestion(question) {
+    const subject = currentSubject();
     const playArea = findOne("#play-area");
     playArea.innerHTML = "";
-    const spokenText = MathEngine.render(question, currentTopic(), playArea, {
-      shuffle, emojiHtml, speak, answerQuestion
+    /** @param {string} text */
+    const say = (text) => speak(text, undefined, text ? viAudioPath(text, subject.audioDir) : null);
+    const spokenText = subject.engine.render(question, currentTopic(), playArea, {
+      shuffle, emojiHtml, speak: say, answerQuestion
     });
-    const audioPath = spokenText ? mathQuestionAudioPath(spokenText) : null;
-    findOne("#btn-listen").onclick = () => speak(spokenText, undefined, audioPath);
-    setTimeout(() => speak(spokenText, undefined, audioPath), 250);
+    findOne("#btn-listen").onclick = () => say(spokenText);
+    setTimeout(() => say(spokenText), 250);
   }
 
   /**

@@ -16,6 +16,8 @@
   1f4d2, 1f944, 23f1, 1f6e2, 1fa99, 1f3af, 1f4cd, 1f967`). Cùng nguồn, giấy phép MIT.
 - Bổ sung cho Toán (2026-12-21, thêm câu chủ đề ít câu): 🐓 🍱 🌇 🌃 🧻 (`1f413,
   1f371, 1f307, 1f303, 1f9fb`). Cùng nguồn, giấy phép MIT.
+- Bổ sung cho môn Tiếng Việt (2026-12-22): 🌶️ 🌽 🍄 🍆 🎀 🔋 🥑 🦴 🩴 🪭 (`1f336,
+  1f33d, 1f344, 1f346, 1f380, 1f50b, 1f951, 1f9b4, 1fa74, 1faad`). Cùng nguồn, giấy phép MIT.
 
 ## Hình vẽ riêng — `images/clipart/`
 Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js`).
@@ -49,4 +51,7 @@ Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js
 - `audio/en/sentences/<câu>.mp3`: câu điền từ Lớp 3–5 (chỗ trống đọc thành
   ngắt nghỉ), cùng giọng. Tên file = câu viết thường, `___` → `blank`
   (vd `touch-your-blank.mp3`), dài quá 60 ký tự thì cắt bớt.
+- `audio/vi/tieng-viet/<từ bỏ dấu>-<4 số hex>.mp3`: môn Tiếng Việt (tên chữ
+  cái, câu "Hình nào có chữ …?", từ Mẫu giáo + Lớp 1; cụm từ, câu Lớp 2), cùng Vbee, giọng
+  **HN - Ngọc Huyền** (`hn_female_ngochuyen_full_48k-fhg`), tốc độ 1x (2026-12-22).
 - Dùng theo điều khoản tài khoản Vbee của người dùng.

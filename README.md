@@ -18,18 +18,20 @@ Rồi mở http://localhost:8080 trong trình duyệt.
 ## Chơi thế nào
 
 1. Chọn **bé** (mỗi bé lưu sao riêng).
-2. Chọn **môn**: Tiếng Anh hoặc Toán.
+2. Chọn **môn**: Tiếng Anh, Toán hoặc Tiếng Việt.
 3. Chọn **cấp lớp**, rồi chọn **chủ đề** (Toán: theo từng bài trong sách).
 4. Chơi 10 câu:
    - **Tiếng Anh:** nhìn hình chọn từ, nghe chọn hình, xếp chữ, ghép tranh…
    - **Toán:** đếm, so sánh, cộng trừ, hình, vị trí, đo độ dài, xem giờ…
+   - **Tiếng Việt:** nhận mặt chữ cái (Mẫu giáo), âm – vần – dấu thanh (Lớp 1), chính tả – từ loại – kiểu câu – dấu câu (Lớp 2)…
 5. Hoàn thành lượt → nhận sao ⭐ (lưu lại trong máy).
 
 Bấm 🔊 để nghe lại từ / câu hỏi bất cứ lúc nào.
 
 ## Thêm nội dung mới
 
-Chỉ cần sửa **`js/data.js`** (Tiếng Anh) hoặc **`js/math-data.js`** (Toán) —
+Chỉ cần sửa **`js/data.js`** (Tiếng Anh), **`js/math-data.js`** (Toán) hoặc
+**`js/vi-data.js`** (Tiếng Việt) —
 xem hướng dẫn trong comment đầu mỗi file. Không cần đụng tới code game.
 
 ## Cấu trúc
