@@ -1115,7 +1115,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: clamp(64px, 17.5vw, 104px); min-height: 88px; font-size: clamp(36px, 10vw, 54px);
 }
-.kp-step .kp-name { font-size: 15px; }
+.kp-step .kp-name { font-size: 15px; padding: 0 5px; }
 .kp-step--blank, .kp-step--slot { outline: 4px dashed #ced4da; outline-offset: -4px; border-radius: 18px; background: #f8f9fa; }
 .kp-step--blank { color: #e8590c; font-weight: 900; }
 .kp-step--slot .kp-tile { width: 100%; padding: 2px 0; border-width: 0; background: none; font-size: inherit; }

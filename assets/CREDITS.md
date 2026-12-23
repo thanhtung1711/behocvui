@@ -18,7 +18,8 @@
   1f371, 1f307, 1f303, 1f9fb`). Cùng nguồn, giấy phép MIT.
 - Bổ sung cho môn Tiếng Việt (2026-12-22): 🌶️ 🌽 🍄 🍆 🎀 🔋 🥑 🦴 🩴 🪭 (`1f336,
   1f33d, 1f344, 1f346, 1f380, 1f50b, 1f951, 1f9b4, 1fa74, 1faad`). Cùng nguồn, giấy phép MIT.
-- Bổ sung cho môn Khám phá (2026-12-23): 🦅 🐛 (`1f985, 1f41b`).
+- Bổ sung cho môn Khám phá (2026-12-23): 🦅 🐛 🔪 🔌 🗑️ 🌵 🟢 🔴 🟡 (`1f985,
+  1f41b, 1f52a, 1f50c, 1f5d1, 1f335, 1f7e2, 1f534, 1f7e1`). Cùng nguồn, giấy phép MIT.
 
 ## Thư viện 3D — `lib/`
 - **three.js** bản **r159** (`lib/three.min.js`), dùng để vẽ bạn đồng hành
