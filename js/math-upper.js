@@ -218,6 +218,20 @@
         default: return "";
       }
     }
+    /** Hình hộp, hình lập phương: khối 3D xoay được (js/solid3d.js), có ghi kích thước.
+     *  @param {Problem} p @param {string} unit
+     *  @param {string} [highlight] "lateral" = tô 4 mặt bên, "total" = tô cả 6 mặt (dùng trong lời giải thích) */
+    function solidFigureHtml(p, unit, highlight) {
+      const dims = p.shape === "box" ? p.values.join(",") : "1,1,1";
+      if (highlight) {
+        return '<span class="solid3d solid3d--mid" data-solid3d="' + p.shape + '" data-dims="' + dims +
+          '" data-highlight="' + highlight + '"></span>';
+      }
+      // hình phẳng cũ nằm bên trong: máy không chạy được 3D thì vẫn hiện hình này
+      return '<span class="solid3d solid3d--wide has-fallback" data-solid3d="' + p.shape + '" data-dims="' + dims +
+        '" data-labels="' + p.values.map((/** @type {number} */ n) => formatDecimal(n) + " " + unit).join("|") + '">' +
+        figureSvg(p, unit) + "</span>";
+    }
     // Tên hình + câu hỏi cho kiểu "formula"
     /** @type {Record<string, string>} */
     const FIGURE_NAMES = {
@@ -1581,12 +1595,14 @@
         const what = ASK_NAMES[p.ask] + " " + FIGURE_NAMES[p.shape];
         const prompt = capitalize(what) + " là:";
         const card = makeCard(playArea, escapeHtml(prompt));
-        addBlock(card, figureSvg(p, unit), "q-figure q-figure--wide");
+        const isSolid = p.shape === "box" || p.shape === "cube";
+        addBlock(card, isSolid ? solidFigureHtml(p, unit) : figureSvg(p, unit), "q-figure q-figure--wide");
         const choices = threeChoices(answer, wrongs.concat([clean(answer + (answer > 20 ? 10 : 2)), clean(answer * 2)]).filter((n) => n > 0));
         const [formula, calc, notes] = figureFormula(p.shape, p.ask, p.values);
         addChoices(card, choices.map((n) => ({ value: n, html: '<span class="num-choice">' + formatDecimal(n) + " " + powerUnit + "</span>" })), answer, {
           sayWhenCorrect: capitalize(what) + " là " + sayText(formatDecimal(answer)) + " " + powerSay,
-          explain: (/** @type {number} */ chosen) => formula + ".<br>" + capitalize(what) + ": " + calc + " = <b>" + formatDecimal(answer) + " " +
+          explain: (/** @type {number} */ chosen) => (isSolid && (p.ask === "lateral" || p.ask === "total") ? solidFigureHtml(p, unit, p.ask) : "") +
+            formula + ".<br>" + capitalize(what) + ": " + calc + " = <b>" + formatDecimal(answer) + " " +
             powerUnit + "</b>." + chosenSays(formatDecimal(chosen) + " " + powerUnit,
             chosen === wrongs[0] ? notes[0] : chosen === wrongs[1] ? notes[1] : "")
         });

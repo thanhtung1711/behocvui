@@ -4,13 +4,15 @@
    (assets/lib/three.min.js, MIT). No model file, so it works from file://.
 
    window.Buddy3D:
-     mount(container)  put the bee's canvas inside `container`; loads three.js
+     mount(container)  put the bee's canvas inside `container` (there is one
+                       bee: it moves between the play screen and the Results
+                       screen); loads three.js
                        on first use. Returns a Promise<boolean> (false = this
                        device cannot show it → the caller keeps the emoji).
-     react(mood)       "happy" | "think" | "nod" | "wave" | ""
+     react(mood)       "happy" | "think" | "nod" | "wave" | "celebrate" | ""
                        Dragging the bee sideways turns it; a moment after the
                        finger lifts it turns back to face the child.
-     snapshot()        PNG data URL of the bee facing front ("" if not ready)
+     loadThree()       Promise<boolean>; shared with js/solid3d.js
    ========================================================================= */
 (function () {
   "use strict";
@@ -19,7 +21,7 @@
   const HOVER_Y = 1.55;
   const ARM_REST = 0.5;
   /** Seconds each reaction lasts. */
-  const ACTIONS = { happy: 1.5, think: 1.5, nod: 0.8, wave: 1.5 };
+  const ACTIONS = { happy: 1.5, think: 1.5, nod: 0.8, wave: 1.5, celebrate: 2.6 };
 
   const reducedMotion = Boolean(
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -232,6 +234,14 @@
       spin = easeInOut(p) * Math.PI * 2;
       armLeft = armRight = ARM_REST + up * 2.1;
       reachLeft = reachRight = up * 0.6;
+    } else if (name === "celebrate") {
+      // 3 stars: two hops, two full turns, arms up
+      const up = Math.min(1, swell * 2.5);
+      y += Math.abs(Math.sin(p * Math.PI * 2)) * 0.4;
+      spin = easeInOut(p) * Math.PI * 4;
+      armLeft = armRight = ARM_REST + up * 2.1;
+      reachLeft = reachRight = up * 0.6;
+      flap = 55;
     } else if (name === "think") {
       y -= swell * 0.2;
       headZ = swell * 0.32;
@@ -322,15 +332,5 @@
       : null;
   }
 
-  function snapshot() {
-    if (!bee || !bee.width) return "";
-    const dragTurn = turn;
-    turn = 0; // the picture always faces front
-    pose(0.5, "", 0);
-    turn = dragTurn;
-    bee.renderer.render(bee.scene, bee.camera);
-    try { return bee.renderer.domElement.toDataURL("image/png"); } catch (error) { return ""; }
-  }
-
-  /** @type {any} */ (window).Buddy3D = { mount, react, snapshot };
+  /** @type {any} */ (window).Buddy3D = { mount, react, loadThree };
 })();

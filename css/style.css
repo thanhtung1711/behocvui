@@ -606,7 +606,9 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .result-buddy { display: flex; align-items: center; gap: 12px; justify-content: center; }
 .result-buddy__face { font-size: 56px; line-height: 1; }
 .result-buddy__face .emoji-img { width: 64px; height: 64px; }
-.result-buddy__bee { display: block; height: 84px; width: auto; }
+.result-buddy__bee { display: none; width: 92px; height: 108px; cursor: pointer; }
+.result-buddy__face.is-3d .result-buddy__bee { display: block; }
+.result-buddy__face.is-3d .result-buddy__avatar { display: none; }
 .result-buddy__text {
   position: relative; padding: 12px 16px; background: #fff; border-radius: 18px;
   box-shadow: var(--shadow); font-size: 18px; font-weight: 700; text-align: left; max-width: 460px;
@@ -622,8 +624,21 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .result-card--rest { background: #e7f5ff; border-color: #a5d8ff; font-weight: 700; }
 .result-card--challenge { background: #f3f0ff; border-color: #d0bfff; }
 .result-stickers { display: flex; gap: 14px; justify-content: center; }
-.result-sticker { font-size: 64px; animation: pop 0.6s ease; }
+/* Nhãn dán mới: thẻ úp mặt "?" rồi lật ra (CSS 3D) */
+.result-sticker { font-size: 64px; perspective: 600px; }
 .result-sticker .emoji-img { width: 80px; height: 80px; }
+.result-sticker__card {
+  position: relative; display: block; width: 104px; height: 104px;
+  transform-style: preserve-3d; animation: sticker-flip 0.8s cubic-bezier(.3, 1.4, .5, 1) var(--flip-delay, 0.6s) both;
+}
+.result-sticker__front, .result-sticker__back {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 20px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: var(--shadow);
+}
+.result-sticker__front { background: #fff; }
+.result-sticker__back { background: linear-gradient(135deg, #9775fa, #5f3dc4); color: #fff; font-weight: 800; transform: rotateY(180deg); }
+@keyframes sticker-flip { from { transform: rotateY(180deg); } to { transform: rotateY(0); } }
+@media (prefers-reduced-motion: reduce) { .result-sticker__card { animation: none; } }
 
 /* ---------- Thẻ "Ôn câu sai" ---------- */
 .set-card--review { background: #fff0f6; border: 3px solid #fcc2d7; }
@@ -696,6 +711,16 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .q-big-number { font-size: 1.8em; color: #e8590c; vertical-align: -0.1em; }
 .q-figure { margin: 10px auto 4px; }
 .q-figure--row { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+/* Khối 3D xoay được (js/solid3d.js vẽ vào ô giữ chỗ). Chưa vẽ được thì ô ẩn,
+   trừ ô có hình phẳng dự phòng bên trong (.has-fallback) */
+.solid3d { display: none; }
+.solid3d.is-ready { display: block; width: 88px; height: 88px; margin: 0 auto 4px; }
+.solid3d.has-fallback { display: block; }
+.solid3d.has-fallback.is-ready > :not(.solid3d__canvas) { display: none; }
+.solid3d--prompt.is-ready { width: 150px; height: 150px; }
+.solid3d--mid.is-ready { width: 170px; height: 140px; margin-bottom: 8px; }
+.solid3d--wide.is-ready { width: clamp(240px, 78vw, 380px); height: clamp(190px, 58vw, 270px); }
+.solid3d__canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .q-figure--shape .shape-svg { width: clamp(130px, 38vw, 200px); height: auto; }
 .q-figure--clock .clock-svg { width: clamp(160px, 46vw, 230px); height: auto; }
 .q-figure--scene .scene { width: clamp(200px, 60vw, 300px); margin: 0 auto; }

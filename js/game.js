@@ -367,7 +367,7 @@
   /* ---------- Bạn đồng hành ở góc màn chơi: Bé Ong 3D (js/buddy3d.js) ----------
      Máy không chạy được 3D (không có WebGL, thiếu file three.js) thì hiện
      hình đại diện của bé như trước. */
-  /** @type {{ mount: (box: HTMLElement) => Promise<boolean>, react: (mood: string) => void, snapshot: () => string } | undefined} */
+  /** @type {{ mount: (box: HTMLElement) => Promise<boolean>, react: (mood: string) => void } | undefined} */
   const buddy3d = /** @type {any} */ (window).Buddy3D;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let buddyTimer;
@@ -398,7 +398,13 @@
   }
   // Bé bấm vào ong → ong vẫy tay + nói 1 câu (không liên quan đúng/sai)
   const BUDDY_TAP_LINES = ["Chào bé!", "Cố lên nhé!", "Tớ ở đây nè!"];
-  findOne("#buddy-3d").addEventListener("click", () => {
+  findOne("#buddy-3d").addEventListener("click", (event) => {
+    // Ong đang che 1 nút của câu hỏi (màn nhỏ) → coi như bé bấm nút đó, ong không giành lượt bấm
+    const under = document.elementsFromPoint(event.clientX, event.clientY).find((el) => !findOne("#buddy").contains(el));
+    if (under && under.closest("#play-area, #practice-feedback")) {
+      /** @type {HTMLElement} */ (under).click();
+      return;
+    }
     playSound("tap");
     buddyReact("wave", BUDDY_TAP_LINES[Math.floor(Math.random() * BUDDY_TAP_LINES.length)]);
   });
@@ -2185,12 +2191,18 @@
     if (profile) {
       const buddyLine = document.createElement("div");
       buddyLine.className = "result-buddy";
-      buddyLine.innerHTML = '<span class="result-buddy__face"></span><span class="result-buddy__text"></span>';
-      const beeImage = buddy3d ? buddy3d.snapshot() : "";
-      if (beeImage) {
-        findOne(".result-buddy__face", buddyLine).innerHTML = '<img class="result-buddy__bee" alt="" src="' + beeImage + '">';
-      } else {
-        setEmoji(findOne(".result-buddy__face", buddyLine), profile.avatar);
+      buddyLine.innerHTML = '<span class="result-buddy__face"><span class="result-buddy__avatar"></span>' +
+        '<span class="result-buddy__bee"></span></span><span class="result-buddy__text"></span>';
+      setEmoji(findOne(".result-buddy__avatar", buddyLine), profile.avatar);
+      if (buddy3d) {
+        // Bé Ong bay sang màn Kết quả, mừng theo số sao (máy không có 3D: giữ hình đại diện)
+        const beeBox = findOne(".result-buddy__bee", buddyLine);
+        const beeMood = earnedStars === 3 ? "celebrate" : earnedStars === 2 ? "happy" : "wave";
+        buddy3d.mount(beeBox).then((ready) => {
+          findOne(".result-buddy__face", buddyLine).classList.toggle("is-3d", ready);
+          if (ready) setTimeout(() => buddy3d.react(beeMood), 500);
+        });
+        beeBox.addEventListener("click", () => buddy3d.react("wave"));
       }
       findOne(".result-buddy__text", buddyLine).textContent = BUDDY_RESULT_LINES[earnedStars] || BUDDY_RESULT_LINES[1];
       extras.appendChild(buddyLine);
@@ -2199,7 +2211,10 @@
       const stickerBox = document.createElement("div");
       stickerBox.className = "result-card result-card--sticker";
       stickerBox.innerHTML = '<div class="result-card__title">' + emojiHtml("🎁") + " Bé nhận được nhãn dán mới!</div>" +
-        '<div class="result-stickers">' + newStickers.map((emoji) => '<span class="result-sticker">' + emojiHtml(emoji) + "</span>").join("") + "</div>" +
+        // thẻ úp mặt "?" rồi lật ra nhãn dán (CSS 3D, thẻ sau lật trễ hơn thẻ trước)
+        '<div class="result-stickers">' + newStickers.map((emoji, index) =>
+          '<span class="result-sticker" style="--flip-delay: ' + (0.6 + index * 0.5) + 's"><span class="result-sticker__card">' +
+          '<span class="result-sticker__back">?</span><span class="result-sticker__front">' + emojiHtml(emoji) + "</span></span></span>").join("") + "</div>" +
         '<button type="button" class="btn-secondary result-card__btn">📒 Xem bộ sưu tập</button>';
       findOne(".result-card__btn", stickerBox).addEventListener("click", renderAlbum);
       extras.appendChild(stickerBox);

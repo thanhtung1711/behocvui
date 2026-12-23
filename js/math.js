@@ -446,6 +446,17 @@
   }
 
   const SHAPE_COLORS = ["#ff6b6b", "#4dabf7", "#51cf66", "#fcc419", "#cc5de8", "#ff922b"];
+  /** Tên khối → hình 3D xoay được do js/solid3d.js vẽ @type {Record<string, string>} */
+  const SOLID_KINDS = {
+    "khối lập phương": "cube", "khối vuông": "cube", "khối hộp chữ nhật": "box", "khối chữ nhật": "box",
+    "khối trụ": "cylinder", "khối cầu": "sphere"
+  };
+  /** Ô giữ chỗ cho khối 3D (máy không chạy được 3D thì ô này ẩn, câu hỏi vẫn như cũ)
+   *  @param {string} name tên khối @param {string} [extraClass] */
+  function solid3dHtml(name, extraClass) {
+    const kind = SOLID_KINDS[name];
+    return kind ? '<span class="solid3d' + (extraClass ? " " + extraClass : "") + '" data-solid3d="' + kind + '"></span>' : "";
+  }
   // Extra wrong answers for "what solid is this?" when a topic has fewer than 3 solids
   const SOLID_NAMES = ["khối lập phương", "khối hộp chữ nhật", "khối trụ", "khối cầu"];
   /** Hình phẳng vẽ SVG @param {string} shape @param {string} color @returns {string} */
@@ -1153,6 +1164,7 @@
       if (p.ask === "pick") {
         const prompt = "Đồ vật nào có dạng " + item.name + "?";
         const card = makeCard(playArea, escapeHtml(prompt));
+        addBlock(card, solid3dHtml(item.name, "solid3d--prompt"), "q-figure");
         const otherExamples = ui.shuffle([].concat(...others.map((/** @type {any} */ other) => other.examples)));
         const correctExample = p.example || pickOne(item.examples);
         addChoices(card, [{ value: "yes", html: ui.emojiHtml(correctExample) }].concat(
@@ -1161,7 +1173,7 @@
           explain: (chosen) => {
             const example = String(chosen).slice(3);
             const picked = others.find((/** @type {any} */ other) => other.examples.includes(example));
-            return capitalize(item.name) + " " + (SOLID_FACTS[item.name] || "") + ": " + ui.emojiHtml(correctExample) +
+            return solid3dHtml(item.name) + capitalize(item.name) + " " + (SOLID_FACTS[item.name] || "") + ": " + ui.emojiHtml(correctExample) +
               " có dạng <b>" + item.name + "</b>." + (picked ? " Còn " + ui.emojiHtml(example) + " có dạng " + picked.name +
               " — " + (SOLID_FACTS[picked.name] || "") + "." : "");
           } });
@@ -1174,9 +1186,9 @@
       const wrongNames = ui.shuffle(others.map((/** @type {any} */ other) => other.name)).concat(
         ui.shuffle(SOLID_NAMES.filter((name) => name !== item.name && !others.some((/** @type {any} */ other) => other.name === name))));
       addChoices(card, [item.name].concat(wrongNames.slice(0, 2)).map((name) =>
-        ({ value: name, html: escapeHtml(capitalize(name)) })),
+        ({ value: name, html: solid3dHtml(name) + escapeHtml(capitalize(name)) })),
       item.name, { sayWhenCorrect: capitalize(item.name),
-        explain: (chosen) => ui.emojiHtml(p.example) + " có dạng <b>" + item.name + "</b>: " + (SOLID_FACTS[item.name] || "") +
+        explain: (chosen) => solid3dHtml(item.name) + ui.emojiHtml(p.example) + " có dạng <b>" + item.name + "</b>: " + (SOLID_FACTS[item.name] || "") +
           ". Còn " + chosen + " thì " + (SOLID_FACTS[chosen] || "khác") + "." });
       return prompt;
     },
