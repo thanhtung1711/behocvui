@@ -22,7 +22,7 @@
   1f41b, 1f52a, 1f50c, 1f5d1, 1f335, 1f7e2, 1f534, 1f7e1`). Cùng nguồn, giấy phép MIT.
 - Khám phá Lớp 2 (2026-12-23), cùng nguồn, MIT: `1f30b, 1f324, 1f32a, 1f334, 1f341,
   1f377, 1f3f9, 1f6ac, 1f6bd, 1f6df, 1f99f, 1f9f4, 1fa93, 1fab3, 1fab7, 1fac1`.
-  Lớp 3: `1f3fa, 1f620, 1f956, 1fab5`. Cờ Việt Nam `1f1fb-1f1f3.svg`: tự vẽ (Fluent không có hình cờ).
+  Lớp 3: `1f3fa, 1f620, 1f956, 1fab5`. Lớp 4: `1f9f1`. Cờ Việt Nam `1f1fb-1f1f3.svg`: tự vẽ (Fluent không có hình cờ).
 
 ## Thư viện 3D — `lib/`
 - **three.js** bản **r159** (`lib/three.min.js`), dùng để vẽ bạn đồng hành
