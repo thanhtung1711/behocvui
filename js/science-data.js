@@ -4651,7 +4651,7 @@
               why: "Gọi 111 miễn phí, cả ngày lẫn đêm." },
             { q: "Cơ thể em là của ai?", answer: "Của chính em", wrong: ["Của người lớn tuổi hơn", "Của bạn bè"],
               why: "Em có quyền từ chối đụng chạm mà em không muốn." },
-            { q: "Người quen, họ hàng đụng chạm làm em khó chịu, em có được nói Không không?", answer: "Được, với bất kì ai", wrong: ["Không, vì là người quen", "Chỉ được nói với người lạ"],
+            { q: "Người quen, họ hàng đụng chạm làm em khó chịu, em có được từ chối không?", answer: "Được, với bất kì ai", wrong: ["Không, vì là người quen", "Chỉ được từ chối người lạ"],
               why: "Người làm hại trẻ em có thể là người quen." },
             { q: "Có người cho tiền và bảo em giữ bí mật một việc làm em sợ, em làm gì?", answer: "Không nhận, kể ngay với bố mẹ", wrong: ["Nhận và giữ kín", "Kể với bạn trên mạng"],
               why: "Bí mật làm em sợ thì phải nói ra." },
