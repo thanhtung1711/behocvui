@@ -120,6 +120,14 @@
 
   /* ---------- Vẽ câu hỏi ---------- */
   /** @type {Record<string, (playArea: HTMLElement, p: any, topic: any) => string>} */
+  /** Ô giữ chỗ quả địa cầu 3D (js/solid3d.js tự vẽ vào)
+   *  @param {string} figure "globe" hoặc "globe-<equator|vietnam|zones|daynight>"
+   *  @param {string} sizeClass @param {string} fallbackHtml */
+  function globeHtml(figure, sizeClass, fallbackHtml) {
+    return '<span class="solid3d ' + sizeClass + '" data-solid3d="globe" data-highlight="' +
+      escapeHtml(figure.replace(/^globe-?/, "")) + '">' + fallbackHtml + "</span>";
+  }
+
   const RENDERERS = {
     "pick": (playArea, p, topic) => {
       const card = makeCard(playArea, p.pick.q);
@@ -142,10 +150,17 @@
     },
 
     "quiz": (playArea, p) => {
-      const { q, emoji, answer, wrong, why } = p.quiz;
+      const { q, emoji, answer, wrong, why, figure, whyFigure } = p.quiz;
       const card = makeCard(playArea, q);
-      if (emoji) card.appendChild(element("div", "q-emoji q-emoji--small", ui.emojiHtml(emoji)));
-      addChoices(card, [answer].concat(wrong), answer, escapeHtml, false, () => escapeHtml(why));
+      if (figure) {
+        // quả địa cầu xoay được; máy không có 3D thì hiện ảnh emoji bên trong
+        card.appendChild(element("div", "q-figure", globeHtml(figure, "solid3d--prompt has-fallback",
+          '<span class="q-emoji q-emoji--small">' + ui.emojiHtml(emoji || "🌍") + "</span>")));
+      } else if (emoji) {
+        card.appendChild(element("div", "q-emoji q-emoji--small", ui.emojiHtml(emoji)));
+      }
+      addChoices(card, [answer].concat(wrong), answer, escapeHtml, false, () =>
+        (whyFigure ? globeHtml(whyFigure, "solid3d--mid", "") : "") + escapeHtml(why));
       return q;
     },
 

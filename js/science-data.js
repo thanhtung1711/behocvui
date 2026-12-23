@@ -18,6 +18,11 @@
      gaps   : [{ list: ["cỏ", "?", "cáo"], answer, wrong: [2 tên] }] → "gap"
               gapPrompt = câu hỏi; gapLink = chữ nối trong lời giải thích
      quiz   : [{ q, answer, wrong: [2], why, emoji? }] → "quiz"
+              figure?: "globe" | "globe-equator" | "globe-vietnam" → quả địa cầu 3D
+                xoay được thay cho hình emoji (máy không có 3D vẫn hiện emoji)
+              whyFigure?: "globe-zones" | "globe-daynight" → quả địa cầu trong lời
+                giải thích (3 đới khí hậu / nửa sáng nửa tối); không đặt ở câu hỏi
+                vì lộ đáp án
    ========================================================================= */
 (function () {
   "use strict";
@@ -3326,21 +3331,21 @@
               why: "Tay phải là đông, tay trái là tây, trước mặt là bắc, sau lưng là nam." },
             { q: "Trước mặt em là hướng bắc. Sau lưng em là hướng nào?", answer: "Nam", wrong: ["Đông", "Tây"],
               why: "Bắc và nam ngược nhau." },
-            { q: "Trái Đất có dạng hình gì?", emoji: "🌍", answer: "Gần giống hình cầu", wrong: ["Hình vuông", "Phẳng như cái đĩa"],
+            { q: "Trái Đất có dạng hình gì?", emoji: "🌍", figure: "globe", answer: "Gần giống hình cầu", wrong: ["Hình vuông", "Phẳng như cái đĩa"],
               why: "Trái Đất hơi dẹt ở hai cực." },
-            { q: "Đường tròn lớn nhất chia quả địa cầu thành hai nửa bằng nhau là gì?", answer: "Xích đạo", wrong: ["Cực Bắc", "Trục Trái Đất"],
+            { q: "Đường tròn lớn nhất chia quả địa cầu thành hai nửa bằng nhau là gì?", figure: "globe-equator", answer: "Xích đạo", wrong: ["Cực Bắc", "Trục Trái Đất"],
               why: "Xích đạo chia Trái Đất thành bán cầu Bắc và bán cầu Nam." },
-            { q: "Trên quả địa cầu, màu xanh dương thường chỉ gì?", emoji: "🌍", answer: "Biển và đại dương", wrong: ["Rừng cây", "Núi cao"],
+            { q: "Trên quả địa cầu, màu xanh dương thường chỉ gì?", emoji: "🌍", figure: "globe", answer: "Biển và đại dương", wrong: ["Rừng cây", "Núi cao"],
               why: "Nước chiếm phần lớn bề mặt Trái Đất." },
-            { q: "Việt Nam nằm ở châu lục nào?", emoji: "🇻🇳", answer: "Châu Á", wrong: ["Châu Âu", "Châu Phi"],
+            { q: "Việt Nam nằm ở châu lục nào?", emoji: "🇻🇳", figure: "globe-vietnam", answer: "Châu Á", wrong: ["Châu Âu", "Châu Phi"],
               why: "Việt Nam ở phía đông nam của châu Á." },
             { q: "Đại dương lớn nhất là gì?", emoji: "🌊", answer: "Thái Bình Dương", wrong: ["Ấn Độ Dương", "Bắc Băng Dương"],
               why: "Thái Bình Dương rộng nhất và sâu nhất." },
-            { q: "Việt Nam nằm trong đới khí hậu nào?", emoji: "🇻🇳", answer: "Đới nóng", wrong: ["Đới ôn hoà", "Đới lạnh"],
+            { q: "Việt Nam nằm trong đới khí hậu nào?", emoji: "🇻🇳", whyFigure: "globe-zones", answer: "Đới nóng", wrong: ["Đới ôn hoà", "Đới lạnh"],
               why: "Nước ta ở gần xích đạo nên thuộc đới nóng." },
-            { q: "Đới khí hậu nào thường có bốn mùa rõ rệt?", answer: "Đới ôn hoà", wrong: ["Đới nóng", "Đới lạnh"],
+            { q: "Đới khí hậu nào thường có bốn mùa rõ rệt?", whyFigure: "globe-zones", answer: "Đới ôn hoà", wrong: ["Đới nóng", "Đới lạnh"],
               why: "Đới ôn hoà nằm giữa đới nóng và đới lạnh." },
-            { q: "Đi từ xích đạo về cực, lần lượt gặp các đới nào?", answer: "Nóng, ôn hoà, lạnh", wrong: ["Lạnh, ôn hoà, nóng", "Ôn hoà, nóng, lạnh"],
+            { q: "Đi từ xích đạo về cực, lần lượt gặp các đới nào?", whyFigure: "globe-zones", answer: "Nóng, ôn hoà, lạnh", wrong: ["Lạnh, ôn hoà, nóng", "Ôn hoà, nóng, lạnh"],
               why: "Càng xa xích đạo càng lạnh." },
             { q: "Núi, đồi, đồng bằng khác nhau ở điều gì?", emoji: "⛰️", answer: "Độ cao và độ dốc", wrong: ["Màu của đất", "Số người ở"],
               why: "Núi cao và dốc, đồi thấp hơn, đồng bằng bằng phẳng." },
@@ -3393,9 +3398,9 @@
               why: "Tám hành tinh cùng quay quanh Mặt Trời." },
             { q: "Trái Đất là hành tinh thứ mấy tính từ Mặt Trời?", emoji: "🌍", answer: "Thứ 3", wrong: ["Thứ nhất", "Thứ 8"],
               why: "Sao Thuỷ thứ nhất, Sao Kim thứ hai, Trái Đất thứ ba." },
-            { q: "Vì sao có ngày và đêm?", emoji: "🌍", answer: "Trái Đất tự quay quanh mình nó", wrong: ["Mặt Trời đi ngủ", "Mây che Mặt Trời"],
+            { q: "Vì sao có ngày và đêm?", emoji: "🌍", whyFigure: "globe-daynight", answer: "Trái Đất tự quay quanh mình nó", wrong: ["Mặt Trời đi ngủ", "Mây che Mặt Trời"],
               why: "Nửa được chiếu sáng là ngày, nửa còn lại là đêm." },
-            { q: "Trái Đất tự quay một vòng hết bao lâu?", answer: "1 ngày (24 giờ)", wrong: ["1 tháng", "1 năm"],
+            { q: "Trái Đất tự quay một vòng hết bao lâu?", figure: "globe", answer: "1 ngày (24 giờ)", wrong: ["1 tháng", "1 năm"],
               why: "Vì vậy một ngày đêm có 24 giờ." },
             { q: "Trái Đất quay quanh Mặt Trời một vòng hết bao lâu?", emoji: "☀️", answer: "1 năm", wrong: ["1 ngày", "1 tuần"],
               why: "Một năm có khoảng 365 ngày." },
@@ -3403,7 +3408,7 @@
               why: "Trái Đất to gấp khoảng 4 lần Mặt Trăng về chiều ngang." },
             { q: "Mặt Trời so với Trái Đất thế nào?", emoji: "☀️", answer: "Lớn hơn rất nhiều", wrong: ["Nhỏ hơn", "Bằng nhau"],
               why: "Mặt Trời trông nhỏ vì ở rất xa chúng ta." },
-            { q: "Việt Nam đang là ban ngày thì phía bên kia Trái Đất là gì?", answer: "Ban đêm", wrong: ["Cũng là ban ngày", "Không có gì"],
+            { q: "Việt Nam đang là ban ngày thì phía bên kia Trái Đất là gì?", whyFigure: "globe-daynight", answer: "Ban đêm", wrong: ["Cũng là ban ngày", "Không có gì"],
               why: "Mặt Trời chỉ chiếu sáng một nửa Trái Đất cùng lúc." },
             { q: "Mặt Trời cho Trái Đất những gì?", emoji: "☀️", answer: "Ánh sáng và sức nóng", wrong: ["Nước và đất", "Gió và mưa đá"],
               why: "Nhờ vậy cây cối, con vật và con người sống được." },
