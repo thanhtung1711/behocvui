@@ -1,10 +1,11 @@
 # 🧩 Bé Học Vui
 
-Game giáo dục chạy thẳng trên trình duyệt cho trẻ **mẫu giáo → lớp 5**, 4 môn:
+Game giáo dục chạy thẳng trên trình duyệt cho trẻ **mẫu giáo → lớp 5**, 5 môn:
 - **Tiếng Anh** — xếp hình/ghép chữ, học từ vựng (Mẫu giáo → Lớp 5).
 - **Toán** — dạy bằng tiếng Việt, theo sách Toán *Kết nối tri thức* (Mẫu giáo → Lớp 5).
 - **Tiếng Việt** — chữ cái, âm – vần, chính tả, luyện từ và câu, theo sách Tiếng Việt *Kết nối tri thức* (Mẫu giáo → Lớp 5).
 - **Khám phá** — tự nhiên và khoa học, theo sách *Tự nhiên và Xã hội*, *Khoa học* Kết nối tri thức, đủ Mẫu giáo → Lớp 5.
+- **An toàn giao thông** — xe cộ, đèn tín hiệu, đi bộ, mũ bảo hiểm… (đủ Mẫu giáo → Lớp 5).
 
 ## Chạy thử
 
@@ -20,7 +21,7 @@ Rồi mở http://localhost:8080 trong trình duyệt.
 ## Chơi thế nào
 
 1. Chọn **bé** (mỗi bé lưu sao riêng).
-2. Chọn **môn**: Tiếng Anh, Toán, Tiếng Việt hoặc Khám phá.
+2. Chọn **môn**: Tiếng Anh, Toán, Tiếng Việt, Khám phá hoặc An toàn giao thông.
 3. Chọn **cấp lớp**, rồi chọn **chủ đề** (Toán: theo từng bài trong sách).
 4. Chọn **bộ đề** (10 câu) và chế độ **🎯 Luyện tập** (sai được làm lại) hoặc **📝 Kiểm tra** (làm hết rồi nộp bài):
    - **Tiếng Anh:** nhìn hình chọn từ, nghe chọn hình, xếp chữ, ghép tranh…

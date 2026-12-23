@@ -1,6 +1,6 @@
 /* =========================================================================
    ENGINE + UI — dùng chung cho mọi môn/cấp/chủ đề. KHÔNG chứa nội dung.
-   Game "Bé Học Vui" có 4 môn (SUBJECTS bên dưới):
+   Game "Bé Học Vui" có 5 môn (SUBJECTS bên dưới):
      - Tiếng Anh: nội dung ở js/data.js (window.GAME_DATA), kiểu hỏi ở file này.
      - Toán: nội dung ở js/math-data.js (window.MATH_DATA), sinh đề + vẽ câu
        hỏi ở js/math.js (window.MathEngine).
@@ -8,6 +8,8 @@
        câu hỏi ở js/vi.js (window.VietEngine).
      - Khám phá (Tự nhiên và Xã hội, Khoa học): nội dung ở js/science-data.js
        (window.SCIENCE_DATA), câu hỏi ở js/science.js (window.ScienceEngine).
+     - An toàn giao thông: nội dung ở js/traffic-data.js (window.TRAFFIC_DATA),
+       dùng chung engine với môn Khám phá (window.ScienceEngine).
    File này lo phần chung: hồ sơ bé, chọn môn/cấp/chủ đề/bộ đề, làm bài,
    nộp bài, sao, lưu điểm.
    -------------------------------------------------------------------------
@@ -23,7 +25,7 @@
    rồi khai báo mechanic tương ứng trong data.js.
    -------------------------------------------------------------------------
    Thuật ngữ dùng trong code:
-     subjectKey: môn đang học, "english" | "math" | "viet" | "science"
+     subjectKey: môn đang học, "english" | "math" | "viet" | "science" | "traffic"
      levelKey  : khoá của cấp trong dữ liệu của môn, vd "mau-giao", "lop-3"
      topicKey  : khoá của chủ đề trong level.topics, vd "animals"
      item      : 1 từ cần học { word, emoji, hint }
@@ -81,7 +83,8 @@
   const VietEngine = /** @type {any} */ (window).VietEngine;
   /** @type {GameData} */
   const SCIENCE_DATA = /** @type {any} */ (window).SCIENCE_DATA || {};
-  /** Engine môn Khám phá (js/science.js) @type {any} */
+  const TRAFFIC_DATA = /** @type {any} */ (window).TRAFFIC_DATA || {};
+  /** Engine môn Khám phá (js/science.js), môn An toàn giao thông dùng chung @type {any} */
   const ScienceEngine = /** @type {any} */ (window).ScienceEngine;
 
   /* ---------- Các môn học ----------
@@ -102,7 +105,9 @@
     viet:    { label: "Tiếng Việt", icon: "📖", color: "#ff922b", data: VIET_DATA, lang: "vi-VN", storagePrefix: "vi:",
                engine: VietEngine, audioDir: "tieng-viet", challenges: "VIET_CHALLENGES" },
     science: { label: "Khám phá",   icon: "🔍", color: "#15aabf", data: SCIENCE_DATA, lang: "vi-VN", storagePrefix: "kp:",
-               engine: ScienceEngine, audioDir: "kham-pha", challenges: "SCIENCE_CHALLENGES" }
+               engine: ScienceEngine, audioDir: "kham-pha", challenges: "SCIENCE_CHALLENGES" },
+    traffic: { label: "An toàn giao thông", icon: "🚦", color: "#f06595", data: TRAFFIC_DATA, lang: "vi-VN", storagePrefix: "gt:",
+               engine: ScienceEngine, audioDir: "giao-thong", challenges: "TRAFFIC_CHALLENGES" }
   };
 
   /* ---------- Cấu hình độ khó ---------- */
@@ -1031,7 +1036,7 @@
   }
 
   /* -------- Ôn câu sai --------
-     wrong:<profileId>:[math:|vi:|kp:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
+     wrong:<profileId>:[math:|vi:|kp:|gt:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
      Câu sai (lần chọn đầu) được thêm vào; làm đúng ở bất kỳ đâu thì bỏ ra.
      "Ôn câu sai" = tối đa SET_SIZE câu trong danh sách, không tính sao/điểm. */
   /** @returns {string} */
@@ -1079,7 +1084,7 @@
 
   /* -------- Album nhãn dán --------
      stickers:<profileId> = [emoji đã nhận]. Mỗi bộ đề: lần đầu được ⭐⭐ → 1
-     nhãn, lần đầu được ⭐⭐⭐ → thêm 1 nhãn (lên thẳng 3 sao → 2 nhãn). Cả 2 môn.
+     nhãn, lần đầu được ⭐⭐⭐ → thêm 1 nhãn (lên thẳng 3 sao → 2 nhãn). Tính chung mọi môn.
      Chỉ dùng emoji đã có ảnh trong assets/images/emoji. */
   const STICKERS = [
     "🐶", "🐱", "🐭", "🐰", "🦊", "🐻", "🐼", "🐯", "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦",
@@ -1128,7 +1133,8 @@
 
   /* -------- Thử thách cùng bố mẹ (màn Kết quả) --------
      Nội dung: ENGLISH_CHALLENGES (data.js), MATH_CHALLENGES (math-data.js),
-     VIET_CHALLENGES (vi-data.js), SCIENCE_CHALLENGES (science-data.js), hoặc `challenges` riêng của chủ đề. */
+     VIET_CHALLENGES (vi-data.js), SCIENCE_CHALLENGES (science-data.js),
+     TRAFFIC_CHALLENGES (traffic-data.js), hoặc `challenges` riêng của chủ đề. */
   /** @returns {string} */
   function pickChallenge() {
     const topic = /** @type {any} */ (currentTopic());

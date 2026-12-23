@@ -7,6 +7,7 @@
    -------------------------------------------------------------------------
    Mỗi chủ đề: label, icon, source, unit, questionTypes, items + các phần dưới.
      items  : [{ word, emoji?, image? }] — mọi phần khác gọi tên theo `word`;
+              noName: true → chỉ hiện hình, không hiện tên (vd biển báo giao thông);
               không có hình thì chỉ hiện chữ (vd cơ quan trong cơ thể)
      picks  : [{ q, yes: [tên], no: [≥ 2 tên], why }] → kiểu "pick"
               mỗi tên trong `yes` = 1 câu; `no` phải chắc chắn sai
@@ -18,6 +19,7 @@
      gaps   : [{ list: ["cỏ", "?", "cáo"], answer, wrong: [2 tên] }] → "gap"
               gapPrompt = câu hỏi; gapLink = chữ nối trong lời giải thích
      quiz   : [{ q, answer, wrong: [2], why, emoji? }] → "quiz"
+              image?: "atgt/den-do.svg" → hình vẽ riêng thay cho emoji
               figure?: "globe" | "globe-equator" | "globe-vietnam" → quả địa cầu 3D
                 xoay được thay cho hình emoji (máy không có 3D vẫn hiện emoji)
               whyFigure?: "globe-zones" | "globe-daynight" → quả địa cầu trong lời

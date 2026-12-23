@@ -55,6 +55,15 @@ Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js
 | `jelly.svg` | 71707 | Jelly Line Art |
 | `crow.svg` | 319553 | Black crow bird |
 
+## Hình An toàn giao thông — `images/atgt/`
+- 62 hình SVG **tự vẽ bằng code** cho dự án này: 16 hình cảnh/đồ vật (đèn tín hiệu từng màu,
+  đèn người đi bộ, mũ bảo hiểm, quai mũ, dây an toàn, áo phao, vỉa hè, lòng đường, vạch qua
+  đường, đường ray, dải phân cách, cầu vượt đi bộ, ngã tư), 35 biển báo (`bien-*.svg`, vẽ lại
+  theo hình dạng biển báo đường bộ Việt Nam), rào chắn, đèn báo tàu, 6 hình vạch kẻ đường và
+  làn đường, 2 hình tay báo rẽ khi đi xe đạp, sơ đồ điểm mù. Không lấy từ nguồn ngoài.
+- Thêm ảnh Fluent Emoji cho môn này: `1f440` (👀), `1f6a7` (🚧), `1f689` (🚉), `1f17f` (🅿️),
+  `1f9ba` (🦺), `1f4de` (📞), `1f527` (🔧).
+
 ## Font — `fonts/`
 - **Baloo 2** (variable font, độ đậm 400–800, có hỗ trợ tiếng Việt)
 - Nguồn: https://github.com/google/fonts/tree/main/ofl/baloo2
@@ -71,4 +80,6 @@ Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js
 - `audio/vi/tieng-viet/<từ bỏ dấu>-<4 số hex>.mp3`: môn Tiếng Việt (tên chữ
   cái, câu "Hình nào có chữ …?", từ Mẫu giáo + Lớp 1; cụm từ, câu Lớp 2 và Lớp 3), cùng Vbee, giọng
   **HN - Ngọc Huyền** (`hn_female_ngochuyen_full_48k-fhg`), tốc độ 1x (2026-12-22).
+- `audio/vi/giao-thong/`: câu hỏi môn An toàn giao thông (Mẫu giáo → Lớp 5), cùng Vbee, giọng
+  Ngọc Huyền, tốc độ 1x (2026-12-23).
 - Dùng theo điều khoản tài khoản Vbee của người dùng.

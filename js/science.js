@@ -1,6 +1,7 @@
 /* =========================================================================
    ENGINE môn Khám phá (window.ScienceEngine) — sinh câu hỏi + vẽ câu hỏi + lời
    giải thích. NỘI DUNG nằm ở js/science-data.js (window.SCIENCE_DATA).
+   Môn An toàn giao thông (js/traffic-data.js) cũng dùng engine này.
    Cùng giao diện với MathEngine, VietEngine: buildBank(topic),
    render(question, topic, playArea, ui) → trả về câu để đọc to.
    -------------------------------------------------------------------------
@@ -51,7 +52,8 @@
     const item = itemOf(topic, word);
     const name = '<span class="kp-name">' + escapeHtml(word) + "</span>";
     if (!item.emoji && !item.image) return name;
-    return '<span class="kp-pic">' + ui.emojiHtml(item.emoji, item.image) + "</span>" + name;
+    // noName: tên sẽ lộ đáp án (vd biển báo) → chỉ hiện hình
+    return '<span class="kp-pic">' + ui.emojiHtml(item.emoji, item.image) + "</span>" + (item.noName ? "" : name);
   }
   /** "cỏ là thức ăn của thỏ, thỏ là thức ăn của cáo" @param {string[]} list @param {string} link */
   function linkedText(list, link) {
@@ -154,14 +156,14 @@
     },
 
     "quiz": (playArea, p) => {
-      const { q, emoji, answer, wrong, why, figure, whyFigure } = p.quiz;
+      const { q, emoji, image, answer, wrong, why, figure, whyFigure } = p.quiz;
       const card = makeCard(playArea, q);
       if (figure) {
         // quả địa cầu xoay được; máy không có 3D thì hiện ảnh emoji bên trong
         card.appendChild(element("div", "q-figure", globeHtml(figure, "solid3d--prompt has-fallback",
           '<span class="q-emoji q-emoji--small">' + ui.emojiHtml(emoji || "🌍") + "</span>")));
-      } else if (emoji) {
-        card.appendChild(element("div", "q-emoji q-emoji--small", ui.emojiHtml(emoji)));
+      } else if (emoji || image) {
+        card.appendChild(element("div", "q-emoji q-emoji--small", ui.emojiHtml(emoji || "", image)));
       }
       addChoices(card, [answer].concat(wrong), answer, escapeHtml, false, () =>
         (whyFigure ? globeHtml(whyFigure, "solid3d--mid", "") : "") + escapeHtml(why));

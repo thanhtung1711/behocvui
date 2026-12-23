@@ -690,6 +690,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
   max-width: 640px;
   margin: 0 auto;
 }
+.subject-card:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 150px; } /* môn lẻ cuối cùng nằm trọn 1 hàng */
 .subject-card {
   border-radius: var(--radius);
   padding: 26px 14px;
