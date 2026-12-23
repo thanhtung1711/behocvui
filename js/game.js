@@ -1,11 +1,13 @@
 /* =========================================================================
    ENGINE + UI — dùng chung cho mọi môn/cấp/chủ đề. KHÔNG chứa nội dung.
-   Game "Bé Học Vui" có 3 môn (SUBJECTS bên dưới):
+   Game "Bé Học Vui" có 4 môn (SUBJECTS bên dưới):
      - Tiếng Anh: nội dung ở js/data.js (window.GAME_DATA), kiểu hỏi ở file này.
      - Toán: nội dung ở js/math-data.js (window.MATH_DATA), sinh đề + vẽ câu
        hỏi ở js/math.js (window.MathEngine).
      - Tiếng Việt: nội dung ở js/vi-data.js (window.VIET_DATA), sinh đề + vẽ
        câu hỏi ở js/vi.js (window.VietEngine).
+     - Khám phá (Tự nhiên và Xã hội, Khoa học): nội dung ở js/science-data.js
+       (window.SCIENCE_DATA), câu hỏi ở js/science.js (window.ScienceEngine).
    File này lo phần chung: hồ sơ bé, chọn môn/cấp/chủ đề/bộ đề, làm bài,
    nộp bài, sao, lưu điểm.
    -------------------------------------------------------------------------
@@ -21,7 +23,7 @@
    rồi khai báo mechanic tương ứng trong data.js.
    -------------------------------------------------------------------------
    Thuật ngữ dùng trong code:
-     subjectKey: môn đang học, "english" | "math" | "viet"
+     subjectKey: môn đang học, "english" | "math" | "viet" | "science"
      levelKey  : khoá của cấp trong dữ liệu của môn, vd "mau-giao", "lop-3"
      topicKey  : khoá của chủ đề trong level.topics, vd "animals"
      item      : 1 từ cần học { word, emoji, hint }
@@ -77,6 +79,10 @@
   const MathEngine = /** @type {any} */ (window).MathEngine;
   /** Engine môn Tiếng Việt (js/vi.js) @type {any} */
   const VietEngine = /** @type {any} */ (window).VietEngine;
+  /** @type {GameData} */
+  const SCIENCE_DATA = /** @type {any} */ (window).SCIENCE_DATA || {};
+  /** Engine môn Khám phá (js/science.js) @type {any} */
+  const ScienceEngine = /** @type {any} */ (window).ScienceEngine;
 
   /* ---------- Các môn học ----------
      data  : dữ liệu cấp/chủ đề của môn
@@ -94,7 +100,9 @@
     math:    { label: "Toán",       icon: "🔢", color: "#51cf66", data: MATH_DATA, lang: "vi-VN", storagePrefix: "math:",
                engine: MathEngine, audioDir: "questions", challenges: "MATH_CHALLENGES" },
     viet:    { label: "Tiếng Việt", icon: "📖", color: "#ff922b", data: VIET_DATA, lang: "vi-VN", storagePrefix: "vi:",
-               engine: VietEngine, audioDir: "tieng-viet", challenges: "VIET_CHALLENGES" }
+               engine: VietEngine, audioDir: "tieng-viet", challenges: "VIET_CHALLENGES" },
+    science: { label: "Khám phá",   icon: "🔍", color: "#15aabf", data: SCIENCE_DATA, lang: "vi-VN", storagePrefix: "kp:",
+               engine: ScienceEngine, audioDir: "kham-pha", challenges: "SCIENCE_CHALLENGES" }
   };
 
   /* ---------- Cấu hình độ khó ---------- */
@@ -356,7 +364,11 @@
     return phrase;
   }
 
-  /* ---------- Bạn đồng hành (hình đại diện của bé ở góc màn chơi) ---------- */
+  /* ---------- Bạn đồng hành ở góc màn chơi: Bé Ong 3D (js/buddy3d.js) ----------
+     Máy không chạy được 3D (không có WebGL, thiếu file three.js) thì hiện
+     hình đại diện của bé như trước. */
+  /** @type {{ mount: (box: HTMLElement) => Promise<boolean>, react: (mood: string) => void, snapshot: () => string } | undefined} */
+  const buddy3d = /** @type {any} */ (window).Buddy3D;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let buddyTimer;
   /** @param {"happy" | "think" | "nod" | ""} mood @param {string} [text] lời trong bóng nói */
@@ -365,6 +377,7 @@
     buddy.classList.remove("is-happy", "is-think", "is-nod");
     void buddy.offsetWidth; // chạy lại hiệu ứng
     if (mood) buddy.classList.add("is-" + mood);
+    if (buddy3d) buddy3d.react(mood);
     const bubble = findOne("#buddy-bubble");
     bubble.textContent = text;
     bubble.classList.toggle("is-show", Boolean(text));
@@ -375,6 +388,11 @@
     const profile = getProfile(state.profileId);
     if (profile) setEmoji(findOne("#buddy-face"), profile.avatar);
     buddyReact("");
+    if (!buddy3d) return;
+    buddy3d.mount(findOne("#buddy-3d")).then((ready) => {
+      findOne("#buddy").classList.toggle("buddy--3d", ready);
+      if (ready) buddy3d.react("wave"); // ong vẫy tay chào khi bắt đầu bộ đề
+    });
   }
 
   /* ---------- Pháo giấy ở màn Kết quả (khi được từ 2 sao) ---------- */
@@ -995,7 +1013,7 @@
   }
 
   /* -------- Ôn câu sai --------
-     wrong:<profileId>:[math:|vi:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
+     wrong:<profileId>:[math:|vi:|kp:]<levelKey>:<topicKey> = [id câu bé đã làm sai]
      Câu sai (lần chọn đầu) được thêm vào; làm đúng ở bất kỳ đâu thì bỏ ra.
      "Ôn câu sai" = tối đa SET_SIZE câu trong danh sách, không tính sao/điểm. */
   /** @returns {string} */
@@ -1092,7 +1110,7 @@
 
   /* -------- Thử thách cùng bố mẹ (màn Kết quả) --------
      Nội dung: ENGLISH_CHALLENGES (data.js), MATH_CHALLENGES (math-data.js),
-     VIET_CHALLENGES (vi-data.js), hoặc `challenges` riêng của chủ đề. */
+     VIET_CHALLENGES (vi-data.js), SCIENCE_CHALLENGES (science-data.js), hoặc `challenges` riêng của chủ đề. */
   /** @returns {string} */
   function pickChallenge() {
     const topic = /** @type {any} */ (currentTopic());
@@ -2160,7 +2178,12 @@
       const buddyLine = document.createElement("div");
       buddyLine.className = "result-buddy";
       buddyLine.innerHTML = '<span class="result-buddy__face"></span><span class="result-buddy__text"></span>';
-      setEmoji(findOne(".result-buddy__face", buddyLine), profile.avatar);
+      const beeImage = buddy3d ? buddy3d.snapshot() : "";
+      if (beeImage) {
+        findOne(".result-buddy__face", buddyLine).innerHTML = '<img class="result-buddy__bee" alt="" src="' + beeImage + '">';
+      } else {
+        setEmoji(findOne(".result-buddy__face", buddyLine), profile.avatar);
+      }
       findOne(".result-buddy__text", buddyLine).textContent = BUDDY_RESULT_LINES[earnedStars] || BUDDY_RESULT_LINES[1];
       extras.appendChild(buddyLine);
     }

@@ -107,10 +107,12 @@
         <button class="btn-listen" id="btn-listen" title="Nghe lại">🔊</button>
       </header>
       <div id="play-area" class="play-area"><!-- JS đổ vào --></div>
-      <!-- Bạn đồng hành: hình đại diện của bé, vui khi đúng, động viên khi sai -->
+      <!-- Bạn đồng hành: Bé Ong 3D (máy không chạy được 3D thì là hình đại diện của bé),
+           vui khi đúng, động viên khi sai -->
       <div id="buddy" class="buddy" aria-hidden="true">
         <span class="buddy__bubble" id="buddy-bubble"></span>
         <span class="buddy__face" id="buddy-face"></span>
+        <span class="buddy__3d" id="buddy-3d"></span>
       </div>
       <!-- Chế độ Luyện tập: sai 2 lần → đáp án + lời giải thích + nút "Câu tiếp" -->
       <div id="practice-feedback" class="practice-feedback" hidden></div>
@@ -148,6 +150,9 @@
   <script src="js/math-upper.js"></script>
   <script src="js/vi-data.js"></script>
   <script src="js/vi.js"></script>
+  <script src="js/science-data.js"></script>
+  <script src="js/science.js"></script>
+  <script src="js/buddy3d.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>

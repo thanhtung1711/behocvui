@@ -18,6 +18,19 @@
   1f371, 1f307, 1f303, 1f9fb`). Cùng nguồn, giấy phép MIT.
 - Bổ sung cho môn Tiếng Việt (2026-12-22): 🌶️ 🌽 🍄 🍆 🎀 🔋 🥑 🦴 🩴 🪭 (`1f336,
   1f33d, 1f344, 1f346, 1f380, 1f50b, 1f951, 1f9b4, 1fa74, 1faad`). Cùng nguồn, giấy phép MIT.
+- Bổ sung cho môn Khám phá (2026-12-23): 🦅 🐛 (`1f985, 1f41b`).
+
+## Thư viện 3D — `lib/`
+- **three.js** bản **r159** (`lib/three.min.js`), dùng để vẽ bạn đồng hành
+  "Bé Ong" 3D (`js/buddy3d.js`; hình ong do code của game ghép, không dùng
+  file mô hình của ai).
+- Nguồn: https://github.com/mrdoob/three.js/blob/r159/build/three.min.js
+  (tải 2026-12-23; SHA-256 `7b1c5d75b28d9de15042e2b374f83566d8c7146697af8fdeb4558b0fb528a585`).
+- Giấy phép: **MIT License** — Copyright © 2010-2023 three.js authors, xem
+  `lib/three-LICENSE.txt`.
+- r159 là bản cuối còn file `three.min.js` kiểu cũ (không phải ES module) →
+  chạy được khi mở `index.html` trực tiếp bằng `file://`. Bản r160+ chỉ có
+  ES module, Chrome chặn khi mở từ ổ đĩa.
 
 ## Hình vẽ riêng — `images/clipart/`
 Dùng cho từ không có emoji rõ nghĩa (khai báo `image:` trong `js/data.js`).
