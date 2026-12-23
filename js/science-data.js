@@ -2,6 +2,7 @@
    NỘI DUNG môn Khám phá (window.SCIENCE_DATA) — tách khỏi engine (js/science.js).
    Lớp 1–3: theo mục lục "Tự nhiên và Xã hội", Lớp 4–5: "Khoa học", bộ Kết nối
    tri thức với cuộc sống (tên bài lấy từ vietjack, nên đối chiếu sách thật).
+   Mẫu giáo: chỉ dùng câu có hình (không "quiz") vì bé chưa biết đọc.
    Câu hỏi tự soạn, không chép từ sách.
    -------------------------------------------------------------------------
    Mỗi chủ đề: label, icon, source, unit, questionTypes, items + các phần dưới.
@@ -22,6 +23,576 @@
   "use strict";
 
   /** @type {any} */ (window).SCIENCE_DATA = {
+    "mau-giao": {
+      label: "Mẫu giáo",
+      color: "#ffa8a8",
+      topics: {
+        "vat-nuoi": {
+          label: "Vật nuôi", icon: "🐶", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "chó", emoji: "🐶" }, { word: "mèo", emoji: "🐱" }, { word: "gà mái", emoji: "🐔" },
+            { word: "gà trống", emoji: "🐓" }, { word: "vịt", emoji: "🦆" }, { word: "lợn", emoji: "🐷" },
+            { word: "bò", emoji: "🐮" }, { word: "ngựa", emoji: "🐴" }, { word: "dê", emoji: "🐐" },
+            { word: "thỏ", emoji: "🐰" }
+          ],
+          picks: [
+            { q: "Con nào kêu gâu gâu?", yes: ["chó"], no: ["mèo", "lợn", "vịt"],
+              why: "Chó kêu gâu gâu." },
+            { q: "Con nào kêu meo meo?", yes: ["mèo"], no: ["chó", "bò", "vịt"],
+              why: "Mèo kêu meo meo." },
+            { q: "Con nào gáy ò ó o?", yes: ["gà trống"], no: ["vịt", "chó", "lợn"],
+              why: "Gà trống gáy ò ó o buổi sáng." },
+            { q: "Con nào kêu cạp cạp?", yes: ["vịt"], no: ["gà trống", "mèo", "bò"],
+              why: "Vịt kêu cạp cạp." },
+            { q: "Con nào kêu ụt ịt?", yes: ["lợn"], no: ["bò", "mèo", "thỏ"],
+              why: "Lợn kêu ụt ịt." },
+            { q: "Con nào bắt chuột giỏi?", yes: ["mèo"], no: ["lợn", "bò", "vịt"],
+              why: "Mèo rình và bắt chuột rất giỏi." },
+            { q: "Con nào hay trông nhà?", yes: ["chó"], no: ["thỏ", "vịt", "lợn"],
+              why: "Chó sủa khi có người lạ đến." },
+            { q: "Con nào đẻ trứng?", yes: ["gà mái", "vịt"], no: ["chó", "mèo", "lợn", "bò"],
+              why: "Gà mái, vịt đẻ trứng." },
+            { q: "Con nào có hai chân?", yes: ["gà mái", "gà trống", "vịt"], no: ["chó", "mèo", "lợn", "bò"],
+              why: "Gà, vịt có hai chân." },
+            { q: "Con nào có bốn chân?", yes: ["chó", "mèo", "lợn", "bò"], no: ["gà mái", "gà trống", "vịt"],
+              why: "Đếm xem: một, hai, ba, bốn chân." },
+            { q: "Con nào có mỏ?", yes: ["gà mái", "vịt"], no: ["chó", "thỏ", "lợn"],
+              why: "Gà, vịt dùng mỏ để mổ thức ăn." },
+            { q: "Con nào có tai dài?", yes: ["thỏ"], no: ["gà mái", "vịt", "lợn"],
+              why: "Thỏ có hai tai rất dài." },
+            { q: "Con nào có sừng?", yes: ["dê"], no: ["chó", "thỏ", "gà mái"],
+              why: "Dê có sừng trên đầu." },
+            { q: "Con nào thích bơi dưới ao?", yes: ["vịt"], no: ["gà mái", "gà trống", "thỏ"],
+              why: "Chân vịt có màng nên bơi giỏi." },
+            { q: "Con nào cho người cưỡi, chạy rất nhanh?", yes: ["ngựa"], no: ["gà mái", "thỏ", "vịt"],
+              why: "Ngựa khoẻ và chạy nhanh." }
+          ],
+          sorts: [
+            { q: "Hai chân hay bốn chân?",
+              groups: { "Hai chân": ["gà mái", "gà trống", "vịt"], "Bốn chân": ["chó", "mèo", "lợn", "bò"] },
+              why: "Gà, vịt có hai chân. Chó, mèo, lợn, bò có bốn chân." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "thu-rung-va-ca": {
+          label: "Thú rừng và cá", icon: "🦁", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "voi", emoji: "🐘" }, { word: "hổ", emoji: "🐯" }, { word: "sư tử", emoji: "🦁" },
+            { word: "khỉ", emoji: "🐵" }, { word: "gấu", emoji: "🐻" }, { word: "hươu cao cổ", emoji: "🦒" },
+            { word: "ngựa vằn", emoji: "🦓" }, { word: "rắn", emoji: "🐍" }, { word: "cá", emoji: "🐟" },
+            { word: "cá mập", emoji: "🦈" }, { word: "bạch tuộc", emoji: "🐙" }, { word: "cua", emoji: "🦀" },
+            { word: "tôm", emoji: "🦐" }, { word: "rùa", emoji: "🐢" }, { word: "cú mèo", emoji: "🦉" }
+          ],
+          picks: [
+            { q: "Con nào có vòi dài?", yes: ["voi"], no: ["hổ", "khỉ", "gấu"],
+              why: "Voi dùng vòi để lấy thức ăn, hút nước." },
+            { q: "Con nào có cổ rất dài?", yes: ["hươu cao cổ"], no: ["voi", "gấu", "khỉ"],
+              why: "Cổ dài giúp hươu ăn lá trên cao." },
+            { q: "Con nào có sọc đen trắng?", yes: ["ngựa vằn"], no: ["voi", "gấu", "sư tử"],
+              why: "Ngựa vằn có sọc đen trắng khắp mình." },
+            { q: "Con nào leo cây giỏi, thích ăn chuối?", yes: ["khỉ"], no: ["voi", "ngựa vằn", "cá"],
+              why: "Khỉ leo trèo, chuyền cành rất giỏi." },
+            { q: "Con nào có bờm quanh cổ?", yes: ["sư tử"], no: ["voi", "gấu", "khỉ"],
+              why: "Sư tử đực có bờm to." },
+            { q: "Con nào không có chân?", yes: ["rắn", "cá"], no: ["hổ", "khỉ", "voi"],
+              why: "Rắn trườn, cá bơi bằng vây." },
+            { q: "Con nào có mai cứng, đi chậm?", yes: ["rùa"], no: ["khỉ", "hổ", "ngựa vằn"],
+              why: "Rùa rụt đầu vào mai khi sợ." },
+            { q: "Con nào có hai càng to?", yes: ["cua"], no: ["cá", "rắn", "rùa"],
+              why: "Cua dùng càng để kẹp." },
+            { q: "Con nào có nhiều tay dài?", yes: ["bạch tuộc"], no: ["cá", "rùa", "cua"],
+              why: "Bạch tuộc có tám tay." },
+            { q: "Con nào sống dưới nước?", yes: ["cá", "cá mập", "bạch tuộc", "tôm"], no: ["hổ", "khỉ", "voi", "gấu"],
+              why: "Các con này sống dưới nước." },
+            { q: "Con nào sống trong rừng?", yes: ["hổ", "khỉ", "gấu"], no: ["cá", "cá mập", "bạch tuộc", "tôm"],
+              why: "Hổ, khỉ, gấu sống trong rừng." },
+            { q: "Con nào to nhất?", yes: ["voi"], no: ["khỉ", "rắn", "tôm"],
+              why: "Voi to và nặng nhất trên cạn." },
+            { q: "Con nào thức ban đêm, biết bay?", yes: ["cú mèo"], no: ["voi", "rùa", "hươu cao cổ"],
+              why: "Cú mèo bay đi tìm mồi vào ban đêm." }
+          ],
+          sorts: [
+            { q: "Sống trên cạn hay dưới nước?",
+              groups: { "Trên cạn": ["voi", "hổ", "khỉ", "hươu cao cổ"], "Dưới nước": ["cá", "cá mập", "bạch tuộc", "tôm"] },
+              why: "Cá, tôm, bạch tuộc sống dưới nước." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "cay-hoa-qua": {
+          label: "Cây, hoa, quả", icon: "🌻", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort", "order"],
+          sortSize: 4,
+          items: [
+            { word: "cây to", emoji: "🌳" }, { word: "xương rồng", emoji: "🌵" }, { word: "hoa hồng", emoji: "🌹" },
+            { word: "hoa hướng dương", emoji: "🌻" }, { word: "hoa sen", emoji: "🪷" }, { word: "chuối", emoji: "🍌" },
+            { word: "táo", emoji: "🍎" }, { word: "cam", emoji: "🍊" }, { word: "dưa hấu", emoji: "🍉" },
+            { word: "nho", emoji: "🍇" }, { word: "dứa", emoji: "🍍" }, { word: "dâu tây", emoji: "🍓" },
+            { word: "chanh", emoji: "🍋" }, { word: "cà rốt", emoji: "🥕" }, { word: "cà chua", emoji: "🍅" },
+            { word: "súp lơ", emoji: "🥦" }, { word: "ngô", emoji: "🌽" }, { word: "hạt", emoji: "🫘" },
+            { word: "cây con", emoji: "🌱" }
+          ],
+          picks: [
+            { q: "Đâu là bông hoa?", yes: ["hoa hồng", "hoa hướng dương", "hoa sen"], no: ["táo", "cà rốt", "cây to", "xương rồng"],
+              why: "Hoa có nhiều cánh, màu đẹp." },
+            { q: "Hoa nào mọc dưới ao, hồ?", yes: ["hoa sen"], no: ["hoa hồng", "hoa hướng dương"],
+              why: "Hoa sen mọc dưới nước." },
+            { q: "Quả nào dài, màu vàng?", yes: ["chuối"], no: ["táo", "nho", "cam"],
+              why: "Chuối chín dài, vỏ màu vàng." },
+            { q: "Quả nào mọc thành chùm, nhiều quả nhỏ?", yes: ["nho"], no: ["táo", "dưa hấu", "dứa"],
+              why: "Nho mọc thành chùm." },
+            { q: "Quả nào chua?", yes: ["chanh"], no: ["chuối", "dưa hấu", "táo"],
+              why: "Chanh rất chua." },
+            { q: "Quả nào to, vỏ xanh, ruột đỏ?", yes: ["dưa hấu"], no: ["chuối", "cam", "nho"],
+              why: "Dưa hấu ruột đỏ, nhiều nước." },
+            { q: "Quả nào có vỏ nhiều mắt, gai?", yes: ["dứa"], no: ["táo", "cam", "nho"],
+              why: "Vỏ dứa có nhiều mắt, phải gọt kĩ." },
+            { q: "Quả nào nhỏ, đỏ, có hạt ở ngoài?", yes: ["dâu tây"], no: ["cam", "chuối", "dưa hấu"],
+              why: "Hạt dâu tây nằm ở ngoài vỏ." },
+            { q: "Củ nào màu cam, thỏ thích ăn?", yes: ["cà rốt"], no: ["súp lơ", "ngô", "cà chua"],
+              why: "Cà rốt là củ mọc dưới đất." },
+            { q: "Cây nào có gai, sống ở nơi khô nóng?", yes: ["xương rồng"], no: ["cây to", "hoa sen", "hoa hướng dương"],
+              why: "Xương rồng cần rất ít nước." },
+            { q: "Rau nào màu xanh, giống cái cây nhỏ?", yes: ["súp lơ"], no: ["cà rốt", "cà chua", "ngô"],
+              why: "Súp lơ xanh rất tốt cho sức khoẻ." },
+            { q: "Quả nào màu đỏ, giòn, ngọt?", yes: ["táo"], no: ["chuối", "cam", "chanh"],
+              why: "Táo chín đỏ, ăn giòn và ngọt." },
+            { q: "Quả nào tròn, màu cam?", yes: ["cam"], no: ["chuối", "dưa hấu", "nho"],
+              why: "Quả cam tròn, vỏ màu cam." },
+            { q: "Hoa nào to, màu vàng, giống Mặt Trời?", yes: ["hoa hướng dương"], no: ["hoa hồng", "hoa sen"],
+              why: "Hoa hướng dương quay về phía Mặt Trời." },
+            { q: "Cái gì mọc dưới đất?", yes: ["cà rốt"], no: ["táo", "nho", "cam"],
+              why: "Củ cà rốt nằm dưới đất, táo, nho, cam mọc trên cây." },
+            { q: "Cái gì cho bóng mát?", yes: ["cây to"], no: ["cây con", "hoa hồng", "cà rốt"],
+              why: "Cây to nhiều lá che nắng cho bé." },
+            { q: "Bắp nào có nhiều hạt màu vàng?", yes: ["ngô"], no: ["cà rốt", "súp lơ", "cà chua"],
+              why: "Bắp ngô có nhiều hạt vàng." }
+          ],
+          sorts: [
+            { q: "Hoa hay quả?",
+              groups: { "Hoa": ["hoa hồng", "hoa hướng dương", "hoa sen"], "Quả": ["chuối", "táo", "cam", "nho"] },
+              why: "Hoa để ngắm, quả để ăn." }
+          ],
+          orders: [
+            { q: "Xếp cây lớn lên", why: "Hạt nảy mầm thành cây con, rồi lớn thành cây to.",
+              lists: [["hạt", "cây con", "cây to"]] }
+          ],
+          quiz: [
+
+          ]
+        },
+        "co-the-giac-quan": {
+          label: "Cơ thể và giác quan", icon: "👃", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "mắt", emoji: "👁️" }, { word: "tai", emoji: "👂" }, { word: "mũi", emoji: "👃" },
+            { word: "miệng", emoji: "👄" }, { word: "lưỡi", emoji: "👅" }, { word: "bàn tay", emoji: "🖐️" },
+            { word: "chân", emoji: "🦵" }, { word: "bàn chân", emoji: "🦶" }, { word: "răng", emoji: "🦷" },
+            { word: "hoa hồng", emoji: "🌹" }, { word: "kẹo", emoji: "🍬" }, { word: "chanh", emoji: "🍋" },
+            { word: "kem", emoji: "🍦" }, { word: "đá lạnh", emoji: "🧊" }, { word: "lửa", emoji: "🔥" },
+            { word: "cái trống", emoji: "🥁" }, { word: "cái chuông", emoji: "🔔" }, { word: "gấu bông", emoji: "🧸" },
+            { word: "người tuyết", emoji: "⛄" }, { word: "nồi canh nóng", emoji: "🍲" }, { word: "Mặt Trời", emoji: "☀️" }
+          ],
+          picks: [
+            { q: "Bé nhìn bằng gì?", yes: ["mắt"], no: ["tai", "mũi", "chân"],
+              why: "Mắt để nhìn." },
+            { q: "Bé nghe bằng gì?", yes: ["tai"], no: ["mắt", "mũi", "bàn tay"],
+              why: "Tai để nghe." },
+            { q: "Bé ngửi bằng gì?", yes: ["mũi"], no: ["tai", "mắt", "chân"],
+              why: "Mũi để ngửi và để thở." },
+            { q: "Bé nếm bằng gì?", yes: ["lưỡi"], no: ["tai", "mắt", "bàn chân"],
+              why: "Lưỡi nếm ngọt, mặn, chua, đắng." },
+            { q: "Bé nhai bằng gì?", yes: ["răng"], no: ["tai", "mũi", "mắt"],
+              why: "Răng nhai nhỏ thức ăn." },
+            { q: "Bé cầm bút bằng gì?", yes: ["bàn tay"], no: ["tai", "mũi", "chân"],
+              why: "Bàn tay có năm ngón để cầm, nắm." },
+            { q: "Bé đi giày vào đâu?", yes: ["bàn chân"], no: ["bàn tay", "tai", "mũi"],
+              why: "Giày bảo vệ bàn chân." },
+            { q: "Bé đeo găng vào đâu?", yes: ["bàn tay"], no: ["bàn chân", "mũi", "tai"],
+              why: "Găng giữ ấm bàn tay." },
+            { q: "Bé chạy nhảy bằng gì?", yes: ["chân"], no: ["tai", "mắt", "miệng"],
+              why: "Chân giúp bé đi, chạy, nhảy." },
+            { q: "Cái gì ngửi thấy thơm?", yes: ["hoa hồng"], no: ["cái trống", "đá lạnh", "cái chuông"],
+              why: "Hoa hồng có mùi thơm." },
+            { q: "Cái gì ăn thấy ngọt?", yes: ["kẹo"], no: ["chanh", "đá lạnh", "cái chuông"],
+              why: "Kẹo có vị ngọt." },
+            { q: "Cái gì ăn thấy chua?", yes: ["chanh"], no: ["kẹo", "kem", "gấu bông"],
+              why: "Chanh có vị chua." },
+            { q: "Cái gì sờ thấy lạnh?", yes: ["đá lạnh", "kem", "người tuyết"], no: ["lửa", "nồi canh nóng", "gấu bông"],
+              why: "Đá, kem, tuyết đều lạnh." },
+            { q: "Cái gì rất nóng, không được sờ?", yes: ["lửa", "nồi canh nóng"], no: ["gấu bông", "kem", "hoa hồng"],
+              why: "Lửa, nồi nóng làm bé bị bỏng." },
+            { q: "Cái gì ôm thấy mềm?", yes: ["gấu bông"], no: ["cái chuông", "cái trống", "đá lạnh"],
+              why: "Gấu bông mềm, ôm rất thích." },
+            { q: "Cái gì kêu thành tiếng?", yes: ["cái trống", "cái chuông"], no: ["gấu bông", "hoa hồng", "kẹo"],
+              why: "Gõ trống, lắc chuông đều kêu to." }
+          ],
+          sorts: [
+            { q: "Nóng hay lạnh?",
+              groups: { "Nóng": ["lửa", "nồi canh nóng", "Mặt Trời"], "Lạnh": ["kem", "đá lạnh", "người tuyết"] },
+              why: "Lửa, Mặt Trời nóng. Kem, đá, tuyết lạnh." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "an-uong": {
+          label: "Ăn uống", icon: "🍚", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "cơm", emoji: "🍚" }, { word: "trứng", emoji: "🥚" }, { word: "sữa", emoji: "🥛" },
+            { word: "thịt gà", emoji: "🍗" }, { word: "phở", emoji: "🍜" }, { word: "bánh mì", emoji: "🥖" },
+            { word: "cà rốt", emoji: "🥕" }, { word: "súp lơ", emoji: "🥦" }, { word: "táo", emoji: "🍎" },
+            { word: "chuối", emoji: "🍌" }, { word: "cam", emoji: "🍊" }, { word: "kẹo", emoji: "🍬" },
+            { word: "bánh ngọt", emoji: "🍰" }, { word: "nước ngọt", emoji: "🥤" }, { word: "nước", emoji: "💧" },
+            { word: "thìa", emoji: "🥄" }, { word: "bát", emoji: "🥣" }, { word: "bút màu", emoji: "🖍️" },
+            { word: "xà phòng", emoji: "🧼" }, { word: "giày", emoji: "👟" }, { word: "bàn chải răng", emoji: "🪥" },
+            { word: "ô tô", emoji: "🚗" }, { word: "quả bóng", emoji: "⚽" }
+          ],
+          picks: [
+            { q: "Món nào ăn được?", yes: ["cơm", "bánh mì", "phở"], no: ["bút màu", "giày", "xà phòng", "quả bóng"],
+              why: "Chỉ ăn đồ ăn, không cho đồ vật vào miệng." },
+            { q: "Cái gì uống được?", yes: ["sữa", "nước"], no: ["xà phòng", "bút màu", "giày"],
+              why: "Uống nước và sữa giúp bé khoẻ." },
+            { q: "Cái gì là rau, củ?", yes: ["cà rốt", "súp lơ"], no: ["kẹo", "bánh ngọt", "trứng"],
+              why: "Ăn nhiều rau, củ cho khoẻ." },
+            { q: "Cái gì là quả?", yes: ["táo", "chuối", "cam"], no: ["cơm", "trứng", "bánh mì", "thịt gà"],
+              why: "Quả ngon và có nhiều vi-ta-min." },
+            { q: "Món nào ăn nhiều sẽ sâu răng?", yes: ["kẹo", "bánh ngọt", "nước ngọt"], no: ["cơm", "súp lơ", "nước", "trứng"],
+              why: "Đồ ngọt nhiều đường dễ làm sâu răng." },
+            { q: "Bé dùng gì để xúc cơm?", yes: ["thìa"], no: ["giày", "bút màu", "bàn chải răng"],
+              why: "Bé xúc cơm bằng thìa." },
+            { q: "Cơm được đựng trong gì?", yes: ["bát"], no: ["giày", "quả bóng", "ô tô"],
+              why: "Bát để đựng cơm, canh." },
+            { q: "Trước khi ăn, bé rửa tay bằng gì?", yes: ["xà phòng"], no: ["nước ngọt", "bút màu", "kẹo"],
+              why: "Rửa tay bằng xà phòng cho sạch." },
+            { q: "Sau khi ăn, bé làm sạch răng bằng gì?", yes: ["bàn chải răng"], no: ["thìa", "giày", "bút màu"],
+              why: "Đánh răng để răng chắc khoẻ." },
+            { q: "Cái gì do gà mái đẻ ra?", yes: ["trứng"], no: ["cà rốt", "sữa", "táo"],
+              why: "Gà mái đẻ trứng." },
+            { q: "Cái gì lấy từ con bò sữa?", yes: ["sữa"], no: ["trứng", "táo", "cơm"],
+              why: "Bò sữa cho ta sữa." },
+            { q: "Khi khát, bé nên uống gì?", yes: ["nước"], no: ["nước ngọt", "kẹo", "bánh ngọt"],
+              why: "Nước lọc là tốt nhất khi khát." }
+          ],
+          sorts: [
+            { q: "Nên ăn nhiều hay chỉ ăn ít?",
+              groups: { "Nên ăn nhiều": ["cà rốt", "súp lơ", "táo", "chuối"], "Chỉ ăn ít": ["kẹo", "bánh ngọt", "nước ngọt"] },
+              why: "Rau quả tốt cho bé, đồ ngọt dễ gây sâu răng." },
+            { q: "Ăn được hay không ăn được?",
+              groups: { "Ăn được": ["cơm", "trứng", "bánh mì", "phở"], "Không ăn được": ["bút màu", "giày", "xà phòng", "quả bóng"] },
+              why: "Không cho đồ vật vào miệng." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "gia-dinh-do-dung": {
+          label: "Gia đình và đồ dùng", icon: "🏠", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort", "order"],
+          sortSize: 4,
+          items: [
+            { word: "ông", emoji: "👴" }, { word: "bà", emoji: "👵" }, { word: "bố", emoji: "👨" },
+            { word: "mẹ", emoji: "👩" }, { word: "chị", emoji: "👧" }, { word: "em bé", emoji: "👶" },
+            { word: "giường", emoji: "🛏️" }, { word: "ghế", emoji: "🪑" }, { word: "ti vi", emoji: "📺" },
+            { word: "đèn", emoji: "💡" }, { word: "chổi", emoji: "🧹" }, { word: "đồng hồ", emoji: "⏰" },
+            { word: "cái ô", emoji: "☂️" }, { word: "chìa khoá", emoji: "🔑" }, { word: "gương", emoji: "🪞" },
+            { word: "bồn tắm", emoji: "🛁" }, { word: "chảo", emoji: "🍳" }, { word: "thìa", emoji: "🥄" },
+            { word: "bàn chải răng", emoji: "🪥" }, { word: "áo", emoji: "👕" }, { word: "quần", emoji: "👖" },
+            { word: "mũ", emoji: "🧢" }, { word: "tất", emoji: "🧦" }, { word: "ấm trà", emoji: "🫖" },
+            { word: "bát", emoji: "🥣" }
+          ],
+          picks: [
+            { q: "Ai nhỏ nhất nhà?", yes: ["em bé"], no: ["ông", "bố", "mẹ"],
+              why: "Em bé nhỏ nhất, cần được chăm sóc." },
+            { q: "Ai là người già?", yes: ["ông", "bà"], no: ["em bé", "chị", "bố", "mẹ"],
+              why: "Ông bà tóc bạc, bé phải kính yêu." },
+            { q: "Bé nằm ngủ ở đâu?", yes: ["giường"], no: ["chảo", "bồn tắm", "ghế"],
+              why: "Bé ngủ trên giường." },
+            { q: "Bé ngồi lên cái gì?", yes: ["ghế"], no: ["đèn", "gương", "chảo"],
+              why: "Ghế để ngồi." },
+            { q: "Cái gì để quét nhà?", yes: ["chổi"], no: ["thìa", "đèn", "cái ô"],
+              why: "Chổi để quét nhà." },
+            { q: "Cái gì để xem giờ?", yes: ["đồng hồ"], no: ["gương", "chổi", "áo"],
+              why: "Đồng hồ cho biết mấy giờ." },
+            { q: "Trời mưa, bé che bằng gì?", yes: ["cái ô"], no: ["chảo", "đèn", "chổi"],
+              why: "Cái ô che mưa, che nắng." },
+            { q: "Cái gì để mở khoá cửa?", yes: ["chìa khoá"], no: ["thìa", "chổi", "tất"],
+              why: "Chìa khoá để mở cửa." },
+            { q: "Cái gì để soi mặt?", yes: ["gương"], no: ["ghế", "chổi", "áo"],
+              why: "Soi gương để thấy mặt mình." },
+            { q: "Cái gì làm sáng phòng?", yes: ["đèn"], no: ["chổi", "ghế", "thìa"],
+              why: "Bật đèn thì phòng sáng." },
+            { q: "Bé tắm ở đâu?", yes: ["bồn tắm"], no: ["giường", "ghế", "ti vi"],
+              why: "Bé tắm trong bồn tắm." },
+            { q: "Mẹ rán trứng bằng gì?", yes: ["chảo"], no: ["gương", "chổi", "bồn tắm"],
+              why: "Chảo để rán trứng, xào rau." },
+            { q: "Bé đội gì lên đầu?", yes: ["mũ"], no: ["tất", "quần", "thìa"],
+              why: "Mũ đội lên đầu để che nắng." },
+            { q: "Bé đi gì vào chân?", yes: ["tất"], no: ["mũ", "áo", "cái ô"],
+              why: "Tất giữ ấm bàn chân." },
+            { q: "Bé đánh răng bằng gì?", yes: ["bàn chải răng"], no: ["chổi", "thìa", "chìa khoá"],
+              why: "Đánh răng sáng và tối." }
+          ],
+          sorts: [
+            { q: "Để mặc hay để nấu, ăn?",
+              groups: { "Để mặc": ["áo", "quần", "mũ", "tất"], "Để nấu, ăn": ["chảo", "thìa", "ấm trà", "bát"] },
+              why: "Quần áo để mặc. Chảo, thìa, bát dùng trong bếp." }
+          ],
+          orders: [
+            { q: "Xếp từ ít tuổi đến nhiều tuổi", why: "Các con ít tuổi hơn bố mẹ, bố mẹ ít tuổi hơn ông bà.",
+              lists: [["em bé", "mẹ", "bà"], ["em bé", "bố", "ông"], ["chị", "mẹ", "bà"]] }
+          ],
+          quiz: [
+
+          ]
+        },
+        "nghe-nghiep": {
+          label: "Nghề nghiệp", icon: "🧑‍🚒", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "bác sĩ", emoji: "🧑‍⚕️" }, { word: "lính cứu hoả", emoji: "🧑‍🚒" }, { word: "giáo viên", emoji: "🧑‍🏫" },
+            { word: "công an", emoji: "👮" }, { word: "đầu bếp", emoji: "🧑‍🍳" }, { word: "nông dân", emoji: "🧑‍🌾" },
+            { word: "phi công", emoji: "🧑‍✈️" }, { word: "thợ xây", emoji: "👷" }, { word: "hoạ sĩ", emoji: "🧑‍🎨" },
+            { word: "ca sĩ", emoji: "🧑‍🎤" }, { word: "thợ sửa xe", emoji: "🧑‍🔧" }, { word: "phi hành gia", emoji: "🧑‍🚀" },
+            { word: "ống tiêm", emoji: "💉" }, { word: "xe cứu hoả", emoji: "🚒" }, { word: "máy cày", emoji: "🚜" },
+            { word: "máy bay", emoji: "✈️" }, { word: "viên gạch", emoji: "🧱" }, { word: "bảng màu", emoji: "🎨" },
+            { word: "mi-crô", emoji: "🎤" }, { word: "chảo", emoji: "🍳" }, { word: "tên lửa", emoji: "🚀" },
+            { word: "sách", emoji: "📖" }
+          ],
+          picks: [
+            { q: "Ai khám bệnh cho bé?", yes: ["bác sĩ"], no: ["đầu bếp", "thợ xây", "ca sĩ"],
+              why: "Bác sĩ khám và chữa bệnh." },
+            { q: "Ai dập lửa khi có cháy?", yes: ["lính cứu hoả"], no: ["ca sĩ", "hoạ sĩ", "đầu bếp"],
+              why: "Lính cứu hoả dập lửa, cứu người." },
+            { q: "Ai dạy bé học?", yes: ["giáo viên"], no: ["phi công", "thợ xây", "nông dân"],
+              why: "Thầy cô giáo dạy bé học." },
+            { q: "Ai nấu món ăn ngon?", yes: ["đầu bếp"], no: ["công an", "phi công", "hoạ sĩ"],
+              why: "Đầu bếp nấu ăn." },
+            { q: "Ai trồng lúa, trồng rau?", yes: ["nông dân"], no: ["phi công", "ca sĩ", "bác sĩ"],
+              why: "Nông dân trồng lúa, rau cho ta ăn." },
+            { q: "Ai lái máy bay?", yes: ["phi công"], no: ["nông dân", "đầu bếp", "giáo viên"],
+              why: "Phi công lái máy bay." },
+            { q: "Ai xây nhà?", yes: ["thợ xây"], no: ["ca sĩ", "bác sĩ", "phi công"],
+              why: "Thợ xây xây nhà cho mọi người." },
+            { q: "Ai vẽ tranh?", yes: ["hoạ sĩ"], no: ["công an", "nông dân", "phi công"],
+              why: "Hoạ sĩ vẽ tranh." },
+            { q: "Ai hát trên sân khấu?", yes: ["ca sĩ"], no: ["thợ xây", "nông dân", "công an"],
+              why: "Ca sĩ hát cho mọi người nghe." },
+            { q: "Ai bay vào vũ trụ?", yes: ["phi hành gia"], no: ["đầu bếp", "giáo viên", "nông dân"],
+              why: "Phi hành gia bay bằng tên lửa." },
+            { q: "Ai giúp bé khi bị lạc?", yes: ["công an"], no: ["ca sĩ", "phi hành gia"],
+              why: "Bé tìm chú công an và nói tên bố mẹ." },
+            { q: "Ai sửa xe bị hỏng?", yes: ["thợ sửa xe"], no: ["ca sĩ", "đầu bếp", "bác sĩ"],
+              why: "Thợ sửa xe chữa xe cho chạy tốt." },
+            { q: "Bác sĩ dùng cái gì?", yes: ["ống tiêm"], no: ["viên gạch", "mi-crô", "máy cày"],
+              why: "Bác sĩ dùng ống tiêm để tiêm phòng." },
+            { q: "Lính cứu hoả đi xe nào?", yes: ["xe cứu hoả"], no: ["máy cày", "máy bay", "tên lửa"],
+              why: "Xe cứu hoả màu đỏ, có vòi nước." },
+            { q: "Nông dân dùng cái gì?", yes: ["máy cày"], no: ["ống tiêm", "mi-crô", "tên lửa"],
+              why: "Máy cày làm đất để trồng lúa." },
+            { q: "Thợ xây dùng cái gì?", yes: ["viên gạch"], no: ["mi-crô", "ống tiêm", "bảng màu"],
+              why: "Thợ xây dùng gạch để xây tường." },
+            { q: "Hoạ sĩ dùng cái gì?", yes: ["bảng màu"], no: ["ống tiêm", "máy cày", "viên gạch"],
+              why: "Hoạ sĩ pha màu để vẽ." },
+            { q: "Ca sĩ dùng cái gì?", yes: ["mi-crô"], no: ["viên gạch", "máy cày", "ống tiêm"],
+              why: "Mi-crô làm tiếng hát to hơn." },
+            { q: "Đầu bếp dùng cái gì?", yes: ["chảo"], no: ["máy bay", "ống tiêm", "viên gạch"],
+              why: "Đầu bếp dùng chảo để nấu ăn." }
+          ],
+          sorts: [
+            { q: "Người hay đồ vật?",
+              groups: { "Người": ["bác sĩ", "đầu bếp", "thợ xây", "hoạ sĩ"], "Đồ vật": ["ống tiêm", "chảo", "viên gạch", "bảng màu"] },
+              why: "Mỗi nghề có đồ dùng riêng." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "phuong-tien": {
+          label: "Phương tiện", icon: "🚗", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "ô tô", emoji: "🚗" }, { word: "xe buýt", emoji: "🚌" }, { word: "xe đạp", emoji: "🚲" },
+            { word: "xe máy", emoji: "🛵" }, { word: "xe cứu thương", emoji: "🚑" }, { word: "xe cứu hoả", emoji: "🚒" },
+            { word: "xe cảnh sát", emoji: "🚓" }, { word: "tàu hoả", emoji: "🚂" }, { word: "máy bay", emoji: "✈️" },
+            { word: "trực thăng", emoji: "🚁" }, { word: "thuyền buồm", emoji: "⛵" },
+            { word: "tàu thuỷ", emoji: "🚢" }, { word: "máy cày", emoji: "🚜" }, { word: "xe tải", emoji: "🚚" },
+            { word: "tên lửa", emoji: "🚀" }
+          ],
+          picks: [
+            { q: "Xe nào có hai bánh?", yes: ["xe đạp", "xe máy"], no: ["ô tô", "xe buýt", "xe tải"],
+              why: "Xe đạp, xe máy có hai bánh." },
+            { q: "Xe nào phải đạp mới chạy?", yes: ["xe đạp"], no: ["ô tô", "xe máy", "xe buýt"],
+              why: "Bé đạp chân thì xe đạp chạy." },
+            { q: "Cái gì bay trên trời?", yes: ["máy bay", "trực thăng"], no: ["ô tô", "tàu thuỷ", "tàu hoả", "xe đạp"],
+              why: "Máy bay, trực thăng bay trên trời." },
+            { q: "Cái gì đi trên nước?", yes: ["thuyền buồm", "tàu thuỷ"], no: ["máy bay", "tàu hoả", "xe tải", "ô tô"],
+              why: "Thuyền, tàu thuỷ đi trên sông, biển." },
+            { q: "Cái gì chạy trên đường ray?", yes: ["tàu hoả"], no: ["ô tô", "tàu thuỷ", "xe máy"],
+              why: "Tàu hoả chạy trên đường ray." },
+            { q: "Xe nào chở người ốm?", yes: ["xe cứu thương"], no: ["xe tải", "máy cày", "xe đạp"],
+              why: "Xe cứu thương đưa người ốm đến bệnh viện." },
+            { q: "Xe nào đi dập lửa?", yes: ["xe cứu hoả"], no: ["xe buýt", "xe đạp", "xe tải"],
+              why: "Xe cứu hoả có vòi phun nước." },
+            { q: "Xe nào chở được nhiều người?", yes: ["xe buýt"], no: ["xe đạp", "xe máy"],
+              why: "Xe buýt to, có nhiều ghế." },
+            { q: "Xe nào chở nhiều hàng?", yes: ["xe tải"], no: ["xe đạp", "xe máy"],
+              why: "Xe tải có thùng to chở hàng." },
+            { q: "Xe nào làm việc ở cánh đồng?", yes: ["máy cày"], no: ["xe buýt", "xe cứu thương", "xe cảnh sát"],
+              why: "Máy cày làm đất trồng lúa." },
+            { q: "Xe nào của chú công an?", yes: ["xe cảnh sát"], no: ["xe buýt", "máy cày", "xe đạp"],
+              why: "Xe cảnh sát có đèn nhấp nháy." },
+            { q: "Cái gì bay lên vũ trụ?", yes: ["tên lửa"], no: ["trực thăng", "tàu thuỷ", "xe buýt"],
+              why: "Tên lửa bay lên rất cao." },
+            { q: "Cái gì có cánh quạt quay trên đầu?", yes: ["trực thăng"], no: ["ô tô", "tàu thuỷ", "xe buýt"],
+              why: "Cánh quạt quay làm trực thăng bay lên." },
+            { q: "Cái gì dài, có nhiều toa?", yes: ["tàu hoả"], no: ["xe đạp", "xe máy", "ô tô"],
+              why: "Tàu hoả có nhiều toa nối nhau." },
+            { q: "Đi xe nào phải đội mũ bảo hiểm?", yes: ["xe máy"], no: ["xe buýt", "tàu hoả", "ô tô"],
+              why: "Ngồi xe máy phải đội mũ bảo hiểm." },
+            { q: "Cái gì chở người đi biển?", yes: ["tàu thuỷ"], no: ["xe tải", "tàu hoả", "máy cày"],
+              why: "Tàu thuỷ to, chở nhiều người trên biển." },
+            { q: "Cái gì có cánh buồm?", yes: ["thuyền buồm"], no: ["tàu hoả", "ô tô", "xe đạp"],
+              why: "Gió thổi vào buồm, thuyền chạy." }
+          ],
+          sorts: [
+            { q: "Đi trên đường hay bay trên trời?",
+              groups: { "Trên đường": ["ô tô", "xe buýt", "xe đạp", "xe tải"], "Trên trời": ["máy bay", "trực thăng", "tên lửa"] },
+              why: "Xe chạy trên đường, máy bay bay trên trời." },
+            { q: "Hai bánh hay nhiều bánh hơn?",
+              groups: { "Hai bánh": ["xe đạp", "xe máy"], "Nhiều bánh hơn": ["ô tô", "xe buýt", "xe tải"] },
+              why: "Xe đạp, xe máy có hai bánh." }
+          ],
+          quiz: [
+
+          ]
+        },
+        "thoi-tiet-ngay-dem": {
+          label: "Thời tiết, ngày đêm", icon: "🌤️", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort", "order"],
+          sortSize: 4,
+          items: [
+            { word: "Mặt Trời", emoji: "☀️" }, { word: "trời mưa", emoji: "🌧️" }, { word: "có sấm sét", emoji: "⛈️" },
+            { word: "cầu vồng", emoji: "🌈" }, { word: "đám mây", emoji: "☁️" }, { word: "Mặt Trăng", emoji: "🌙" },
+            { word: "ngôi sao", emoji: "⭐" }, { word: "bình minh", emoji: "🌅" }, { word: "người tuyết", emoji: "⛄" },
+            { word: "cái ô", emoji: "☂️" }, { word: "kính râm", emoji: "🕶️" },
+            { word: "mũ", emoji: "🧢" }, { word: "khăn len", emoji: "🧣" }, { word: "găng tay", emoji: "🧤" },
+            { word: "áo ấm", emoji: "🧥" }, { word: "áo cộc tay", emoji: "👕" }, { word: "quần đùi", emoji: "🩳" },
+            { word: "kem", emoji: "🍦" }, { word: "giường", emoji: "🛏️" }, { word: "dép", emoji: "🩴" }
+          ],
+          picks: [
+            { q: "Ban ngày trên trời có gì?", yes: ["Mặt Trời"], no: ["Mặt Trăng", "ngôi sao"],
+              why: "Ban ngày có nắng chiếu sáng." },
+            { q: "Ban đêm trên trời có gì?", yes: ["Mặt Trăng", "ngôi sao"], no: ["Mặt Trời", "cầu vồng"],
+              why: "Ban đêm có trăng và sao." },
+            { q: "Khi nào bé cần che ô?", yes: ["trời mưa"], no: ["Mặt Trăng", "ngôi sao"],
+              why: "Trời mưa phải che ô kẻo ướt." },
+            { q: "Sau cơn mưa có nắng, bé thấy gì nhiều màu?", yes: ["cầu vồng"], no: ["Mặt Trăng", "ngôi sao", "người tuyết"],
+              why: "Cầu vồng có bảy màu rất đẹp." },
+            { q: "Trời thế nào thì phải ở trong nhà ngay?", yes: ["có sấm sét"], no: ["cầu vồng", "Mặt Trời", "đám mây"],
+              why: "Sấm sét rất nguy hiểm, bé vào nhà ngay." },
+            { q: "Mưa rơi xuống từ đâu?", yes: ["đám mây"], no: ["ngôi sao", "Mặt Trăng", "cầu vồng"],
+              why: "Mưa rơi từ những đám mây." },
+            { q: "Trời mưa, bé mang gì?", yes: ["cái ô"], no: ["kính râm", "kem", "quần đùi"],
+              why: "Cái ô giúp bé không bị ướt." },
+            { q: "Trời nắng to, bé đeo gì cho đỡ chói?", yes: ["kính râm"], no: ["khăn len", "găng tay", "áo ấm"],
+              why: "Kính râm che bớt nắng cho mắt." },
+            { q: "Trời nắng, bé đội gì?", yes: ["mũ"], no: ["găng tay", "khăn len", "dép"],
+              why: "Đội mũ kẻo bị ốm vì nắng." },
+            { q: "Trời lạnh, bé mặc gì?", yes: ["áo ấm", "khăn len", "găng tay"], no: ["áo cộc tay", "quần đùi", "dép"],
+              why: "Mặc ấm để không bị lạnh." },
+            { q: "Trời nóng, bé mặc gì?", yes: ["áo cộc tay", "quần đùi"], no: ["áo ấm", "khăn len", "găng tay"],
+              why: "Trời nóng mặc đồ mát." },
+            { q: "Buổi tối, bé đi đâu để ngủ?", yes: ["giường"], no: ["cầu vồng", "đám mây", "cái ô"],
+              why: "Buổi tối bé lên giường đi ngủ." },
+            { q: "Bé quàng gì quanh cổ khi lạnh?", yes: ["khăn len"], no: ["mũ", "dép", "kính râm"],
+              why: "Khăn len giữ ấm cổ." },
+            { q: "Bé đeo gì vào tay khi lạnh?", yes: ["găng tay"], no: ["dép", "kính râm", "quần đùi"],
+              why: "Găng tay giữ ấm bàn tay." },
+            { q: "Trời nóng, ăn gì mát lạnh?", yes: ["kem"], no: ["khăn len", "áo ấm"],
+              why: "Kem lạnh, ăn ít thôi kẻo đau họng." },
+            { q: "Cái gì làm từ tuyết?", yes: ["người tuyết"], no: ["đám mây", "cầu vồng", "kính râm"],
+              why: "Nơi rất lạnh mới có tuyết." }
+          ],
+          sorts: [
+            { q: "Mặc khi nóng hay khi lạnh?",
+              groups: { "Khi nóng": ["áo cộc tay", "quần đùi", "dép", "kính râm"], "Khi lạnh": ["áo ấm", "khăn len", "găng tay"] },
+              why: "Trời lạnh mặc ấm, trời nóng mặc mát." }
+          ],
+          orders: [
+            { q: "Xếp từ sáng đến tối", why: "Buổi sáng Mặt Trời mọc, trưa nắng to, tối có trăng.",
+              lists: [["bình minh", "Mặt Trời", "Mặt Trăng"]] }
+          ],
+          quiz: [
+
+          ]
+        },
+        "an-toan": {
+          label: "An toàn cho bé", icon: "🛟", source: "kntt", unit: "Khám phá",
+          questionTypes: ["pick", "sort"],
+          sortSize: 4,
+          items: [
+            { word: "dao", emoji: "🔪" }, { word: "kéo", emoji: "✂️" }, { word: "lửa", emoji: "🔥" },
+            { word: "ổ điện", emoji: "🔌" }, { word: "ấm nước nóng", emoji: "🫖" }, { word: "thuốc", emoji: "💊" },
+            { word: "bếp đang nấu", emoji: "🍳" }, { word: "gấu bông", emoji: "🧸" }, { word: "quả bóng", emoji: "⚽" },
+            { word: "sách", emoji: "📖" }, { word: "xếp hình", emoji: "🧩" }, { word: "bút màu", emoji: "🖍️" },
+            { word: "đèn giao thông", emoji: "🚦" }, { word: "cầu trượt", emoji: "🛝" }, { word: "đường nhiều xe", emoji: "🚗" },
+            { word: "phao", emoji: "🛟" }, { word: "mẹ", emoji: "👩" }, { word: "chú công an", emoji: "👮" },
+            { word: "xe cứu hoả", emoji: "🚒" }, { word: "băng dán", emoji: "🩹" }, { word: "khẩu trang", emoji: "😷" },
+            { word: "xà phòng", emoji: "🧼" }, { word: "ti vi", emoji: "📺" }
+          ],
+          picks: [
+            { q: "Cái gì bé không được nghịch?", yes: ["dao", "lửa", "ổ điện", "thuốc"], no: ["gấu bông", "quả bóng", "sách", "xếp hình"],
+              why: "Những thứ này rất nguy hiểm." },
+            { q: "Cái gì bé chơi được?", yes: ["gấu bông", "quả bóng", "xếp hình"], no: ["dao", "lửa", "ổ điện", "thuốc"],
+              why: "Đồ chơi an toàn cho bé." },
+            { q: "Cái gì làm bé bị bỏng?", yes: ["lửa", "ấm nước nóng", "bếp đang nấu"], no: ["sách", "gấu bông", "quả bóng"],
+              why: "Đồ nóng làm bé bị bỏng, không sờ vào." },
+            { q: "Cái gì làm bé đứt tay?", yes: ["dao", "kéo"], no: ["gấu bông", "quả bóng", "xà phòng"],
+              why: "Dao, kéo rất sắc." },
+            { q: "Cái gì làm bé bị điện giật?", yes: ["ổ điện"], no: ["sách", "quả bóng", "bút màu"],
+              why: "Không chọc tay hay que vào ổ điện." },
+            { q: "Bé chơi ở đâu thì an toàn?", yes: ["cầu trượt"], no: ["đường nhiều xe", "bếp đang nấu"],
+              why: "Bé chơi ở sân chơi, có người lớn trông." },
+            { q: "Xuống nước, bé cần mang gì?", yes: ["phao"], no: ["sách", "gấu bông", "ti vi"],
+              why: "Bé mang phao và luôn có người lớn bên cạnh." },
+            { q: "Qua đường, bé nhìn gì?", yes: ["đèn giao thông"], no: ["ti vi", "gấu bông", "sách"],
+              why: "Đèn xanh cho người đi bộ mới được đi." },
+            { q: "Qua đường, bé nắm tay ai?", yes: ["mẹ"], no: ["gấu bông", "quả bóng"],
+              why: "Bé luôn nắm tay người lớn khi qua đường." },
+            { q: "Bị lạc, bé nhờ ai giúp?", yes: ["chú công an"], no: ["gấu bông", "ti vi"],
+              why: "Bé đứng yên và nhờ chú công an gọi bố mẹ." },
+            { q: "Tay bé bị xước, cần gì?", yes: ["băng dán"], no: ["bút màu", "xếp hình", "quả bóng"],
+              why: "Rửa sạch rồi dán băng, nhớ nói với người lớn." },
+            { q: "Có cháy, xe nào đến giúp?", yes: ["xe cứu hoả"], no: ["đường nhiều xe", "cầu trượt"],
+              why: "Xe cứu hoả đến dập lửa." },
+            { q: "Khi bị ho, bé đeo gì?", yes: ["khẩu trang"], no: ["phao", "băng dán", "gấu bông"],
+              why: "Đeo khẩu trang để không lây cho bạn." }
+          ],
+          sorts: [
+            { q: "Chơi được hay nguy hiểm?",
+              groups: { "Chơi được": ["gấu bông", "quả bóng", "xếp hình", "bút màu"], "Nguy hiểm": ["dao", "lửa", "ổ điện", "thuốc"] },
+              why: "Dao, lửa, ổ điện, thuốc chỉ người lớn được dùng." }
+          ],
+          quiz: [
+
+          ]
+        }
+      }
+    },
+
     "lop-1": {
       label: "Lớp 1",
       color: "#ffd43b",
@@ -4795,6 +5366,26 @@
   /** @type {any} */ (window).SCIENCE_CHALLENGES = {
     general: ["Bé kể cho bố mẹ nghe 1 điều thú vị vừa học được nhé!"],
     byTopic: {
+      "mau-giao/vat-nuoi": ["Bé bắt chước tiếng kêu của 3 con vật cho bố mẹ đoán.",
+        "Bé kể cách chăm sóc một con vật nuôi."],
+      "mau-giao/thu-rung-va-ca": ["Bé đi như voi, nhảy như khỉ, bơi như cá.",
+        "Bé cùng bố mẹ vẽ một con vật trong rừng."],
+      "mau-giao/cay-hoa-qua": ["Bé tưới nước cho 1 cái cây cùng bố mẹ.",
+        "Bé nhắm mắt, ngửi và đoán tên 1 loại quả."],
+      "mau-giao/co-the-giac-quan": ["Bố mẹ gọi tên, bé chỉ nhanh vào mắt, mũi, tai, chân.",
+        "Bé nhắm mắt sờ 3 đồ vật và đoán đó là gì."],
+      "mau-giao/an-uong": ["Bé rửa tay bằng xà phòng trước bữa cơm.",
+        "Bé ăn thử 1 loại rau mới hôm nay."],
+      "mau-giao/gia-dinh-do-dung": ["Bé kể tên mọi người trong nhà.",
+        "Bé giúp bố mẹ gấp quần áo hoặc xếp giày dép."],
+      "mau-giao/nghe-nghiep": ["Bé hỏi bố mẹ làm nghề gì và làm việc ở đâu.",
+        "Bé đóng vai bác sĩ khám bệnh cho gấu bông."],
+      "mau-giao/phuong-tien": ["Bé đếm xem trên đường có mấy xe buýt, mấy xe đạp.",
+        "Bé bắt chước tiếng kêu của 3 loại xe."],
+      "mau-giao/thoi-tiet-ngay-dem": ["Bé nhìn ra cửa sổ và kể hôm nay trời thế nào.",
+        "Buổi tối, bé cùng bố mẹ tìm Mặt Trăng và ngôi sao."],
+      "mau-giao/an-toan": ["Bé cùng bố mẹ đi quanh nhà, chỉ những chỗ nguy hiểm.",
+        "Bé tập nói tên mình, tên bố mẹ và số điện thoại."],
       "lop-1/con-vat": ["Bé bắt chước tiếng kêu hoặc dáng đi của 3 con vật, đố bố mẹ đoán tên.",
         "Bé kể tên 3 con vật có cánh và 3 con vật có 4 chân cho bố mẹ nghe."],
       "lop-1/gia-dinh": ["Bé vẽ cả nhà mình rồi giới thiệu từng người.",
