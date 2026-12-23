@@ -4,7 +4,7 @@ Game giáo dục chạy thẳng trên trình duyệt cho trẻ **mẫu giáo →
 - **Tiếng Anh** — xếp hình/ghép chữ, học từ vựng (Mẫu giáo → Lớp 5).
 - **Toán** — dạy bằng tiếng Việt, theo sách Toán *Kết nối tri thức* (Mẫu giáo → Lớp 5).
 - **Tiếng Việt** — chữ cái, âm – vần, chính tả, luyện từ và câu, theo sách Tiếng Việt *Kết nối tri thức* (Mẫu giáo → Lớp 5).
-- **Khám phá** — tự nhiên và khoa học, theo sách *Tự nhiên và Xã hội*, *Khoa học* Kết nối tri thức (đang làm: đủ Lớp 1, 1 chủ đề mẫu Lớp 4).
+- **Khám phá** — tự nhiên và khoa học, theo sách *Tự nhiên và Xã hội*, *Khoa học* Kết nối tri thức (đang làm: đủ Lớp 1–2, 1 chủ đề mẫu Lớp 4).
 
 ## Chạy thử
 

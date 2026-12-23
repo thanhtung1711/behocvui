@@ -42,11 +42,12 @@
     if (!item) throw new Error("không có “" + word + "” trong items");
     return item;
   }
-  /** Hình + tên @param {any} topic @param {string} word @returns {string} */
+  /** Hình + tên (từ không có hình thì chỉ có tên) @param {any} topic @param {string} word @returns {string} */
   function pictureHtml(topic, word) {
     const item = itemOf(topic, word);
-    return '<span class="kp-pic">' + ui.emojiHtml(item.emoji, item.image) + "</span>" +
-      '<span class="kp-name">' + escapeHtml(word) + "</span>";
+    const name = '<span class="kp-name">' + escapeHtml(word) + "</span>";
+    if (!item.emoji && !item.image) return name;
+    return '<span class="kp-pic">' + ui.emojiHtml(item.emoji, item.image) + "</span>" + name;
   }
   /** "cỏ là thức ăn của thỏ, thỏ là thức ăn của cáo" @param {string[]} list @param {string} link */
   function linkedText(list, link) {
