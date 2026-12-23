@@ -371,7 +371,7 @@
   const buddy3d = /** @type {any} */ (window).Buddy3D;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let buddyTimer;
-  /** @param {"happy" | "think" | "nod" | ""} mood @param {string} [text] lời trong bóng nói */
+  /** @param {"happy" | "think" | "nod" | "wave" | ""} mood @param {string} [text] lời trong bóng nói */
   function buddyReact(mood, text = "") {
     const buddy = findOne("#buddy");
     buddy.classList.remove("is-happy", "is-think", "is-nod");
@@ -389,11 +389,19 @@
     if (profile) setEmoji(findOne("#buddy-face"), profile.avatar);
     buddyReact("");
     if (!buddy3d) return;
+    // ẩn hình đại diện ngay, để không chớp hình cũ trong lúc chờ tải three.js
+    findOne("#buddy").classList.add("buddy--3d");
     buddy3d.mount(findOne("#buddy-3d")).then((ready) => {
       findOne("#buddy").classList.toggle("buddy--3d", ready);
       if (ready) buddy3d.react("wave"); // ong vẫy tay chào khi bắt đầu bộ đề
     });
   }
+  // Bé bấm vào ong → ong vẫy tay + nói 1 câu (không liên quan đúng/sai)
+  const BUDDY_TAP_LINES = ["Chào bé!", "Cố lên nhé!", "Tớ ở đây nè!"];
+  findOne("#buddy-3d").addEventListener("click", () => {
+    playSound("tap");
+    buddyReact("wave", BUDDY_TAP_LINES[Math.floor(Math.random() * BUDDY_TAP_LINES.length)]);
+  });
 
   /* ---------- Pháo giấy ở màn Kết quả (khi được từ 2 sao) ---------- */
   function launchConfetti() {
