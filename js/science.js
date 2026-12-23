@@ -9,7 +9,9 @@
      "gap"   : chuỗi thiếu 1 chỗ (cỏ → ? → cáo) → chọn 1 trong 3 hình
      "quiz"  : câu soạn sẵn, 3 lựa chọn chữ
      "sort"  : xếp hình vào 2 nhóm, rồi bấm "Xong". Hình đang chọn có viền
-               cam; chạm nhóm → hình vào nhóm; chạm hình trong nhóm → lấy ra
+               cam; chạm nhóm → hình vào nhóm; chạm hình trong nhóm → lấy ra.
+               Mẫu giáo (ui.readGroups): chạm nhóm → đọc tên nhóm, đọc hết
+               hình mới vào nhóm
      "order" : chạm hình theo thứ tự đúng (3–4 bước), rồi bấm "Xong"; chạm ô
                đã xếp → lấy ra
    ========================================================================= */
@@ -18,6 +20,8 @@
 
   /** @type {any} */
   let ui = null; // hàm dùng chung do game.js truyền vào
+
+  const READ_GROUP_LIMIT_MS = 5000; // giọng đọc bị kẹt → vẫn cho hình vào nhóm
 
   /* ---------- Tiện ích ---------- */
   /** @param {string} text */
@@ -198,12 +202,33 @@
         tray.appendChild(tile);
         return tile;
       });
-      buckets.forEach((/** @type {HTMLElement} */ bucket) => {
+      /** Lần đọc tên nhóm đang chạy @type {{ bucket: HTMLElement } | null} */
+      let reading = null;
+      /** @param {{ bucket: HTMLElement } | null} next */
+      const setReading = (next) => {
+        reading = next;
+        buckets.forEach((/** @type {HTMLElement} */ bucket) => bucket.classList.toggle("is-reading", Boolean(next) && next.bucket === bucket));
+      };
+      buckets.forEach((/** @type {HTMLElement} */ bucket, /** @type {number} */ i) => {
         bucket.addEventListener("click", () => {
           const tile = tray.querySelector(".is-selected");
-          if (!tile) return;
-          bucket.appendChild(tile);
-          select();
+          const moveTile = () => {
+            if (!tile || tile.parentElement !== tray) return;
+            bucket.appendChild(tile);
+            select(tray.querySelector(".is-selected")); // giữ hình bé vừa chọn trong lúc nghe đọc
+          };
+          if (!ui.readGroups) return moveTile();
+          if (reading && reading.bucket === bucket) return; // bấm liên tục → không đọc lại từ đầu
+          const turn = { bucket };
+          setReading(turn);
+          /** @param {boolean} finished false = bị ngắt giữa chừng → hình ở lại khay */
+          const onEnd = (finished) => {
+            if (reading !== turn) return;
+            setReading(null);
+            if (finished) moveTile();
+          };
+          ui.speak(names[i], onEnd);
+          setTimeout(() => onEnd(true), READ_GROUP_LIMIT_MS);
         });
         board.appendChild(bucket);
       });

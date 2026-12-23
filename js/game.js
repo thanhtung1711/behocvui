@@ -215,8 +215,9 @@
     if (currentAudio) { currentAudio.pause(); currentAudio = null; }
   }
 
-  /** @param {string} text @param {string} [lang] @param {string | null} [audioPath] recorded file to play instead */
-  function speak(text, lang = currentSubject().lang, audioPath = null) {
+  /** @param {string} text @param {string} [lang] @param {string | null} [audioPath] recorded file to play instead
+   *  @param {(finished: boolean) => void} [onEnd] called when the voice stops; finished = false if it was cut off */
+  function speak(text, lang = currentSubject().lang, audioPath = null, onEnd = () => {}) {
     if (!text) return;
     // chỉ đọc khi đang ở màn chơi / màn kết quả — tránh câu đọc hẹn giờ
     // (setTimeout) vẫn phát ra sau khi bé đã bấm quay lại
@@ -227,20 +228,21 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const audio = new Audio(path);
       currentAudio = audio;
+      audio.addEventListener("pause", () => onEnd(audio.ended)); // also fires at the natural end
       // file not found → remember it, read with the browser voice instead
       audio.addEventListener("error", () => {
         missingAudio.add(path);
-        if (currentAudio === audio) { currentAudio = null; speakWithBrowser(text, lang); }
+        if (currentAudio === audio) { currentAudio = null; speakWithBrowser(text, lang, onEnd); }
       });
       audio.play().catch(() => { /* blocked autoplay / no file: handled above */ });
       return;
     }
-    speakWithBrowser(text, lang);
+    speakWithBrowser(text, lang, onEnd);
   }
 
-  /** @param {string} text @param {string} lang */
-  function speakWithBrowser(text, lang) {
-    if (!("speechSynthesis" in window)) return;
+  /** @param {string} text @param {string} lang @param {(finished: boolean) => void} onEnd */
+  function speakWithBrowser(text, lang, onEnd) {
+    if (!("speechSynthesis" in window)) return onEnd(true);
     try {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
@@ -248,6 +250,8 @@
         .find((candidate) => candidate.lang.replace("_", "-").startsWith(lang.slice(0, 2)));
       if (voice) utterance.voice = voice;
       utterance.rate = lang.startsWith("vi") ? 0.95 : 0.85;
+      utterance.onend = () => onEnd(true);
+      utterance.onerror = (event) => onEnd(event.error !== "interrupted" && event.error !== "canceled");
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     } catch (error) { /* bỏ qua nếu trình duyệt không hỗ trợ */ }
@@ -1251,10 +1255,11 @@
     const subject = currentSubject();
     const playArea = findOne("#play-area");
     playArea.innerHTML = "";
-    /** @param {string} text */
-    const say = (text) => speak(text, undefined, text ? viAudioPath(text, subject.audioDir) : null);
+    /** @param {string} text @param {(finished: boolean) => void} [onEnd] */
+    const say = (text, onEnd) => speak(text, undefined, text ? viAudioPath(text, subject.audioDir) : null, onEnd);
     const spokenText = subject.engine.render(question, currentTopic(), playArea, {
-      shuffle, emojiHtml, speak: say, answerQuestion
+      shuffle, emojiHtml, speak: say, answerQuestion,
+      readGroups: state.levelKey === "mau-giao" // bé chưa biết đọc → đọc to tên nhóm (kiểu "sort")
     });
     findOne("#btn-listen").onclick = () => say(spokenText);
     setTimeout(() => say(spokenText), 250);
